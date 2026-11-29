@@ -389,7 +389,8 @@ const TOPICS=[
 ■ 말투: ${v.tone}
 ■ 쓰는 방식: ${g.w}
 
-완성한 글 아래에 제목 후보 3개와, 절반 길이로 줄인 짧은 버전도 함께 보여 주세요.`}],
+#, *, ** 같은 기호는 쓰지 말고 줄바꿈으로만 써 주세요. 맨 위 첫 줄에는 글 제목만 쓰고, 그 아래에 본문을 써 주세요.
+완성한 글 아래에는 한 줄을 띄우고 【제목 후보】라고 쓴 뒤 제목 3개를, 그 아래에 【짧은 버전】이라고 쓴 뒤 절반 길이로 줄인 글을 보여 주세요.`}],
  tip:'이름·전화번호·주소 같은 개인정보는 넣지 않아도 됩니다. 글이 나오면 "더 짧게", "더 다정하게"처럼 이어서 부탁해 보세요.'},
 
 {id:'essay',cat:'글쓰기·책',n:'AI 수필집',d:'내 삶의 이야기를 수필 여러 편으로',col:'#f59e0b',
@@ -1180,11 +1181,12 @@ function renderWork(scroll){
   $('#work').innerHTML=head+`<div class="wbody"><div><p class="lbl">③ 칸을 채워 주세요 (빈칸은 [ ]로 표시됩니다)</p>${tp.id==='ebook'?fmtGuideHTML():''}${tp.id==='webtoon'?wtPickHTML():''}${visF(tp).map(f=>fieldHTML(tp,f)).join('')}</div>
   <div>${tp.book&&!single(tp)?specHTML(vals(tp.id)):''}${tp.id==='ebook'?ubHTML():''}<p class="lbl">④ 완성된 프롬프트 — 바로 결과를 보거나 복사해서 AI에 붙여 넣으세요</p><div id="outs"></div>
   ${tp.id==='dica'?cardHTML():''}
+  ${tp.id==='write'?wcHTML():''}
   ${tp.id==='sihwa'?shHTML():''}
   ${tp.id==='webtoon'?wtHTML():''}
   ${tp.book&&!single(tp)?chkHTML():''}
   <div class="tip"><b>강사 팁</b>${esc(tp.tip)}</div></div></div>`;
-  renderOuts();if(tp.id==='ebook'){drawCover();ubTotal()}if(tp.id==='dica')loadFonts();if(tp.id==='sihwa')drawSihwa();if(tp.id==='webtoon'){drawWebtoon();if(document.fonts&&document.fonts.load)document.fonts.load('900 40px "Noto Sans KR"').then(drawWebtoon,()=>{})}}
+  renderOuts();if(tp.id==='ebook'){drawCover();ubTotal()}if(tp.id==='dica')loadFonts();if(tp.id==='write')wcFonts();if(tp.id==='sihwa')drawSihwa();if(tp.id==='webtoon'){drawWebtoon();if(document.fonts&&document.fonts.load)document.fonts.load('900 40px "Noto Sans KR"').then(drawWebtoon,()=>{})}}
   if(scroll&&!matchMedia('(min-width:1100px)').matches)$('#work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 }
 function renderOuts(){
@@ -2022,6 +2024,83 @@ function drawCard(){
   if(title){g.font=`900 ${Math.round(fs*1.1)}px "Noto Sans KR",sans-serif`;g.fillText(title,W/2,y);y+=th}
   g.font=fontP(fs);g.globalAlpha=lines.length?1:.45;shown.forEach(l=>{g.fillText(l,W/2,y);y+=lh});g.globalAlpha=1;
 }
+
+/* ===== 글 카드 (일기·편지·감사 인사를 깔끔한 카드 그림으로) ===== */
+const WCBG={'연분홍':['#ffd6e5','#ff9ec3','#b0285f'],'하늘색':['#cfe8ff','#8ec5ff','#1d4ed8'],'연두색':['#d9f5c8','#9be07a','#2f7d16'],'레몬색':['#fff3a6','#ffd84d','#a15c00'],'연보라':['#e6dcff','#b9a2ff','#5b30c9'],'살구색':['#ffe0c7','#ffb27d','#b24a0b'],'민트색':['#cdf7ec','#7fe3c8','#0f766e']};
+const wc=()=>S.wcard||(S.wcard={raw:'',t:'',body:'',short:'',titles:[],use:'full',bg:'연분홍',r:'45',d:''});
+function wcToday(){try{return new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}catch(e){return ''}}
+function wcParse(t){t=String(t||'').replace(/\r/g,'');
+ t=t.replace(/^\s*(\*{3,}|-{3,}|_{3,}|={3,})\s*$/gm,'').replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1').replace(/^\s*[*•]\s+/gm,'').replace(/\*/g,'');
+ let sec='body';const body=[],titles=[],short=[];
+ for(const l of t.split('\n')){const x=l.trim();
+  if(/^[【\[(]?\s*제목\s*후보/.test(x)){sec='titles';const rest=x.replace(/^[【\[(]?\s*제목\s*후보[^】\]):：]*[】\]):：]?\s*/,'');if(rest)titles.push(rest);continue}
+  if(/^[【\[(]?\s*(짧은\s*버전|짧게\s*줄인|줄인\s*글|절반)/.test(x)){sec='short';continue}
+  if(/^[【\[(]?\s*(본문|완성한\s*글|완성된\s*글)\s*[】\])]?\s*[:：]?$/.test(x)){sec='body';continue}
+  if(/^(물론|네[,!]|좋아요|다음은|요청하신|아래는)/.test(x)&&body.filter(Boolean).length===0)continue;
+  if(sec==='titles'){if(x)titles.push(x.replace(/^\d+\s*[.)]\s*|^-\s*/,'').replace(/^["“'「『]|["”'」』]$/g,'').trim());continue}
+  (sec==='short'?short:body).push(x)}
+ const clean=a=>a.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+ let b=clean(body),title='';const first=b.split('\n')[0]||'';
+ if(first&&first.length<=24&&!/[.!?。…]$/.test(first)&&b.split('\n').length>1){title=first.replace(/^제목\s*[:：]\s*/,'').replace(/^["“'「『]|["”'」』]$/g,'');b=b.split('\n').slice(1).join('\n').trim()}
+ return{title,body:b,short:clean(short),titles:titles.filter(Boolean).slice(0,5)}}
+function wcApply(raw){const k=wc(),p=wcParse(raw);k.raw=raw;k.body=p.body;k.short=p.short;k.titles=p.titles;k.t=p.title||p.titles[0]||k.t;if(!p.short)k.use='full';save();
+ const bx=$('#wcBox');if(bx){bx.outerHTML=wcHTML()}wcDraw();
+ toast(`정리했어요: 본문 ${p.body.split('\n').filter(Boolean).length}줄${p.titles.length?` · 제목 후보 ${p.titles.length}개`:''}${p.short?' · 짧은 버전 있음':''} — 기호(#·*)는 모두 뺐어요`)}
+function wcHTML(){const k=wc();const has=!!(k.body||k.short);return `<div class="out" id="wcBox"><h3>📝 글 카드 만들기 (일기·편지·감사 인사)</h3>
+ <p class="note">AI가 써 준 글을 그대로 그림으로 만들면 ***, ### 같은 기호나 "제목 후보·짧은 버전"까지 들어가요. 여기에 붙여 넣으면 <b>글만 깔끔하게</b> 골라 카드로 만들어 줍니다. 글자는 이 앱이 직접 써서 틀리지 않아요.</p>
+ <div class="f"><label for="wcIn">① AI 답을 통째로 붙여 넣기</label><textarea id="wcIn" placeholder="제미나이·챗GPT 답을 길게 눌러 복사한 뒤 여기에 붙여 넣으세요">${esc(k.raw)}</textarea>
+ <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="wcPaste">📥 복사한 답 붙여넣기</button>${sample?'<button type="button" class="btn ghost" id="wcFromRes">⬇ 위 결과 칸의 글 가져오기</button>':''}<button type="button" class="btn ghost" id="wcTidy">🧹 기호 빼고 정리하기</button></div></div>
+ ${has?`<div class="f"><span class="fl">② 카드에 넣을 글</span><div class="row"><button type="button" class="chip" data-wcm="full" aria-pressed="${k.use!=='short'}">전체 글</button>${k.short?`<button type="button" class="chip" data-wcm="short" aria-pressed="${k.use==='short'}">짧은 버전</button>`:''}</div></div>
+ <div class="f"><label for="wcT">③ 제목</label>${k.titles.length?`<div class="row" style="margin-bottom:6px">${k.titles.map((x,i)=>`<button type="button" class="chip" data-wct="${i}" aria-pressed="${k.t===x}">${esc(x)}</button>`).join('')}</div>`:''}<input type="text" id="wcT" value="${esc(k.t)}" placeholder="예: 소중한 하루"></div>
+ <div class="f"><label for="wcD">날짜 (비우면 안 넣어요)</label><input type="text" id="wcD" value="${esc(k.d)}" placeholder="${esc(wcToday())}"><div class="row" style="margin-top:6px"><button type="button" class="chip" id="wcTodayBtn">오늘 날짜 넣기</button></div></div>
+ <div class="f"><label for="wcBody">④ 카드에 들어갈 글 (고칠 수 있어요)</label><textarea id="wcBody" rows="8">${esc(k.use==='short'?k.short:k.body)}</textarea></div>
+ <div class="f"><span class="fl">바탕색</span><div class="row">${Object.keys(WCBG).map(n=>`<button type="button" class="chip" data-wcbg="${n}" aria-pressed="${k.bg===n}">${n}</button>`).join('')}</div></div>
+ <div class="f"><span class="fl">카드 모양</span><div class="row"><button type="button" class="chip" data-wcr="45" aria-pressed="${k.r==='45'}">세로 4:5</button><button type="button" class="chip" data-wcr="916" aria-pressed="${k.r==='916'}">세로 9:16 (긴 글)</button><button type="button" class="chip" data-wcr="11" aria-pressed="${k.r==='11'}">정사각형 1:1</button></div></div>
+ <canvas class="cardcv" id="wcCv" aria-label="글 카드 미리보기"></canvas><p class="note" id="wcMsg"></p>
+ <button type="button" class="btn run" id="wcSave">카드 이미지 저장 (PNG)</button><button type="button" class="btn ghost" id="wcShare" style="width:100%;margin-top:10px">카드 공유하기 (휴대폰 공유창)</button>`:'<p class="note">붙여 넣으면 아래에 카드 만들기 칸이 나타납니다.</p>'}</div>`}
+function wcFonts(){wcDraw();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 40px "Nanum Myeongjo"'),document.fonts.load('900 30px "Noto Sans KR"')]).then(wcDraw,wcDraw)}
+function wcWrap(g,text,maxW){const out=[];for(const para of text.split('\n')){if(!para.trim()){out.push('');continue}let cur='';
+  for(const w of para.split(/(\s+)/)){if(!w)continue;if(g.measureText(cur+w).width<=maxW){cur+=w;continue}
+   if(/^\s+$/.test(w)){out.push(cur.trimEnd());cur='';continue}
+   if(g.measureText(w).width>maxW){for(const ch of w){if(g.measureText(cur+ch).width>maxW&&cur){out.push(cur.trimEnd());cur=ch}else cur+=ch}continue}
+   out.push(cur.trimEnd());cur=w}
+  out.push(cur.trimEnd())}
+ while(out.length&&!out[out.length-1])out.pop();return out}
+function wcDraw(){const cv=$('#wcCv');if(!cv)return;const k=wc(),W=1080,H=k.r==='11'?1080:k.r==='916'?1920:1350;cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const [c1,c2,ink]=WCBG[k.bg]||WCBG['연분홍'];const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,c1);bg.addColorStop(1,c2);g.fillStyle=bg;g.fillRect(0,0,W,H);
+ [[.12,.08,130],[.9,.15,90],[.08,.92,110],[.88,.9,150],[.5,.03,60]].forEach(([x,y,r])=>{g.globalAlpha=.25;g.fillStyle='#fff';g.beginPath();g.arc(W*x,H*y,r,0,7);g.fill()});g.globalAlpha=1;
+ const M=60,px=M,py=M,pw=W-2*M,ph=H-2*M;g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.roundRect?g.roundRect(px,py,pw,ph,40):g.rect(px,py,pw,ph);g.fill();
+ g.strokeStyle=ink;g.globalAlpha=.35;g.lineWidth=4;g.setLineDash([14,12]);g.beginPath();g.roundRect?g.roundRect(px+18,py+18,pw-36,ph-36,30):g.rect(px+18,py+18,pw-36,ph-36);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+ const title=(k.t||'').trim(),date=(k.d||'').trim(),body=((k.use==='short'?k.short:k.body)||'').trim()||'④ 칸에 글을 넣어 주세요';
+ const ix=px+70,iw=pw-140;let y=py+80;g.textAlign='center';g.textBaseline='top';
+ if(title){let tf=72;g.font=`900 ${tf}px "Noto Sans KR",sans-serif`;while(tf>40&&g.measureText(title).width>iw){tf-=2;g.font=`900 ${tf}px "Noto Sans KR",sans-serif`}g.fillStyle=ink;g.fillText(title,W/2,y);y+=tf*1.25;
+  g.strokeStyle=c2;g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(W/2-110,y);g.lineTo(W/2+110,y);g.stroke();y+=34}
+ if(date){g.font='700 34px "Noto Sans KR",sans-serif';g.fillStyle='#475569';g.fillText(date,W/2,y);y+=60}
+ const bottom=py+ph-80,avail=bottom-y;let fs=50,L=[];
+ for(;fs>=26;fs-=2){g.font=`700 ${fs}px "Nanum Myeongjo",serif`;L=wcWrap(g,body,iw);if(L.length*fs*1.6<=avail)break}
+ const lh=fs*1.6,tot=L.length*lh;let yy=y+Math.max(0,(avail-tot)/2);const center=L.length<=8&&L.every(l=>g.measureText(l).width<iw*.9);
+ g.textAlign=center?'center':'left';g.fillStyle='#1f2937';g.font=`700 ${fs}px "Nanum Myeongjo",serif`;
+ L.forEach(l=>{if(yy+lh>bottom+lh*.4)return;g.fillText(l,center?W/2:ix,yy);yy+=lh});
+ const m=$('#wcMsg');if(m)m.textContent=L.length*lh>avail+lh*.4?'⚠️ 글이 길어서 다 들어가지 않아요. "짧은 버전"을 고르거나 "세로 9:16"을 고르세요.':`글자 크기 ${fs} · ${L.length}줄`}
+function wcBlob(cb){const cv=$('#wcCv');if(cv)cv.toBlob(b=>b&&cb(b),'image/png')}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.closest('#wcBox'))return;const k=wc();
+ if(b.id==='wcPaste'){try{const t=await navigator.clipboard.readText();if(!t.trim()){toast('복사한 글이 없어요');return}wcApply(t)}catch(err){const ta=$('#wcIn');if(ta)ta.focus();toast('① 칸을 길게 눌러 「붙여넣기」를 누른 뒤 🧹 정리하기를 눌러 주세요')}}
+ else if(b.id==='wcFromRes'){const t=lastText(kk(0));if(!t){toast('위 결과 칸에 아직 글이 없어요');return}wcApply(t)}
+ else if(b.id==='wcTidy'){const t=($('#wcIn')||{}).value||'';if(!t.trim()){toast('① 칸에 먼저 붙여 넣어 주세요');return}wcApply(t)}
+ else if(b.dataset.wcm){k.use=b.dataset.wcm;save();$('#wcBox').outerHTML=wcHTML();wcDraw()}
+ else if(b.dataset.wct!==undefined){k.t=k.titles[+b.dataset.wct]||k.t;save();const i=$('#wcT');if(i)i.value=k.t;document.querySelectorAll('[data-wct]').forEach(x=>x.setAttribute('aria-pressed',k.titles[+x.dataset.wct]===k.t));wcDraw()}
+ else if(b.id==='wcTodayBtn'){k.d=wcToday();save();const i=$('#wcD');if(i)i.value=k.d;wcDraw()}
+ else if(b.dataset.wcbg){k.bg=b.dataset.wcbg;save();document.querySelectorAll('[data-wcbg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.wcbg===k.bg));wcDraw()}
+ else if(b.dataset.wcr){k.r=b.dataset.wcr;save();document.querySelectorAll('[data-wcr]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.wcr===k.r));wcDraw()}
+ else if(b.id==='wcSave')wcBlob(bl=>saveBlob(safeName(k.t||'글 카드')+'_카드.png',bl))
+ else if(b.id==='wcShare')wcBlob(bl=>nativeShare({title:k.t||'글 카드',files:[new File([bl],safeName(k.t||'글 카드')+'_카드.png',{type:'image/png'})]},`${k.t}\n\n${k.use==='short'?k.short:k.body}`))});
+document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.closest('#wcBox'))return;const k=wc();
+ if(el.id==='wcIn'){k.raw=el.value;save()}
+ else if(el.id==='wcT'){k.t=el.value;save();wcDraw()}
+ else if(el.id==='wcD'){k.d=el.value;save();wcDraw()}
+ else if(el.id==='wcBody'){if(k.use==='short')k.short=el.value;else k.body=el.value;save();clearTimeout(window._wcd);window._wcd=setTimeout(wcDraw,250)}});
+document.addEventListener('paste',e=>{const el=e.target;if(el&&el.id==='wcIn')setTimeout(()=>wcApply(el.value),50)});
+
 let cardFile=null;
 function loadCardImg(file){cardFile=file;const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{cardImg=im;const n=document.querySelector('#cardBox .note');if(n)n.textContent='사진이 들어갔습니다';drawCard()};im.onerror=()=>toast('이 사진은 열 수 없습니다. 다른 사진을 골라 주세요');im.src=u}
 async function saveCard(){const cv=$('#cardCv');if(!cv)return;const k=card();if(!cardImg){toast('먼저 사진을 골라 주세요');return}
