@@ -1518,28 +1518,41 @@ const WTTPL={
  trip:{a:'B|{B}가 설레는 얼굴로 맞장구친다|좋아요, 가 봐요!',r:'A|잠시 쉬며 다음 일정을 확인하는 {A}|자, 이제 마지막!|없음',w:'A|{W}|오길 정말 잘했다!|없음',e:'A|모두 함께 웃으며 기념사진을 찍는다|다음엔 또 어디 갈까?|- 끝 -'},
  comic:{a:'B|{B}가 {A}를 보며 고개를 젓는다|아이고, 또 시작이네',r:'A|우여곡절 끝에 마음을 다잡는 {A}|그래, 끝까지 해 보자!|없음',w:'A|{W}|거봐, 잘됐잖아!|없음',e:'A|두 사람이 마주 보며 웃는다|오늘도 우리 둘이 최고!|- 끝 -'},
  lesson:{a:'A|{A}가 잠시 멈추고 고개를 갸웃한다|잠깐, 이상한데?',r:'A|며칠 뒤, 배운 대로 침착하게 대처하는 {A}|이제 알겠어!|며칠 뒤',w:'B|{W}|정말 잘하셨어요!|없음',e:'A|엄지를 척 든 {A}와 사람들|확인 또 확인!|- 끝 -'}};
+/* 회상(옛날) 장면: 지금의 50~60대가 아니라 그 시절 나이로 그리게 하기 */
+function wtFbInfo(H,A){const all=[H.f].concat(H.s).join(' ');const era=(all.match(/(19[3-9]0년대|20[0-2]0년대)/)||[])[1]||'옛날';
+ const f=WTF.test(A);let age;
+ if(/여고생|여학생|여고 시절/.test(all))age='10대 여고생 (풋풋한 소녀 얼굴, 그 시절 교복)';
+ else if(/남고생|까까머리|남학생|중학생|고등학생/.test(all))age=`10대 ${f?'여학생':'남학생'} (앳된 얼굴, 그 시절 교복)`;
+ else if(/자가용|운전 연습|가족을 태우고|아내 |남편 /.test(all))age=`30대 ${f?'젊은 엄마':'젊은 아빠'} (젊고 건강한 얼굴, 그 시절 옷차림)`;
+ else if(/청년|처녀|총각|신혼|월급|데이트|입사|군대|결혼|출근|회사|젊은 /.test(all))age=`20대 ${f?'젊은 여성':'젊은 남성'} (젊고 생기 있는 얼굴, 그 시절 옷차림)`;
+ else age=`8~10살 ${f?'여자아이':'남자아이'} (어린이 얼굴과 체격, 그 시절 아이 옷)`;
+ return `${era}|${A}|${age}`}
+const WTFBRE=/(19[3-9]0년대|국민학교|여고생|여학생|남고생|까까머리|어린 시절|청년 시절|처녀 시절|그 시절)/;
+function wtFbOf(c){if(c&&c.fb)return c.fb;return ''}
+function wtFbTag(c){const fb=wtFbOf(c);if(!fb)return '';const [era,A,age]=fb.split('|');return `【회상 장면 · ${era} · ${js(A,'은','는')} ${age.split(' (')[0]} 모습】 `}
 function wtHowFind(tt){tt=String(tt||'').trim();const ex=WTDATA.find(h=>h.t===tt);if(ex){const L=wtFind(tt);return {H:ex,arc:L?(WTARC[L.cat.n]||'go'):'dig'}}
  if(wtFind(tt))return null;const r=WTHOW.find(h=>h.re&&h.re.test(tt));return r?{H:r,arc:'dig'}:null}
 function ig2(x){return js(x,'이','가')}
 function wtHowBeats(F,I){const {H,arc}=F,T=WTTPL[arc]||WTTPL.go,{A,B,C}=I,who={A,B,C};const W=String(I.win||'').trim();
  const fill=s=>s.replace(/([가-힣]+) \{([ABC])\}/g,(m,w,k)=>String(who[k]).startsWith(w)?'{'+k+'}':m).replace(/\{([ABC])\}가/g,(m,k)=>ig2(who[k])).replace(/\{([ABC])\}와/g,(m,k)=>js(who[k],'과','와')).replace(/\{([ABC])\}를/g,(m,k)=>js(who[k],'을','를')).replace(/\{([ABC])\}/g,(m,k)=>who[k]).replace(/\{W\}/g,W);
- const b3=(s,nar,p)=>{const [w,sc,say,n]=s.split('|');return {x:[fill(sc),`${who[w]}: ${say}`,n!==undefined?n:nar],p}};
+ const fbI=arc==='mem'?wtFbInfo(H,A):null;
+ const b3=(s,nar,p,fb)=>{const [w,sc,say,n]=s.split('|');return {x:[fill(sc),`${who[w]}: ${say}`,n!==undefined?n:nar,fb&&fbI?fbI:''],p}};
  const k=H.k.split('|'),kw=arc==='mem'?'A':k[0];
  const tipScene=arc==='mem'?`${A}, ${B}에게 그 시절 이야기를 들려준다`:`${ig2(who[kw])} 손가락을 들고 꿀팁을 알려 준다`;
- return [b3(H.f,'어느 날',8),b3(T.a,'없음',5),...H.s.map(s=>b3(s,'없음',10)),b3(T.r,'없음',4),b3(T.w,'없음',9),{x:[tipScene,`${who[kw]}: ${k[1]}`,k[2]],p:6},b3(T.e,'- 끝 -',7)]}
+ return [b3(H.f,'어느 날',8),b3(T.a,'없음',5),...H.s.map(s=>b3(s,'없음',10,1)),b3(T.r,'없음',4,1),b3(T.w,'없음',9),{x:[tipScene,`${who[kw]}: ${k[1]}`,k[2]],p:6},b3(T.e,'- 끝 -',7)]}
 function wtHowPick(F,n){const I=wtInfo(),list=wtHowBeats(F,I),steps=list.filter(b=>b.p===10);
  if(n>=list.length){const out=list.map(b=>b.x),more=[[`${I.A}, 수첩에 순서를 큰 글씨로 적는다`,`${I.A}: 잊지 않게 적어 두자`,'없음'],[`${I.B}에게 헷갈리는 부분을 다시 묻는 ${I.A}`,`${I.A}: 여기 한 번만 더!`,'없음'],[`잠시 쉬며 물 한 잔을 마시는 ${I.A}`,`${I.A}: 잠깐 쉬었다 하자`,'없음'],[`처음부터 순서를 되짚어 보는 ${I.A}`,`${I.A}: 첫째, 둘째…`,'없음'],[`곁에서 박수를 치며 응원하는 ${I.B}`,`${I.B}: 잘하고 있어요!`,'없음'],[`뿌듯한 얼굴로 결과를 바라보는 ${I.A}`,`${I.A}: 생각보다 할 만하네`,'없음'],[`가족 단톡방에 소식을 올리는 ${I.A}`,`${I.A}: 나 해냈어!`,'없음'],[`모두가 박수를 치며 칭찬한다`,`${I.B}: 대단해요!`,'없음']];
   const at=list.length-4;for(let i=0;i<n-list.length;i++)out.splice(at+i,0,more[i%more.length]);return out}
  if(n>=8){const keep=new Set(steps);list.filter(b=>b.p!==10).sort((a,b)=>b.p-a.p).slice(0,n-steps.length).forEach(b=>keep.add(b));return list.filter(b=>keep.has(b)).map(b=>b.x)}
  const slots=Math.max(1,n-2),g=[];for(let i=0;i<slots;i++){const part=steps.slice(Math.floor(i*steps.length/slots),Math.floor((i+1)*steps.length/slots));
-  g.push([part.map(b=>b.x[0]).join(' → 이어서 '),part[0].x[1],part.map(b=>b.x[2]).join(' · ')])}
+  g.push([part.map(b=>b.x[0]).join(' → 이어서 '),part[0].x[1],part.map(b=>b.x[2]).join(' · '),part.find(b=>b.x[3])?part.find(b=>b.x[3]).x[3]:''])}
  const intro=list[0].x,succ=list.find(b=>b.p===9).x;return n<=2?g.slice(0,n):[intro,...g,succ].slice(0,n)}
 
 function wtAutoCuts(force){const k=wt(),n=wtN(vals('webtoon'));if(k.edited&&!force&&k.cuts.length===n)return;
   const {core,extra}=wtBeats();let pick=[];const HW=wtHowFind((vals('webtoon').title||'').trim());
   if(HW)pick=wtHowPick(HW,n);else if(n<=12)for(let i=0;i<n;i++)pick.push(core[Math.round(i*(core.length-1)/Math.max(1,n-1))]);
   else{const add=n-12,pos=[3,5,6,8,9,10,4,7];pick=core.slice();for(let i=0;i<add;i++){const at=pick.indexOf(core[pos[i%pos.length]]);pick.splice(at+1,0,extra[i%extra.length])}}
-  const old=k.cuts;k.cuts=pick.map((x,i)=>!force&&k.edited&&old[i]?old[i]:{scene:x[0],say:x[1],nar:x[2]});if(force)k.edited=false;save()}
+  const old=k.cuts;k.cuts=pick.map((x,i)=>!force&&k.edited&&old[i]?old[i]:{scene:x[0],say:x[1],nar:x[2],fb:x[3]||''});if(force)k.edited=false;save()}
 function wtSyncCount(){const k=wt(),n=wtN(vals('webtoon'));if(k.cuts.length===n)return;if(!k.edited)return wtAutoCuts();
   if(k.cuts.length>n)k.cuts.length=n;else{const {core}=wtBeats();while(k.cuts.length<n){const x=core[Math.min(core.length-1,k.cuts.length)];k.cuts.push({scene:x[0],say:x[1],nar:x[2]})}}save()}
 function wtParse(txt){const out=[];const re=/\[?\s*(\d+)\s*칸\s*\]?\s*\n([\s\S]*?)(?=\n\s*\[?\s*\d+\s*칸\s*\]?\s*\n|$)/g;let m;const T=String(txt).replace(/\*\*/g,'')+'\n';
@@ -1559,16 +1572,19 @@ function wtDesc(full){const L=wtLook(full),nm=L.name;if(L.ani){const k={dog:'강
 function wtCastText(){const v=vals('webtoon');return String(v.chars||'주인공').split(/[,，、]/).map(x=>x.trim()).filter(Boolean).map(x=>'- '+wtDesc(x)).join('\n')}
 const WT_SUFFIX='말풍선은 흰색으로 비워 두고, 그림 안에 글자·효과음·서명을 절대 넣지 마세요. (Leave all speech bubbles empty. No text, letters, or signatures in the image.)';
 function wtRows(n){const R={1:[1],2:[2],3:[3],4:[2,2],5:[2,3],6:[3,3],7:[2,2,3],8:[3,2,3],9:[3,3,3],10:[3,2,2,3],11:[3,3,2,3],12:[3,3,3,3]};if(R[n])return R[n];const r=[];let left=n;while(left>0){const k=Math.min(3,left);r.push(k);left-=k}return r}
-function wtPanelText(c,i){const say=String(c.say||'').trim(),m=say.match(/^([^:：]{1,14})[:：]\s*(.*)$/),nar=String(c.nar||'').trim(),step=nar&&!/^없음|^- 끝 -$|^어느 날$/.test(nar)?` (이 칸의 내용: ${nar} — 글자로 쓰지 말고 그림으로만)`:'';
-  return `[${i+1}칸]${step} ${c.scene}${say&&!/^없음/.test(say)?`\n   빈 흰 말풍선 1개${m?` (${m[1].trim()} 쪽)`:''} — 글자 없이 비워 두기`:''}`}
-function wtOuts(v,g,r){const n=wtN(r),k=wt();if(k.cuts.length!==n)wtSyncCount();const cuts=k.cuts.slice(0,n),tt=(r.title||'').trim()||v.title,art=r.art||'한국 웹툰체',mood=r.genre||'유쾌한 코믹',pages=Math.ceil(cuts.length/4),cast=wtCastText();
+function wtPanelText(c,i){const say=String(c.say||'').trim(),m=say.match(/^([^:：]{1,14})[:：]\s*(.*)$/),nar=String(c.nar||'').trim(),step=nar&&!wtFbOf(c)&&!/^없음|^- 끝 -$|^어느 날$/.test(nar)?` (이 칸의 내용: ${nar} — 글자로 쓰지 말고 그림으로만)`:'';
+  return `[${i+1}칸]${step} ${wtFbTag(c)}${c.scene}${say&&!/^없음/.test(say)?`\n   빈 흰 말풍선 1개${m?` (${m[1].trim()} 쪽)`:''} — 글자 없이 비워 두기`:''}`}
+function wtOuts(v,g,r){const n=wtN(r),k=wt();if(k.cuts.length!==n)wtSyncCount();const cuts=k.cuts.slice(0,n),tt=(r.title||'').trim()||v.title,art=r.art||'한국 웹툰체',mood=r.genre||'유쾌한 코믹',pages=Math.ceil(cuts.length/4);
+  const fbc=cuts.find(c=>wtFbOf(c)),fbp=fbc?wtFbOf(fbc).split('|'):null;
+  const cast=wtCastText()+(fbp?`\n- ${fbp[1]}의 ${fbp[0]} 모습 (【회상 장면】 칸에서만): ${fbp[2]} — 지금 모습과 눈매·머리색 느낌만 닮게, 주름·안경·카디건 없이`:'');
+  const fbRule=fbp?`\n■ 회상 장면(가장 중요): 【회상 장면】 표시가 있는 칸은 ${fbp[0]} 과거입니다. ${js(fbp[1],'을','를')} 반드시 ${fbp[2]} 모습으로 그리고, 지금의 50~60대 모습(주름·안경·카디건·흰머리)으로 그리지 마세요. 회상 칸에는 지금의 손주·가족을 넣지 말고, 함께 나오는 사람도 모두 그 시절 나이·옷차림으로. 회상 칸은 살짝 따뜻한 옛날 사진 색감으로만 구분하고, "회상 시작", "flashback" 같은 글자는 절대 쓰지 마세요.\n■ 회상이 아닌 칸(지금)은 ${js(fbp[1],'을','를')} 50~60대 지금 모습으로.`:'';
   const rules=`■ 그림체: ${art}, ${mood} 분위기, 밝고 선명한 색, 깔끔한 선
 ■ 등장인물 (모든 칸에서 얼굴·머리 모양·옷·색이 똑같게):
 ${cast}
 ■ 글자: 대사는 나중에 따로 넣습니다. 말풍선은 흰색으로 비워 두고, 제목·해설·효과음·서명 등 어떤 글자도 그리지 않기
 ■ 휴대폰·간판·종이·화면 속 글자도 쓰지 말고, 단순한 버튼·아이콘·선 모양으로만 그리기
 ■ 아래 칸 설명의 순서와 내용을 그대로 지키기 — 칸을 합치거나, 나누거나, 같은 장면을 반복하거나, 새로 더 만들지 않기
-■ 칸마다 검은 테두리, 칸 사이 흰 여백, 인물 표정과 몸짓이 크게 잘 보이게`;
+■ 칸마다 검은 테두리, 칸 사이 흰 여백, 인물 표정과 몸짓이 크게 잘 보이게${fbRule}`;
   const allx=`웹툰 「${tt}」 ${cuts.length}장면을 모두 그려 주세요.
 
 ■ 그리는 방법: 1장면부터 ${cuts.length}장면까지 한 장면에 그림 1장씩, 차례대로 ${cuts.length}장을 그려 주세요. (세로 3:4 그림)
@@ -1942,10 +1958,10 @@ function wtDedupeAll(){const a=document.querySelectorAll('#work .wtall');for(let
 const _wtDrawBase=drawWebtoon;drawWebtoon=function(){_wtDrawBase();try{wtDedupeAll();wtoMount();wtMoveMount()}catch(e){console.warn(e)}};
 
 function wtCutPrompt(i){const v=vals('webtoon'),c=wt().cuts[i];return `웹툰 「${(v.title||'').trim()}」의 ${i+1}칸을 그려 주세요.
-- 인물: ${v.chars||'주인공'} (앞서 만든 그림과 얼굴·옷·색이 똑같게)
+- 인물: ${v.chars||'주인공'} (앞서 만든 그림과 얼굴·옷·색이 똑같게${wtFbOf(c)?' — 단, 이 칸은 회상 장면이라 그 시절 나이·옷차림으로':''})
 - 그림체: ${v.art||'한국 웹툰체'}, ${v.genre||'유쾌한 코믹'} 분위기, ${G[S.target].v}
 - 가로 4:3 비율, 표정과 동작이 크게 잘 보이게
-- 이번 칸: ${c.scene}${c.nar&&!/^없음|^- 끝 -$/.test(String(c.nar).trim())?`\n- 이 칸의 내용: ${c.nar} (글자로 쓰지 말고 그림으로만)`:''}
+- 이번 칸: ${wtFbTag(c)}${c.scene}${!wtFbOf(c)&&c.nar&&!/^없음|^- 끝 -$/.test(String(c.nar).trim())?`\n- 이 칸의 내용: ${c.nar} (글자로 쓰지 말고 그림으로만)`:''}
 - 그림 1장에 이 장면 하나만, 휴대폰·간판 속 글자도 쓰지 말고 버튼·아이콘 모양으로만
 
 ${WT_SUFFIX}`}
