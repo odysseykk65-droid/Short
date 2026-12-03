@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>원터치 대본 생성기</title>
+    <title>[강의용] 내 사진으로 쇼츠 만들기</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -15,14 +15,223 @@
         @keyframes diceSpin { 0%{transform:rotate(0) scale(.6);opacity:0} 30%{opacity:1} 100%{transform:rotate(720deg) scale(1.2);opacity:1} }
         @keyframes pickToastIn { from{opacity:0;transform:translate(-50%,-14px)} to{opacity:1;transform:translate(-50%,0)} }
     </style>
+<style id="mobileComfort">
+button,summary,label,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.15)}
+@media (max-width:700px){
+ input,select,textarea{font-size:16px !important}
+ #sequentialButtonsContainer button{min-height:52px;font-size:15px}
+ #sequentialButtonsContainer .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+ #topicListContainer button{min-height:54px}
+ #quickStartBtn{display:block}
+}
+#quickStartBtn{display:none}
+</style>
 </head>
 <body id="mainBody" class="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 min-h-screen text-slate-900 flex flex-col transition-colors duration-300">
 <div id="lectureBar" style="position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#1c7ed6,#7048e8);color:#fff;padding:9px 12px;text-align:center;font-weight:900;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px"><span style="flex:1 1 240px">🎓 강의용 · 수강생 전체 이용 가능 (Pro 전체 기능 · 7080 추억·세계 춤 포함)</span><button type="button" onclick="topReset()" style="background:#e11d48;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 16px;font-weight:900;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.35);cursor:pointer">🔄 초기화</button></div>
+<style>
+#lfPanel *{box-sizing:border-box}
+#lfPanel .lfc{background:#fff;border:3px solid #7c3aed;border-radius:18px;padding:14px;margin-top:10px;color:#111827;font-weight:700;line-height:1.55}
+#lfPanel h3{font-size:18px;font-weight:900;color:#5b21b6;margin:0 0 8px}
+#lfPanel label{display:block;font-size:14px;font-weight:900;margin:8px 0 3px;color:#1f2937}
+#lfPanel input[type=text],#lfPanel input[type=number],#lfPanel select,#lfPanel textarea{width:100%;border:2px solid #94a3b8;border-radius:10px;padding:9px;font-size:15px;font-family:inherit;background:#fff;color:#111}
+#lfPanel textarea{min-height:90px}
+#lfPanel .lfb{display:inline-block;background:#7c3aed;color:#fff;border:2px solid #fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:900;cursor:pointer;margin:4px 4px 0 0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#lfPanel .lfb.g{background:#16a34a}#lfPanel .lfb.o{background:#ea580c}#lfPanel .lfb.r{background:#e11d48}#lfPanel .lfb.b{background:#2563eb}
+#lfPanel .lfrow{display:flex;gap:8px;flex-wrap:wrap}#lfPanel .lfrow>div{flex:1 1 150px}
+#lfPanel .lfch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#ede9fe;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:15px;font-weight:900}
+#lfPanel .lfn{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:10px;font-size:14px;margin-top:8px}
+#lfPanel table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+#lfPanel th,#lfPanel td{border:2px solid #c4b5fd;padding:6px;text-align:left;vertical-align:top}
+#lfPanel th{background:#ede9fe}
+</style>
+<div id="lfToggleWrap" style="max-width:1100px;margin:8px auto 0;padding:0 8px">
+<button id="lfToggle" type="button" onclick="lfToggle()" style="width:100%;background:#7c3aed;color:#fff;border:3px solid #fde047;border-radius:16px;padding:14px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)">📺 롱폼 모드 열기 · 60분 / 90분 / 120분<br><span style="font-size:14px;font-weight:700">👆 누르면 맨 위에 단계별 사용 안내가 나옵니다</span></button>
+</div>
+<div id="lfPanel" style="display:none;max-width:1100px;margin:0 auto 12px;padding:0 8px">
+
+<details id="lfGuide" open class="lfc" style="border-color:#f59e0b;background:#fffbeb">
+<summary style="cursor:pointer;font-size:20px;font-weight:900;color:#b45309;list-style:none">📖 롱폼 영상 사용 안내 — 처음이라면 여기부터 (눌러서 접기/펴기)</summary>
+<div style="font-size:14px;margin-top:6px">롱폼은 <b>10분짜리 "챕터" 1개씩</b> 만들어서 나중에 이어 붙입니다. 60분=6챕터, 90분=9챕터, 120분=12챕터입니다. 아래 순서대로 한 칸씩 따라 하세요.</div>
+<div style="margin-top:6px;font-size:14px"><b>🎒 준비물:</b> 크롬 브라우저(폰·PC) · 인물/장면 사진 몇 장 · 조용한 곳 · (원하면) 클로바더빙 같은 음성 도구</div>
+
+<style>
+#lfGuide .gs{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#fff;border:2px solid #fcd34d;border-radius:14px;padding:10px}
+#lfGuide .gn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#e11d48;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+#lfGuide .gt{font-size:16px;font-weight:900;color:#7c2d12}
+#lfGuide .gb{font-size:14px;line-height:1.6;margin-top:2px}
+#lfGuide .gk{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:8px;padding:1px 7px;font-weight:900}
+</style>
+
+
+<div id="lfLenGuide" style="margin-top:10px;background:#fff;border:3px solid #e11d48;border-radius:14px;padding:10px">
+<div style="font-size:17px;font-weight:900;color:#9f1239">⏱ 먼저 길이를 고르세요 — 길이별 안내가 바뀝니다</div>
+<div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">
+<button type="button" class="lgb" data-m="60" style="flex:1;min-width:90px;padding:12px;font-size:18px;font-weight:900;border-radius:12px;border:3px solid #e11d48;cursor:pointer">60분</button>
+<button type="button" class="lgb" data-m="90" style="flex:1;min-width:90px;padding:12px;font-size:18px;font-weight:900;border-radius:12px;border:3px solid #e11d48;cursor:pointer">90분</button>
+<button type="button" class="lgb" data-m="120" style="flex:1;min-width:90px;padding:12px;font-size:18px;font-weight:900;border-radius:12px;border:3px solid #e11d48;cursor:pointer">120분</button></div>
+<div id="lgBody" style="font-size:14px;line-height:1.7"></div>
+</div>
+<script>
+(function(){
+var D={60:{n:6,lv:'처음 연습, 한 번에 끝내기 좋아요',tip:'처음이라면 <b>60분을 추천</b>합니다. 1챕터만 먼저 완성해 보고 나머지를 이어 가세요.'},
+90:{n:9,lv:'중간 길이, 이틀~사흘 나눠 만들기',tip:'하루에 <b>2~3챕터</b>씩 만들면 부담이 적습니다.'},
+120:{n:12,lv:'가장 긴 영화 길이, 며칠에 걸쳐 만들기',tip:'<b>4~6일</b>에 나눠 만드세요. 챕터마다 앞 요약을 꼭 붙여넣어야 이야기가 이어집니다.'}};
+function key(){return 'lf_guide_chk'}
+function load(){try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(key(),JSON.stringify(o))}catch(e){}}
+function show(m){
+ var d=D[m],c=load(),h='';
+ var chars=(m*350).toLocaleString();
+ h+='<div style="font-size:16px;font-weight:900;color:#7c2d12">'+m+'분 = 10분짜리 챕터 '+d.n+'개</div>';
+ h+='<div>'+d.lv+'. '+d.tip+'</div>';
+ h+='<div style="margin-top:6px;background:#fef3c7;border-radius:10px;padding:8px">';
+ h+='• 전체 대본 분량: 약 <b>'+chars+'자</b> (1분 약 350자 기준, 챕터당 약 3,500자)<br>';
+ h+='• AI에게 <b>대본 '+d.n+'번</b> + <b>요약 '+(d.n-1)+'번</b> 요청합니다.<br>';
+ h+='• 영상은 재생 시간만큼 걸려 만듭니다. 챕터 1개 = 약 10분, 전체 약 <b>'+m+'분</b> (화면을 켜 둔 채 기다립니다).<br>';
+ h+='• 폰은 챕터를 5분씩 둘로 나누면 안전합니다 → 영상 파일 <b>'+(d.n*2)+'개</b>, PC는 <b>'+d.n+'개</b>.</div>';
+ h+='<div style="margin-top:8px;font-weight:900;color:#7c2d12">✅ 챕터별 체크표 (눌러서 표시, 자동 저장)</div>';
+ h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:4px">';
+ for(var i=1;i<=d.n;i++){var k=m+'_'+i,on=c[k];
+  h+='<label style="display:flex;gap:6px;align-items:center;background:'+(on?'#bbf7d0':'#f1f5f9')+';border:2px solid #94a3b8;border-radius:10px;padding:8px;font-weight:700;cursor:pointer"><input type="checkbox" data-k="'+k+'" '+(on?'checked':'')+' style="width:20px;height:20px"> '+i+'챕터 완성</label>';}
+ h+='</div>';
+ h+='<div style="margin-top:8px"><b>챕터 1개 만드는 순서 (반복):</b><br>① 대본 프롬프트 복사 → AI에 붙여넣기 → 본문 받기<br>② 본문을 ④ 칸 "이 챕터의 대본"에 붙여넣기<br>③ 목소리 + 사진 넣기 → ▶ 영상 만들기 → 💾 저장<br>④ 📝 요약 요청 복사 → AI 요약 받기 → "앞 챕터 요약" 칸에 붙여넣기 → 다음 챕터로</div>';
+ h+='<div style="margin-top:8px"><b>마무리:</b> '+d.n+'개 영상을 유튜브 <b>재생목록</b>에 순서대로 올리거나, CapCut 같은 무료 편집기로 <b>'+m+'분 한 편</b>으로 이어 붙입니다.</div>';
+ var bs=document.querySelectorAll('#lfLenGuide .lgb');
+ bs.forEach(function(b){var a=b.dataset.m==m;b.style.background=a?'#e11d48':'#fff';b.style.color=a?'#fff':'#9f1239'});
+ document.getElementById('lgBody').innerHTML=h;
+ document.querySelectorAll('#lgBody input[type=checkbox]').forEach(function(x){x.onchange=function(){var o=load();o[x.dataset.k]=x.checked;save(o);x.parentNode.style.background=x.checked?'#bbf7d0':'#f1f5f9'}});
+ var sel=document.getElementById('lfMins');
+ if(sel&&sel.value!=m){sel.value=m;try{sel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
+}
+document.querySelectorAll('#lfLenGuide .lgb').forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
+var s=document.getElementById('lfMins');var init=s&&D[s.value]?s.value:60;
+show(init);
+if(s)s.addEventListener('change',function(){if(D[s.value])show(s.value)});
+})();
+</script>
+<div class="gs"><div class="gn">1</div><div><div class="gt">주제와 길이 고르기</div><div class="gb">아래 <span class="gk">① 롱폼 주제 고르기</span>에서 분류 버튼(8개)을 누르고, 마음에 드는 주제를 누릅니다. (<span class="gk">🎲 랜덤 주제</span>도 좋아요) 그 다음 <b>전체 길이</b>를 60분·90분·120분 중에서 고릅니다. 처음 연습은 <b>60분</b>을 추천합니다.</div></div></div>
+
+<div class="gs"><div class="gn">2</div><div><div class="gt">전체 이야기 틀 만들기 (AI에게 부탁)</div><div class="gb"><span class="gk">① 전체 구성 프롬프트 복사</span>를 누르고 → Claude·ChatGPT·제미나이에 <b>붙여넣기</b> → AI가 주는 답(등장인물과 챕터별 줄거리)을 <b>"AI가 준 전체 구성" 칸에 붙여넣기</b>합니다. 이 틀이 있어야 이야기가 끝까지 이어집니다.</div></div></div>
+
+<div class="gs"><div class="gn">3</div><div><div class="gt">챕터 대본 받기 (1챕터부터 차례로)</div><div class="gb"><span class="gk">1챕터 대본 프롬프트 복사</span> → AI에 붙여넣기 → <b>이야기 본문(약 3,500자)</b>을 받습니다. 대사는 <b>"은숙: 어머님, 잠시만요."</b> 처럼 <b>이름: 대사</b> 모양으로 나옵니다.<br>다음 챕터를 쓸 때는 ⓐ <span class="gk">📝 요약 요청 복사</span> → AI에 붙여넣어 요약을 받고 → ⓑ 그 요약을 <b>"앞 챕터 요약" 칸</b>에 붙여넣고 → ⓒ <span class="gk">2챕터 대본 프롬프트 복사</span>를 누르면 됩니다. 챕터마다 반복하세요.</div></div></div>
+
+<div class="gs"><div class="gn">4</div><div><div class="gt">목소리 정하기 (셋 중 하나)</div><div class="gb">
+🅰 <b>내 목소리 녹음</b> — 가장 쉽고 무료. 화면의 자막을 소리 내어 읽으면 됩니다.<br>
+🅱 <b>음성 파일</b> — 클로바더빙 등에서 만든 mp3를 올립니다. (무료 한도가 적을 수 있어요)<br>
+🅲 <b>기기 AI 목소리</b> — 폰·PC 목소리가 읽어 줍니다. 인물마다 목소리를 다르게 할 수 있지만, <b>화면 녹화로 저장</b>해야 합니다.</div></div></div>
+
+<div class="gs"><div class="gn">5</div><div><div class="gt">사진·그림 준비하기</div><div class="gb">갤러리의 <b>인물·장면 사진</b>을 5~10장 준비합니다. 그림이 필요하면 <span class="gk">🖼 장면 그림 프롬프트 복사</span>로 그림 AI에 넣을 글을 받으세요. 움직이는 장면을 넣고 싶다면 <span class="gk">🎞 움직이는 클립 프롬프트 복사</span>로 영상 생성 AI용 글을 받아, 만든 <b>mp4 클립도 같이</b> 올릴 수 있습니다. (파일 이름을 01, 02, 03… 으로 하면 순서가 맞습니다)</div></div></div>
+
+<div class="gs"><div class="gn">6</div><div><div class="gt">영상 만들기 (아래 ④ 칸에서)</div><div class="gb">
+① <b>지금 만들 챕터</b> 번호를 고르고, 화면 모양은 유튜브용이면 <b>가로 16:9</b>를 고릅니다.<br>
+② 3단계에서 받은 <b>이야기 본문</b>을 "이 챕터의 대본" 칸에 붙여넣습니다. (프롬프트 글이 아니라 <b>본문</b>이어야 합니다)<br>
+③ 4단계에서 고른 방법대로 <b>목소리</b>를 넣고, 5단계 <b>사진·클립</b>을 올립니다.<br>
+④ <span class="gk">▶ 영상 만들기</span>를 누릅니다. (🅲는 <span class="gk">▶ 읽어주기 재생</span>을 누른 뒤 기기의 <b>화면 녹화</b>로 저장)<br>
+⑤ 영상 길이만큼 <b>기다립니다. 화면을 켜 둔 채</b> 다른 앱으로 나가지 마세요. 끝나면 <span class="gk">💾 영상 저장</span>을 누릅니다.</div></div></div>
+
+<div class="gs"><div class="gn">7</div><div><div class="gt">챕터마다 반복 → 이어 붙여 올리기</div><div class="gb">3~6단계를 <b>챕터 수만큼</b> 반복합니다. 다 만들었으면 ⓐ 유튜브에 <b>재생목록</b>으로 순서대로 올리거나 ⓑ CapCut 같은 무료 편집기에서 한 편으로 이어 붙입니다.</div></div></div>
+
+<div class="lfn" style="background:#fee2e2;border-color:#e11d48;margin-top:10px"><b>⚠️ 꼭 기억하세요</b><br>
+• <b>대본 칸에는 "프롬프트"가 아니라 AI가 써 준 "이야기 본문"</b>을 넣습니다.<br>
+• 이 앱은 <b>그림·목소리를 스스로 만들지 않습니다.</b> 사진을 올리고, 목소리(녹음·파일·읽어주기)를 정해야 영상에 나옵니다.<br>
+• <b>폰에서는 한 번에 5분씩</b>(10분 챕터를 둘로 나눠) 만들면 안전합니다. PC에서는 10분도 가능합니다.<br>
+• 챕터는 <b>1 → 2 → 3 순서</b>로 만들어야 이야기가 이어집니다. 중간에 끊겨도 입력한 내용은 저장되어 있습니다.<br>
+• 연습할 때는 <b>대본 한두 문단만</b> 넣어 1~2분짜리로 먼저 만들어 보세요.</div>
+</details>
+
+<div class="lfc">
+<h3>① 롱폼 주제 고르기 (8개 분류 × 100개 = 800개)</h3>
+<div id="lfCats" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<div class="lfrow" style="margin-top:6px"><div style="flex:3 1 200px"><input type="text" id="lfSearch" placeholder="🔍 주제 검색 (예: 시장, 편지, 도깨비)" oninput="lfRenderTopics()"></div><div style="flex:1 1 120px"><button class="lfb o" type="button" onclick="lfRandom()" style="width:100%;margin:0">🎲 랜덤 주제</button></div></div>
+<div id="lfTopicList" style="max-height:300px;overflow:auto;border:2px solid #c4b5fd;border-radius:12px;padding:6px;margin-top:6px;background:#faf5ff"></div>
+<div class="lfn" id="lfFormula" style="background:#ecfdf5;border-color:#10b981"></div>
+<button class="lfb b" type="button" onclick="lfCopyAnalysis()">🔎 인기 채널 1~5위 분석 프롬프트 복사 (제미나이·Claude 검색용)</button>
+<h3 style="margin-top:12px">길이와 세부 설정</h3>
+<div class="lfrow">
+<div><label>전체 길이</label><select id="lfMins" onchange="lfChange()"><option value="60">60분 (6챕터)</option><option value="90">90분 (9챕터)</option><option value="120">120분 (12챕터)</option></select></div>
+<div><label>분당 읽는 글자 수 (기준값, 바꿀 수 있음)</label><input type="number" id="lfCpm" value="350" min="200" max="600" oninput="lfChange()"></div>
+</div>
+<label>주제 (위에서 고른 주제가 자동으로 들어갑니다)</label><input type="text" id="lfTopic" oninput="lfChange()" placeholder="예: 시어머니를 참교육한 며느리">
+<label>등장인물·분위기 (선택)</label><input type="text" id="lfChars" oninput="lfChange()" placeholder="예: 주인공 50대 여성 김은숙, 따뜻하지만 단단한 말투 / 쉬운 말 / 사이다 결말">
+<div class="lfn">💡 한 챕터는 <b>10분</b> 분량입니다. 챕터마다 따로 만들어야 AI가 중간에 끊기지 않고 이야기가 이어집니다. <span id="lfCalc"></span></div>
+</div>
+
+<div class="lfc">
+<h3>② 대본 만들기 (챕터별 복사 → AI에 붙여넣기)</h3>
+<div style="font-size:14px">Claude·ChatGPT·제미나이 어느 곳이든 붙여넣어 쓰세요. 순서대로 하세요.</div>
+<button class="lfb g" type="button" onclick="lfCopyPlan()">① 전체 구성 프롬프트 복사</button>
+<label>AI가 준 '전체 구성' 답을 여기에 붙여넣기 (챕터 프롬프트에 자동으로 들어갑니다)</label>
+<textarea id="lfPlan" oninput="lfChange()" placeholder="AI가 준 챕터별 줄거리·등장인물 설정을 그대로 붙여넣으세요"></textarea>
+<label>앞 챕터 요약 (바로 앞 챕터를 쓴 뒤, 아래 '요약 요청'으로 받은 답을 붙여넣기)</label>
+<textarea id="lfRecap" oninput="lfChange()" placeholder="1챕터는 비워 두세요"></textarea>
+<div id="lfChapList"></div>
+<button class="lfb o" type="button" onclick="lfCopyRecap()">📝 방금 쓴 챕터 '요약 요청' 복사</button>
+</div>
+
+<div class="lfc">
+<h3>③ 목소리 준비 (무료 방법)</h3>
+<table>
+<tr><th>방법</th><th>무료 범위</th><th>메모</th></tr>
+<tr><td><b>내 목소리 녹음</b><br>(폰 녹음기)</td><td>제한 없음</td><td>120분도 가능. 챕터별로 10분씩 녹음해 mp3/m4a/wav로 저장</td></tr>
+<tr><td><b>네이버 클로바더빙</b></td><td>월 15,000자·다운로드 20회</td><td>약 40분 분량(350자/분 기준). 2026-09 정리글 기준이라 <b>[확인 필요]</b></td></tr>
+<tr><td><b>Vrew (PC)</b></td><td>월 200크레딧 ≈ AI 목소리 2만자</td><td>워터마크 있음. 모바일은 2026-07-01 종료, 12월 요금제 개편 <b>[확인 필요]</b></td></tr>
+<tr><td><b>CapCut</b></td><td>기본 AI 음성 무료</td><td>자동자막은 영상당 10분까지라는 자료가 있어 10분 챕터와 맞음 (자료가 엇갈려 <b>[확인 필요]</b>)</td></tr>
+<tr><td><b>구글 클라우드 TTS</b></td><td>월 100만 자</td><td>개발자용(설정이 어려움)</td></tr>
+</table>
+<div class="lfn">⚠️ 유튜브 크리에이트는 <b>60초가 넘는 클립에는 자동 자막을 못 만듭니다</b>(공식 안내). 롱폼 자막은 아래 ④에서 이 앱이 직접 입혀 줍니다. 무료 한도는 자주 바뀌니 사용 전에 한 번 확인하세요.</div>
+</div>
+
+<div class="lfc">
+<h3>④ 영상 만들기 (영상 + 음성 + 자막, 무료·이 앱 안에서)</h3>
+<div style="font-size:14px">챕터 1개(10분) 단위로 만듭니다. 대본과 음성 파일을 넣으면 <b>자막이 음성 길이에 맞춰 자동으로 나뉘어</b> 영상 파일이 만들어집니다.</div>
+<div class="lfrow">
+<div><label>지금 만들 챕터</label><select id="lfNo"></select></div>
+<div><label>화면 모양</label><select id="lfRatio"><option value="h">가로 16:9 (유튜브 롱폼)</option><option value="v">세로 9:16</option></select></div>
+</div>
+<label>이 챕터의 대본 (AI가 쓴 본문을 붙여넣기 · 대사는 "이름: 대사" 형식이면 이름표·인물별 색이 나옵니다)</label>
+<textarea id="lfScript" oninput="lfChange()" style="min-height:140px" placeholder="나레이션 대본을 붙여넣으세요"></textarea>
+<div class="lfn" style="background:#fee2e2;border-color:#e11d48">⚠️ <b>이 앱은 등장인물 그림이나 목소리를 스스로 만들지 않습니다.</b> 인물은 <b>사진을 올려야</b> 화면에 나오고, 소리는 <b>음성 파일을 올리거나 내 목소리를 녹음</b>해야 들어갑니다. 아무것도 넣지 않으면 "색 배경 + 자막 + 무음" 영상이 됩니다. 또 ④의 대본 칸에는 <b>AI가 써 준 이야기 본문</b>을 넣으세요(프롬프트 글이 아닙니다).</div>
+<label>① 목소리 넣는 방법</label>
+<select id="lfVoice" onchange="lfVoiceChange()"><option value="file">음성 파일을 올린다 (mp3·m4a·wav)</option><option value="mic">🎙 내 목소리로 화면의 자막을 읽으며 녹음한다 (폰·PC 모두 가능)</option><option value="tts">🔊 기기 AI 목소리가 읽어 준다 (무료 · 재생 후 화면녹화로 저장)</option></select>
+<div id="lfFileBox"><label>음성 파일</label><input type="file" id="lfAudio" accept="audio/*,video/mp4"></div>
+<div id="lfTtsBox" class="lfn" style="display:none;background:#e0f2fe;border-color:#0284c7">🔊 <b>폰·PC에 들어 있는 한국어 목소리</b>가 대본을 읽어 주고 자막과 사진이 함께 나옵니다. 무료이고 글자 수 제한이 없습니다.<br>⚠️ 브라우저가 이 소리를 영상 파일에 직접 넣지 못하게 막아 두었습니다. 그래서 <b>"▶ 읽어주기 재생"을 누른 뒤 기기의 '화면 녹화'로 저장</b>합니다. (갤럭시: 상단 퀵패널 → 화면 녹화 → 소리 설정을 <b>'미디어 소리'</b>로 → 시작) 기기마다 메뉴 이름이 다를 수 있습니다.
+<div class="lfrow"><div><label>목소리</label><select id="lfTtsVoice"></select></div><div><label>속도</label><select id="lfTtsRate"><option value="0.8">느리게</option><option value="0.95" selected>보통</option><option value="1.1">조금 빠르게</option></select></div></div>
+<div style="margin-top:8px;font-weight:900">👥 인물별 목소리 <span style="font-size:12px;font-weight:700">(대본에 "이름: 대사"를 쓰면 자동으로 나타납니다. 기기에 한국어 목소리가 1개뿐이면 높낮이로 구분하며, 일부 폰은 높낮이가 적용되지 않을 수 있습니다)</span></div><div id="lfSpk"></div>
+<button class="lfb b" type="button" onclick="lfTtsTest()" style="margin-top:6px">🔈 목소리 들어보기</button> <button class="lfb o" type="button" onclick="lfRefreshSpk()" style="margin-top:6px">👥 인물 새로고침</button></div>
+<div id="lfMicBox" class="lfn" style="display:none">🎙 <b>시작을 누르면 마이크 허용 창이 뜹니다. 허용 후 3초 뒤</b> 자막이 나오기 시작합니다. 자막이 바뀌는 속도에 맞춰 천천히 읽으세요. 속도는 위 <b>'분당 읽는 글자 수'</b>로 조절합니다(느리게 읽으려면 숫자를 줄이세요). 조용한 곳에서 하시고, 끝나면 영상이 자동으로 저장 준비됩니다.</div>
+<label>② 인물·장면 사진 / 영상 클립 (여러 개 가능 — 사진과 짧은 영상 클립을 섞어 올릴 수 있습니다. 없으면 색 배경)</label>
+<input type="file" id="lfImgs" accept="image/*,video/*" multiple>
+<div class="lfrow"><div><label>그림 움직임 (확대·이동)</label><select id="lfMotion"><option value="0">없음</option><option value="0.06">약하게</option><option value="0.12" selected>보통</option><option value="0.2">강하게</option></select></div><div><label>사진 배치</label><select id="lfFit"><option value="contain" selected>사진 전체가 보이게 (인물이 잘리지 않음)</option><option value="cover">화면 가득 채우기 (가장자리 잘림)</option></select></div></div>
+<div style="font-size:13px;margin-top:4px">🎞 <b>영상 클립(mp4 등)</b>은 자기 차례가 되면 <b>한 번 재생된 뒤 마지막 장면이 유지</b>되고, 클립의 소리는 쓰지 않습니다(소리는 위 목소리가 입혀짐). 순서를 맞추려면 파일 이름을 01, 02, 03…으로 붙이세요.</div>
+<div style="font-size:13px;margin-top:4px">💡 사진은 올린 순서대로 영상 길이를 나눠 자동으로 바뀝니다. 10분 챕터라면 5~10장 정도가 좋습니다.</div>
+<div class="lfrow" style="margin-top:6px"><div><label>움직이는 클립 개수</label><select id="lfClipN"><option value="6">6개</option><option value="10" selected>10개</option><option value="15">15개</option></select></div><div><label>클립 길이</label><select id="lfClipL"><option value="5">5초</option><option value="8" selected>8초</option></select></div></div>
+<button class="lfb g" type="button" onclick="lfCopyClips()">🎞 '움직이는 클립 프롬프트' 복사 (영상 생성 AI용 영어 프롬프트)</button>
+<button class="lfb o" type="button" onclick="lfCopyScenes()">🖼 이 챕터 '장면 그림 프롬프트' 복사 (AI가 그림 만들 글을 써 줍니다)</button>
+<div class="lfrow">
+<div><label>배경색</label><input type="color" id="lfBg" value="#1e3a8a" style="width:100%;height:42px;border:2px solid #94a3b8;border-radius:10px"></div>
+<div><label>자막 크기</label><select id="lfFs"><option value="44">보통</option><option value="54" selected>크게</option><option value="64">아주 크게</option></select></div>
+</div>
+<label>화면 위쪽 제목 (선택)</label><input type="text" id="lfTitle" placeholder="비우면 주제가 들어갑니다">
+<div style="margin-top:8px">
+<button class="lfb g" type="button" id="lfGo" onclick="lfMake()">▶ 영상 만들기 (실시간)</button>
+<button class="lfb b" type="button" id="lfPlayBtn" onclick="lfPlayTts()" style="display:none">▶ 읽어주기 재생</button>
+<button class="lfb r" type="button" id="lfStop" onclick="lfAbort()" style="display:none">■ 중지</button>
+<button class="lfb b" type="button" onclick="lfSrt()">💬 자막 파일(SRT)만 받기</button>
+</div>
+<div class="lfn">⏱ <b>음성 길이만큼 시간이 걸립니다</b>(10분 챕터는 약 10분). 만드는 동안 <b>이 화면을 켜 둔 채</b> 다른 앱으로 나가지 마세요. 만든 소리는 녹화만 되고 스피커에서는 나오지 않습니다. 완성되면 아래에 영상과 저장 버튼이 나옵니다. 챕터 파일을 모두 만든 뒤에는 유튜브에 <b>재생목록</b>으로 올리거나 CapCut 등 무료 편집기에서 이어 붙이세요.</div>
+<div id="lfStatus" style="font-size:15px;font-weight:900;margin-top:8px;color:#5b21b6"></div>
+<div style="background:#e5e7eb;border-radius:10px;height:16px;margin-top:6px;overflow:hidden"><div id="lfProg" style="height:100%;width:0;background:#7c3aed"></div></div>
+<canvas id="lfCv" style="width:100%;max-width:560px;border-radius:12px;margin-top:10px;background:#000;display:none"></canvas>
+<div id="lfOut" style="margin-top:10px"></div>
+</div>
+</div>
+
 
     <!-- 상단 헤더 -->
     <header class="bg-gradient-to-r from-violet-700 via-indigo-700 to-blue-700 border-b-4 border-amber-400 py-5 px-4 sm:px-6 flex flex-wrap justify-between items-center gap-4 shadow-xl text-white">
         <h1 class="text-lg sm:text-2xl font-black flex items-center gap-2 drop-shadow-md">
-            🎬 원터치 대본 생성기 <span class="text-amber-300 text-sm bg-black/40 px-3 py-1 rounded-full font-black">한국인 전용 분산 에디션</span>
+            🎬 내 사진으로 쇼츠 만들기 <span class="text-amber-300 text-sm bg-black/40 px-3 py-1 rounded-full font-black">한국인 전용 분산 에디션</span>
         </h1>
         
         <!-- 상단 컨트롤 버튼 그룹 -->
@@ -39,7 +248,40 @@
         </div>
     </header>
 
-    <!-- 전체 사용 방법 (단계별) -->
+    <!-- 쉬운 코스 3분 쇼츠 -->
+<details id="easyCourse" open style="margin:16px 12px 0;max-width:1700px;border:4px solid #16a34a;border-radius:24px;background:#f0fdf4;box-shadow:0 6px 16px rgba(0,0,0,.18)" class="xl:mx-auto">
+<summary style="cursor:pointer;padding:14px 16px;font-size:20px;font-weight:900;color:#14532d;list-style:none">🟢 처음이라면 여기부터! 쉬운 5단계 — 3분 이내 쇼츠 만들기 <span style="font-size:13px;background:#15803d;color:#fff;border-radius:99px;padding:3px 10px;margin-left:6px">눌러서 접기·펼치기</span></summary>
+<div style="padding:0 14px 14px;font-size:15px;line-height:1.7">
+<button id="quickStartBtn" type="button" onclick="quickStart()" style="width:100%;margin-bottom:10px;background:#16a34a;color:#fff;border:3px solid #14532d;border-radius:16px;padding:14px;font-size:18px;font-weight:900">👇 바로 시작하기 (주제 고르러 가기)</button>
+<div style="background:#fef9c3;border:3px solid #eab308;border-radius:16px;padding:10px;font-weight:700">📌 <b>3분 이내 + 세로(9:16) 영상 = 쇼츠</b>입니다. (유튜브 안내: 세로 또는 정사각형, 3분 이하) 그래서 이 생성기로 만든 장면을 이어 붙여 <b>총 3분이 안 되게</b> 만들면 쇼츠로 올라갑니다.</div>
+<style>
+#easyCourse .es{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#fff;border:3px solid #86efac;border-radius:16px;padding:10px}
+#easyCourse .en{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#e11d48;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+#easyCourse .et{font-size:17px;font-weight:900;color:#14532d}
+#easyCourse .ek{display:inline-block;background:#dcfce7;color:#166534;border:2px solid #22c55e;border-radius:9px;padding:0 7px;font-weight:900}
+</style>
+<div class="es"><div class="en">1</div><div><div class="et">주제를 누르세요</div>왼쪽(폰은 위쪽)의 <span class="ek">탭</span>에서 종류를 고르고, 목록의 주제를 <b>한 번 누르면</b> 끝입니다. 고르기 어려우면 <span class="ek">🎲 랜덤 주제</span>를 누르세요.</div></div>
+<div class="es"><div class="en">2</div><div><div class="et">⏱ 길이 버튼을 누르세요 (1분·2분·3분)</div>[⏱ 1분] [⏱ 2분] [⏱ 3분] 중 <b>하나만 누르면 장 수가 저절로 맞춰집니다.</b> 장면 1개가 10초라서 <b>표지까지 합친 길이</b>입니다.
+<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px;text-align:center"><tr style="background:#dcfce7"><th style="border:2px solid #86efac;padding:4px">버튼</th><th style="border:2px solid #86efac">장 수</th><th style="border:2px solid #86efac">표지 포함</th><th style="border:2px solid #86efac">총 길이</th></tr>
+<tr><td style="border:2px solid #86efac;padding:4px"><b>1분</b></td><td style="border:2px solid #86efac">5장</td><td style="border:2px solid #86efac">6개</td><td style="border:2px solid #86efac">60초</td></tr>
+<tr><td style="border:2px solid #86efac;padding:4px">기본</td><td style="border:2px solid #86efac">7장</td><td style="border:2px solid #86efac">8개</td><td style="border:2px solid #86efac">80초</td></tr>
+<tr><td style="border:2px solid #86efac;padding:4px"><b>2분</b></td><td style="border:2px solid #86efac">11장</td><td style="border:2px solid #86efac">12개</td><td style="border:2px solid #86efac">120초</td></tr>
+<tr><td style="border:2px solid #86efac;padding:4px"><b>3분</b></td><td style="border:2px solid #86efac">16장</td><td style="border:2px solid #86efac">17개</td><td style="border:2px solid #86efac">170초 (2분 50초)</td></tr></table>
+길이를 바꾸면 <b>이야기 구성도 길이에 맞게 자동으로 달라집니다.</b> 1분은 핵심만 빠르게, 2분·3분은 갈등과 반전을 더 깊게 쌓습니다. 같은 장면을 늘려 반복하지 않습니다. 3분은 <b>3분 이내</b>가 되도록 일부러 170초로 맞췄습니다.</div></div>
+<div class="es"><div class="en">3</div><div><div class="et">등장인물은 자동! 그냥 두세요</div><span class="ek">캐릭터 시트</span> 칸이 주제에 맞게 <b>저절로 채워집니다.</b> 주인공을 바꾸고 싶을 때만 <span class="ek">⚡ 빠른 선택</span>(할머니·할아버지·청년 등) 버튼을 누르세요.</div></div>
+<div class="es"><div class="en">4</div><div><div class="et">초록 버튼을 누르고 → 붙여넣기 (스마트폰에서)</div>초록색 큰 버튼 <span class="ek">▶ 다음 복사</span>(화면을 내려도 위에 붙어 따라다닙니다)를 누르면 <b>표지 → 1번 장면 → 2번 …</b> 순서대로 하나씩 복사됩니다. 안드로이드 폰은 <b>복사와 동시에 유튜브 크리에이트가 자동으로 열립니다.</b> 입력칸을 길게 눌러 <b>붙여넣고 생성</b>하세요. 장면마다 <b>복사 → 붙여넣기 → 생성</b>을 반복하세요.<br>※ 유튜브 크리에이트는 <b>스마트폰 앱</b>입니다. PC에서는 열리지 않으니, 폰에서 이 화면을 열어 하세요.</div></div>
+<div class="es"><div class="en">5</div><div><div class="et">이어 붙이고 길이 확인 → 올리기</div>만든 장면을 <b>번호 순서대로 이어 붙입니다.</b> 합친 영상이 <b>3분(3:00) 이내</b>인지 꼭 확인하세요. (8개면 80초) 넘으면 마지막 장면을 빼면 됩니다. 화면 맨 아래 <span class="ek">📺 유튜브 업로드 세트</span>에서 제목·설명을 복사해 올리면 끝!</div></div>
+<div style="margin-top:10px;background:#fee2e2;border:3px solid #e11d48;border-radius:16px;padding:10px;font-size:14px"><b>⚠️ 알아 두세요</b><br>
+• <b>목소리가 안 나오면</b> 아래 8번 "나레이션" 안내의 <b>따로 입히기</b> 방법을 쓰세요.<br>
+• 장면 1개 = 10초이므로 <b>장면 개수 × 10초</b>가 총 길이입니다. 이어 붙인 뒤 <b>3분(3:00) 이내</b>인지 꼭 확인하세요.<br>
+• 저작권 음악을 쓰면 쇼츠 길이가 <b>60초로 제한될 수 있습니다 [확인 필요]</b>. 영상 속 음악은 크리에이트가 만든 것을 쓰세요.<br>
+• 자막 자동 생성은 <b>60초 넘는 영상에서는 안 될 수 있습니다 [확인 필요]</b>. 이때는 나레이션 대본으로 자막을 따로 넣으세요.<br>
+• 연습은 <b>장면 2~3개만</b> 먼저 만들어 보세요. 한 번에 다 하지 않아도 됩니다.</div>
+<div style="margin-top:8px;font-size:13px;color:#475569">더 자세한 설명은 아래 <b>"📖 처음 쓰시는 분을 위한 사용 방법 (단계별)"</b>을 펼쳐 보세요.</div>
+</div>
+</details>
+
+<!-- 전체 사용 방법 (단계별) -->
     <details open class="mx-3 sm:mx-5 mt-4 max-w-[1700px] xl:mx-auto w-auto xl:w-full bg-gradient-to-r from-amber-50 to-indigo-50 border-4 border-indigo-500 rounded-3xl shadow-xl card-box">
         <summary class="cursor-pointer select-none p-4 sm:p-5 text-base sm:text-xl font-black text-indigo-950 flex items-center gap-2">📖 처음 쓰시는 분을 위한 사용 방법 (단계별) <span class="text-xs sm:text-sm bg-indigo-700 text-white px-3 py-1 rounded-full">눌러서 접기·펼치기</span></summary>
         <div class="px-4 sm:px-5 pb-5 space-y-3">
@@ -52,7 +294,7 @@
             </li>
             <li class="flex gap-3 bg-white border-2 border-indigo-300 rounded-2xl p-3.5 shadow-sm">
                 <span class="shrink-0 w-9 h-9 rounded-full bg-indigo-700 text-white font-black flex items-center justify-center text-base shadow">2</span>
-                <div class="text-sm sm:text-base font-black text-slate-950 leading-relaxed"><div class="text-indigo-900 text-base sm:text-lg mb-0.5">몇 장으로 만들지 정하기</div>'씬 선택'에서 5·7·10·15·20·25·30장 중 고릅니다. <b>기본은 7장</b>이고, 이야기가 가장 자연스럽게 이어지는 길이입니다. 표지는 따로 한 장이 더 나옵니다(7장이면 총 8개 프롬프트).</div>
+                <div class="text-sm sm:text-base font-black text-slate-950 leading-relaxed"><div class="text-indigo-900 text-base sm:text-lg mb-0.5">몇 장으로 만들지 정하기</div>'씬 선택'에서 5·7·10·15·20·25·30장 중 고릅니다. <b>기본은 7장</b>이고, 이야기가 가장 자연스럽게 이어지는 길이입니다. 맨 위 <b>[⏱ 1분] [⏱ 2분] [⏱ 3분]</b> 버튼을 누르면 장 수가 자동으로 맞춰지고, 길이에 맞게 이야기 구성도 달라집니다(1분 5장 · 2분 11장 · 3분 16장). 표지는 따로 한 장이 더 나옵니다(7장이면 총 8개 프롬프트).</div>
             </li>
             <li class="flex gap-3 bg-white border-2 border-indigo-300 rounded-2xl p-3.5 shadow-sm">
                 <span class="shrink-0 w-9 h-9 rounded-full bg-indigo-700 text-white font-black flex items-center justify-center text-base shadow">3</span>
@@ -274,7 +516,7 @@
                     <span class="bg-violet-700 text-white text-xs font-black px-3 py-1.5 rounded-full shadow">1단계</span>
                     <h2 class="text-base font-black text-violet-950">영상 주제 선택 또는 직접 입력</h2>
                 </div>
-                <textarea id="customTopicInput" rows="2" placeholder="(예: 아빠와 아들, 엄마의 된장찌개, 할머니의 손편지 → 가슴 뭉클한 감성 이야기로 만들어져요)" class="w-full p-3.5 bg-violet-50 border-3 border-violet-400 rounded-2xl text-sm font-black text-slate-950 placeholder-slate-500 focus:ring-4 focus:ring-violet-400 focus:outline-none resize-none mb-3 shadow-inner"></textarea>
+                <textarea id="customTopicInput" rows="2" placeholder="(예: 며느리를 무시하던 시어머니의 통쾌한 최후 등)" class="w-full p-3.5 bg-violet-50 border-3 border-violet-400 rounded-2xl text-sm font-black text-slate-950 placeholder-slate-500 focus:ring-4 focus:ring-violet-400 focus:outline-none resize-none mb-3 shadow-inner"></textarea>
                 <button onclick="generateCustomStory()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-base font-black py-3.5 px-4 rounded-2xl transition shadow-lg flex items-center justify-center gap-2 border-2 border-emerald-300">
                     ✨ 나만의 주제 적용하기
                 </button>
@@ -357,7 +599,9 @@
                     <span class="bg-blue-700 text-white text-xs font-black px-3 py-1 rounded-full shadow">씬 선택</span>
                     <span class="text-xs sm:text-sm font-black text-blue-950">원하시는 씬 개수를 선택하세요 (5장 ~ 30장):</span>
                 </div>
-                <div class="flex flex-wrap gap-2.5" id="sceneCountButtonsContainer"></div>
+                <div class="flex flex-wrap gap-2.5 w-full" id="sceneCountButtonsContainer"></div>
+                <div id="lenPlanBox" class="w-full bg-white border-2 border-indigo-300 rounded-2xl p-3 text-xs sm:text-sm"></div>
+                <label class="w-full flex items-center gap-2 bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 text-xs sm:text-sm font-black text-rose-950 cursor-pointer"><input type="checkbox" id="ctaChk" checked onchange="setCta(this.checked)" style="width:20px;height:20px"> 📣 마지막 장면에 "구독·좋아요" 한마디 넣기 (구독자 늘리기)</label>
             </div>
 
             <!-- [참교육 전용: 인기 스토리 유형 TOP5] -->
@@ -429,96 +673,12 @@
         ];
 
         // 씬 번호와 전체 씬 개수에 따라 중복 없이 순차적으로 진행되는 서사 생성 함수
-        // ===== 💗 나만의 주제 = 감성 이야기 엔진 =====
-        let emoMode = false;
-        const EMO_PEOPLE = [
-            [/할머니/, '할머니', 4, 'Korean grandmother, ~78, silver hair in a bun, pink knit cardigan', '할머니'],
-            [/할아버지/, '할아버지', 4, 'Korean grandfather, ~80, white hair, gray flat cap, brown wool jacket', '할아버지'],
-            [/아빠|아버지|부친/, '아버지', 3, 'Korean father, early 70s, short gray hair, brown knit vest over a checkered shirt', '아버지'],
-            [/엄마|어머니|모친/, '어머니', 3, 'Korean mother, early 70s, short gray permed hair, lavender cardigan', '어머니'],
-            [/선생님|스승|은사/, '선생님', 3, 'retired Korean teacher, 70s, round glasses, tweed jacket', '선생님'],
-            [/시어머니/, '시어머니', 3, 'Korean mother-in-law, 70s, short permed hair, plum cardigan', '어머님'],
-            [/장인|장모/, '장모님', 3, 'Korean mother-in-law, 70s, short gray hair, beige cardigan', '장모님'],
-            [/남편/, '남편', 2, 'Korean husband, 60s, glasses, gray sweater', '여보'],
-            [/아내|부인|마누라/, '아내', 2, 'Korean wife, 60s, short brown hair, coral cardigan', '여보'],
-            [/친구|동창|단짝/, '친구', 2, 'Korean old friend, 60s, warm smile, olive jacket', '친구야'],
-            [/형|오빠/, '형', 2, 'Korean older brother, 50s, navy jacket', '형'],
-            [/언니|누나/, '언니', 2, 'Korean older sister, 50s, shoulder-length hair, cream sweater', '언니'],
-            [/동생/, '동생', 1, 'Korean younger sibling, 40s, denim shirt', '동생아'],
-            [/며느리/, '며느리', 1, 'Korean daughter-in-law, 40s, ponytail, light blue blouse', '얘야'],
-            [/사위/, '사위', 1, 'Korean son-in-law, 40s, white shirt, navy cardigan', '자네'],
-            [/제자/, '제자', 1, 'Korean former student, 40s, neat suit', '자네'],
-            [/아들/, '아들', 1, 'Korean son, 40s, navy cardigan over a white shirt', '아들아'],
-            [/딸/, '딸', 1, 'Korean daughter, 40s, long black hair, beige knit sweater', '우리 딸'],
-            [/손주|손자|손녀|아이|아기/, '손주', 0, 'Korean grandchild, ~8, bright yellow sweater', '우리 강아지']
-        ];
-        const EMO_PLACES = [
-            [/고향|시골|농사|밭|논/, 'a Korean countryside house yard with a persimmon tree and a wooden porch, golden afternoon light'],
-            [/병원|병실|입원|아프/, 'a quiet Korean hospital room with a window of soft morning light and flowers on the table'],
-            [/바다|바닷가|항구/, 'a calm Korean seaside at sunset with a small fishing boat'],
-            [/시장|장터/, 'a warm traditional Korean market alley with food stalls'],
-            [/기차|역|정류장|버스/, 'a small Korean rural train station platform at dusk'],
-            [/학교|교실|졸업/, 'an old Korean school classroom with wooden desks and afternoon sunlight'],
-            [/부엌|밥|김치|요리|도시락|된장/, 'a cozy Korean home kitchen with steam rising from a pot, warm light'],
-            [/명절|설날|추석|생일/, 'a Korean family home living room set for a holiday meal, warm lamps'],
-            [/결혼|웨딩/, 'a bright Korean wedding hall waiting room with flowers']
-        ];
-        function emoCast(topic) {
-            const found = [];
-            EMO_PEOPLE.forEach(p => { const m = p[0].exec(topic); if (m && !found.some(f => f.ko === p[1])) { const own = /^(아빠|엄마|아버지|어머니)$/.test(m[0]) ? m[0] : null; found.push({ idx: m.index, ko: own || p[1], age: p[2], en: p[3], call: own || p[4] }); } });
-            found.sort((a, b) => a.idx - b.idx);
-            let P, S;
-            if (found.length >= 2) { const a = found[0], b = found[1]; if (a.age > b.age) { S = a; P = b; } else { P = a; S = b; } }
-            else if (found.length === 1) { const a = found[0]; if (a.age >= 2) { S = a; P = { ko: '주인공', age: a.age === 2 ? 2 : 1, en: 'Korean adult child, 40s, navy cardigan over a white shirt', call: '' }; } else { P = a; S = { ko: '어머니', age: 3, en: 'Korean mother, early 70s, short gray permed hair, lavender cardigan', call: '어머니' }; } }
-            else { P = { ko: '주인공', age: 1, en: 'Korean woman, 40s, shoulder-length black hair, cream knit sweater', call: '' }; S = { ko: '어머니', age: 3, en: 'Korean mother, early 70s, short gray permed hair, lavender cardigan', call: '어머니' }; }
-            const peer = P.age === S.age;
-            const place = firstRule(EMO_PLACES, topic) || 'a cozy Korean home living room with old family photos on the wall, warm afternoon light';
-            return { P, S, peer, place };
-        }
-        // [화자, 존댓말(아랫사람→윗사람) 대사, 반말(또래) 대사]
-        const EMO_BEATS = [
-            { sp: 'P', up: ['{C}, 그때 기억나세요? 우리 참 행복했었는데.', '그 시절엔 몰랐어요. 그게 얼마나 큰 사랑이었는지.'], peer: ['그때 기억나? 우리 참 행복했었지.', '그 시절엔 몰랐어. 그게 얼마나 소중했는지.'],
-              a: 'sharing an old memory in a soft nostalgic flashback, faded warm film colors, gentle smiles', n: t => `"${t}", 오래된 추억 하나가 조용히 마음의 문을 엽니다.` },
-            { sp: 'S', up: ['바쁜데 뭐 하러 왔어. 나는 괜찮다.', '내 걱정은 말아라. 너만 잘 지내면 된다.'], peer: ['바쁜데 뭐 하러 왔어. 난 괜찮아.', '내 걱정은 하지 마. 너만 잘 지내면 돼.'],
-              a: 'the loved one smiling faintly while hiding loneliness, the protagonist quietly noticing the tired hands and gray hair', n: t => '괜찮다는 말 뒤에는, 오래 참아 온 그리움이 숨어 있었습니다.' },
-            { sp: 'P', up: ['왜 이제야 알았을까요… 늘 제 곁에 계셨는데.', '이렇게 많이 기다리고 계셨던 거예요?'], peer: ['왜 이제야 알았을까… 늘 내 곁에 있었는데.', '이렇게 많이 기다리고 있었던 거야?'],
-              a: 'the protagonist finding an old photo album and handwritten letters, eyes slowly filling with emotion', n: t => '빛바랜 사진 한 장에서, 주인공은 늘 곁에 있던 사랑을 깨닫습니다.' },
-            { sp: 'P', up: ['{C}, 이번엔 제가 옆에 있을게요.', '이제는 제가 손 꼭 잡아 드릴게요.'], peer: ['이번엔 내가 옆에 있을게.', '이제는 내가 손 꼭 잡아 줄게.'],
-              a: 'the protagonist sitting close beside the loved one and gently taking their hand, soft window light', n: t => '이번에는 주인공이 먼저, 조용히 손을 내밉니다.' },
-            { sp: 'S', up: ['고맙다… 그 말 한마디가 듣고 싶었다.', '네가 와 줘서, 정말 고맙다.'], peer: ['고마워… 그 말 한마디가 듣고 싶었어.', '와 줘서 정말 고마워.'],
-              a: 'the loved one with teary eyes and a trembling smile, holding the protagonist\'s hand tightly', n: t => '참아 왔던 마음이, 따뜻한 한마디에 눈물이 되어 흐릅니다.' },
-            { sp: 'P', up: ['사랑해요. 그동안 말 못 해서 죄송해요.', '고맙습니다. 저를 키워 주셔서.'], peer: ['고마워. 그동안 말 못 해서 미안해.', '늘 내 편이 되어 줘서, 정말 고마워.'],
-              a: 'the two embracing warmly with quiet tears, camera slowly circling them', n: t => '말로 다 하지 못한 마음이, 따뜻한 포옹으로 전해집니다.' }
-        ];
-        const EMO_END = { up: '함께 있는 지금 이 순간이, 저에게는 가장 큰 선물이에요.', peer: '함께 있는 지금 이 순간이, 우리에게 가장 큰 선물이야.',
-            a: 'the two smiling side by side in golden sunset light, the camera slowly pulling back to show the whole warm scene', n: t => `"${t}", 사랑은 늦어도 결코 늦지 않습니다. 오늘, 소중한 사람에게 마음을 전해 보세요.` };
-        const EMO_SHOT = ['close-up on their faces', 'close-up on their hands', 'wide shot of the room in warm light'];
-        const EMO_CONNECT = ['그리고', '그 순간', '조용히'];
-        function emoOn() { return emoMode && !seriesMode; }
-        function emoPos(index, total) { const isEnd = index === total; const pos = isEnd ? 6 : Math.floor((index - 1) * 6 / Math.max(1, total - 1)); const first = isEnd ? index : Math.floor((pos * (total - 1) + 5) / 6) + 1; return { isEnd, pos, k: isEnd ? 0 : index - first }; }
-        function emoStep(index, total, topic) {
-            const p = emoPos(index, total), t = topic;
-            if (p.isEnd) return { character: 'The protagonist and the loved one', action: EMO_END.a, narration: EMO_END.n(t) };
-            const b = EMO_BEATS[p.pos];
-            return { character: 'The protagonist and the loved one', action: b.a + (p.k > 0 ? ', ' + EMO_SHOT[(p.k - 1) % EMO_SHOT.length] : ''), narration: (p.k > 0 ? EMO_CONNECT[(p.k - 1) % EMO_CONNECT.length] + ' ' : '') + b.n(t) };
-        }
-        function emoDialogue(index, total, topic) {
-            const c = emoCast(topic), p = emoPos(index, total), reg = c.peer ? 'peer' : 'up';
-            let sp, line;
-            if (p.isEnd) { sp = 'P'; line = EMO_END[reg]; }
-            else { const b = EMO_BEATS[p.pos]; sp = b.sp; line = b[reg][p.k % 2]; }
-            line = line.replace('{C}, ', c.S.call && !/아$|야$|자네|얘야/.test(c.S.call) ? c.S.call + ', ' : '');
-            const who = sp === 'P' ? c.P : c.S;
-            return { role: sp === 'P' ? 'the protagonist' : 'the loved one', ko: who.ko, line, key: sp === 'P' ? 'P' : 'S', angry: false };
-        }
-        function emoFillCast(topic) {
-            const c = emoCast(topic);
-            [['castP', c.P.en], ['castA', c.S.en], ['castS', c.S.en + ' (the loved one)'], ['castSet', c.place], ['castT', '']].forEach(x => { const e = document.getElementById(x[0]); if (e) e.value = x[1]; });
-            protLabel = c.P.ko; antLabel = c.S.ko;
-        }
-        // ===== /감성 이야기 엔진 =====
         function getUniqueDistributedStep(catKey, index, total, topic) {
-            if (emoOn()) return emoStep(index, total, topic);
+            const r = getUniqueDistributedStepRaw(catKey, index, total, topic);
+            if (ctaOn && index === total) r.narration = r.narration + ' ' + ctaText();
+            return r;
+        }
+        function getUniqueDistributedStepRaw(catKey, index, total, topic) {
             let character = "A Korean protagonist";
             let action = "";
             let narration = "";
@@ -757,6 +917,103 @@
         }));
         const CHEOLGUK_CONNECT = ["이어서,", "바로 그 순간,", "잠시 후,", "그러자,", "곧이어,"];
         const CHEOLGUK_SHOT = ["close-up on face", "wide establishing shot", "over-the-shoulder shot", "slow push-in", "low-angle shot"];
+        // ===== 길이별 전개 엔진 (1분·2분·3분 모두 이야기가 자연스럽게 이어지도록) =====
+        // 이야기는 7단계(0 상황·1 갈등·2 긴장·3 반전시작·4 결정적 공개·5 사과/여파·6 교훈)로 짜여 있고,
+        // 짧을 때는 꼭 필요한 단계만 고르고, 길 때는 단계마다 "새 내용의 보강 장면"을 넣습니다(같은 장면 반복 없음).
+        let ctaOn = true;
+        const PH_SHORT = {
+            0: { 5: [0, 1, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] }, 1: { 5: [0, 1, 3, 4, 6], 6: [0, 1, 2, 3, 5, 6] },
+            2: { 5: [0, 1, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] }, 3: { 5: [0, 1, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] },
+            4: { 5: [0, 1, 2, 3, 6], 6: [0, 1, 2, 3, 5, 6] }, 5: { 5: [0, 1, 2, 5, 6], 6: [0, 1, 2, 3, 5, 6] },
+            6: { 5: [0, 2, 3, 4, 6], 6: [0, 1, 2, 3, 4, 6] }, 7: { 5: [0, 1, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] }
+        };
+        const EXT_ORDER = [2, 1, 4, 3, 5, 0, 2, 1, 4, 3, 5, 0];
+        const _planMemo = {};
+        function phasePlan(total, ty) {
+            const key = total + '_' + ty; if (_planMemo[key]) return _planMemo[key];
+            const seq = [];
+            if (total <= 4) { for (let i = 0; i < total - 1; i++) seq.push({ pos: Math.round(i * 5 / Math.max(1, total - 2)), e: -1 }); seq.push({ pos: 6, e: -1 }); }
+            else if (total < 7) { (PH_SHORT[ty] || PH_SHORT[0])[total].forEach(p => seq.push({ pos: p, e: -1 })); }
+            else {
+                const extra = total - 7, ext = [0, 0, 0, 0, 0, 0], over = [0, 0, 0, 0, 0, 0];
+                for (let n = 0; n < extra; n++) { const p = EXT_ORDER[n % EXT_ORDER.length]; if (n < EXT_ORDER.length) ext[p]++; else over[p]++; }
+                for (let p = 0; p < 6; p++) {
+                    seq.push({ pos: p, e: -1 });
+                    for (let j = 0; j < over[p]; j++) seq.push({ pos: p, e: 'r', rk: j + 1 });
+                    for (let j = 0; j < ext[p]; j++) seq.push({ pos: p, e: j });
+                }
+                seq.push({ pos: 6, e: -1 });
+            }
+            return (_planMemo[key] = seq);
+        }
+        function phAt(index, total, topic) { const p = phasePlan(total, pickCheolgukType(topic)); return p[Math.min(Math.max(index, 1), p.length) - 1]; }
+        function revealPos(total, topic) { return phasePlan(total, pickCheolgukType(topic)).some(x => x.pos === 4 && x.e === -1) ? 4 : 3; }
+        // 보강 장면: [역할, 영어 연출, 나레이션, 대사]  (역할 P 주인공 · A 상대 · S 주변 인물)
+        const EXT = {
+            mr: [
+                [['S', "Korean onlookers nearby glancing over uneasily, nobody stepping in", "주변 사람들도 불편한 기색이지만, 아무도 선뜻 나서지 못합니다.", "저기, 분위기가 좀 이상한데요…"], ['P', "the protagonist taking a slow breath, keeping a polite and composed expression", "주인공은 숨을 고르며 정중한 태도를 잃지 않습니다.", "괜찮습니다. 차분하게 이야기 나누시죠."]],
+                [['A', "the antagonist raising his voice even louder, waving his hands and ignoring everyone's looks", "상대는 주변 시선은 아랑곳없이 목소리를 더 높입니다.", "내가 누군지 알고 이러는 겁니까? 똑바로 하세요!"], ['S', "a Korean bystander stepping forward to calm him down but being waved away rudely", "보다 못한 한 사람이 말려 보지만, 상대는 그 사람까지 몰아세웁니다.", "저기요, 그만하세요. 너무 심하신 거 아닙니까?"]],
+                [['S', "Korean onlookers sensing the mood quietly begin to shift, leaning in curiously", "그런데 이때, 분위기가 묘하게 달라지기 시작합니다. 진짜 이야기는 지금부터입니다.", "어? 뭔가 달라졌는데… 무슨 일이지?"], ['P', "the protagonist raising calm confident eyes, ready to answer", "주인공의 눈빛이 달라집니다. 이제 준비는 끝났습니다.", "이제 제가 말씀드릴 차례입니다."]],
+                [['S', "Korean onlookers nodding and whispering as the situation visibly turns around", "지켜보던 사람들이 하나둘 고개를 끄덕이며 수군거립니다.", "어머, 그럼 지금까지 저분이 잘못한 거였어?"], ['A', "the antagonist's smirk fading as he glances around nervously for the first time", "비웃던 상대의 표정이 처음으로 흔들리기 시작합니다.", "왜, 왜들 그렇게 쳐다보세요? 내가 뭘…"]],
+                [['P', "the protagonist calmly laying out the facts one by one in front of everyone", "주인공은 흥분하지 않고 사실을 하나씩 차분하게 짚어 갑니다.", "사실만 말씀드리겠습니다. 하나씩 확인해 보시죠."], ['A', "the antagonist speechless with mouth open, unable to argue back", "할 말을 잃은 상대는 아무 반박도 하지 못합니다.", "그, 그게… 아니, 그러니까…"]],
+                [['S', "Korean onlookers watching quietly with relieved faces as the offender lowers his head", "조용히 지켜보던 사람들 사이로 시원한 한숨이 번집니다.", "속이 다 시원하네요. 자업자득입니다."], ['P', "the protagonist accepting the apology with a calm dignified nod", "주인공은 사과를 담담히 받아들이며 고개를 끄덕입니다.", "사과는 받겠습니다. 다음부터는 조심하세요."]]
+            ],
+            cr: [
+                [['S', "Korean villagers nearby glancing over uneasily, nobody daring to step in", "마을 사람들도 불편한 기색이지만, 감히 나서지 못합니다.", "쯧쯧, 저러다 큰일 나겠구먼."], ['P', "the protagonist taking a slow breath and standing politely with composure", "주인공은 숨을 고르며 예를 갖춰 조용히 서 있습니다.", "소인은 괜찮으니 노여움을 푸십시오."]],
+                [['A', "the antagonist shouting even louder, waving his arms and ignoring the villagers' looks", "상대는 주변 눈길도 아랑곳없이 더욱 큰 소리로 호통을 칩니다.", "내가 누구인 줄 알고 이러느냐! 썩 물러가라!"], ['S', "an old villager stepping forward to calm him down but being waved away rudely", "보다 못한 노인 하나가 말려 보지만 호통만 돌아올 뿐입니다.", "이보시오, 너무하시는 게 아니오?"]],
+                [['S', "Korean villagers sensing the mood quietly begin to shift, leaning in curiously", "그런데 이때, 분위기가 묘하게 달라지기 시작합니다. 진짜 이야기는 지금부터입니다.", "어? 분위기가 어째 이상하구먼."], ['P', "the protagonist raising calm confident eyes, ready to answer", "주인공의 눈빛이 달라집니다. 이제 준비는 끝났습니다.", "이제 소인의 말씀을 들어 보십시오."]],
+                [['S', "Korean villagers nodding and whispering as the situation visibly turns around", "구경하던 사람들이 고개를 끄덕이며 수군거리기 시작합니다.", "허허, 그럼 저자가 잘못한 것이로구나!"], ['A', "the antagonist's smirk fading as he glances around nervously for the first time", "비웃던 상대의 얼굴이 처음으로 흔들립니다.", "왜, 왜들 그렇게 쳐다보느냐…"]],
+                [['P', "the protagonist calmly laying out the facts one by one in front of everyone", "주인공은 흥분하지 않고 있었던 일을 하나씩 차분히 짚어 갑니다.", "있었던 일을 하나씩 아뢰겠습니다."], ['A', "the antagonist speechless with mouth open, unable to argue back", "할 말을 잃은 상대는 아무 반박도 하지 못합니다.", "그, 그것은… 아니, 그러니까…"]],
+                [['S', "Korean villagers watching quietly with relieved faces as the offender lowers his head", "조용히 지켜보던 사람들 사이로 시원한 한숨이 번집니다.", "속이 다 시원하구먼. 자업자득이오."], ['P', "the protagonist accepting the apology with a calm dignified nod", "주인공은 사과를 담담히 받아들이며 고개를 끄덕입니다.", "사과는 받겠소. 다음부터는 조심하시오."]]
+            ],
+            mw: [
+                [['S', "friendly Korean people nearby smiling gently at the protagonist", "주변 사람들의 따뜻한 눈길이 조용히 하루를 감싸 줍니다.", "오늘은 날씨도 참 좋네요."], ['P', "the protagonist pausing to look around the familiar place with a gentle thoughtful expression", "주인공은 익숙한 풍경 앞에서 잠시 걸음을 멈추고 마음을 가다듬습니다.", "오늘은 왠지 좋은 일이 생길 것 같네요."]],
+                [['S', "friendly Korean people sensing that something special is about to happen", "그런데 오늘은 어딘가 특별한 기운이 감돕니다. 곧 무슨 일이 일어날 것만 같습니다.", "어? 오늘은 뭔가 다른데요?"], ['P', "the protagonist listening attentively with a warm curious look", "주인공은 귀를 기울이며 다정하게 살펴봅니다.", "무슨 일이 있나요? 천천히 말씀해 보세요."]],
+                [['S', "two hands warmly clasped together, people exchanging gentle looks", "말없이 마주 잡은 손에 따뜻한 마음이 전해집니다.", "말이 없어도 마음이 느껴지네요."], ['P', "the protagonist smiling softly and nodding with gratitude", "주인공은 조용히 미소 지으며 고개를 끄덕입니다.", "고맙습니다. 정말 따뜻한 마음이에요."]],
+                [['S', "smiles spreading across the faces of the people around", "주변 사람들의 얼굴에도 환한 웃음이 번져 갑니다.", "보고만 있어도 마음이 따뜻해지네요."], ['P', "the protagonist with glistening eyes and a warm joyful smile", "주인공의 눈가에도 따뜻한 기쁨이 어립니다.", "이렇게 기쁜 날이 또 올까 싶습니다."]],
+                [['S', "people sharing tea and listening to each other's stories", "따뜻한 차를 나누며 서로의 이야기에 귀를 기울입니다.", "이렇게 앉아 이야기하니 참 좋네요."], ['S', "people laughing together warmly", "웃음소리가 어우러지며 분위기가 더욱 포근해집니다.", "하하, 오늘은 정말 기억에 남을 하루예요."]],
+                [['S', "someone quietly offering a heartfelt thank-you", "고마운 마음이 담긴 한마디가 조용히 건네집니다.", "그동안 정말 고마웠어요. 잊지 않겠습니다."], ['P', "the protagonist holding hands warmly with a tender look", "서로의 손을 꼭 잡은 채 따뜻한 눈빛을 나눕니다.", "저도 고맙습니다. 오래오래 건강하세요."]]
+            ],
+            cw: [
+                [['S', "friendly Korean villagers nearby smiling gently at the protagonist", "마을 사람들의 따뜻한 눈길이 조용히 하루를 감싸 줍니다.", "오늘은 날씨도 참 좋구려."], ['P', "the protagonist pausing to look around the familiar village with a gentle thoughtful expression", "주인공은 익숙한 마을 앞에서 잠시 걸음을 멈추고 마음을 가다듬습니다.", "오늘은 어쩐지 좋은 일이 생길 듯하구려."]],
+                [['S', "friendly Korean villagers sensing that something special is about to happen", "그런데 오늘은 어딘가 특별한 기운이 감돕니다. 곧 무슨 일이 일어날 것만 같습니다.", "어허, 오늘은 뭔가 다른 듯하구려."], ['P', "the protagonist listening attentively with a warm curious look", "주인공은 귀를 기울이며 다정하게 살펴봅니다.", "무슨 일이오? 천천히 말씀해 보시오."]],
+                [['S', "two hands warmly clasped together, villagers exchanging gentle looks", "말없이 마주 잡은 손에 따뜻한 마음이 전해집니다.", "말이 없어도 마음이 느껴지는구려."], ['P', "the protagonist smiling softly and nodding with gratitude", "주인공은 조용히 미소 지으며 고개를 끄덕입니다.", "고맙소. 참으로 따뜻한 마음이오."]],
+                [['S', "smiles spreading across the faces of the villagers around", "주변 사람들의 얼굴에도 환한 웃음이 번져 갑니다.", "보고만 있어도 마음이 따뜻해지는구려."], ['P', "the protagonist with glistening eyes and a warm joyful smile", "주인공의 눈가에도 따뜻한 기쁨이 어립니다.", "이렇게 기쁜 날이 또 있을까 싶소."]],
+                [['S', "villagers sharing tea and listening to each other's stories", "따뜻한 차를 나누며 서로의 이야기에 귀를 기울입니다.", "이리 마주 앉아 이야기하니 참 좋구려."], ['S', "villagers laughing together warmly", "웃음소리가 어우러지며 분위기가 더욱 포근해집니다.", "허허, 오늘은 오래도록 기억에 남겠소."]],
+                [['S', "someone quietly offering a heartfelt thank-you", "고마운 마음이 담긴 한마디가 조용히 건네집니다.", "그간 참으로 고마웠소. 잊지 않겠소이다."], ['P', "the protagonist holding hands warmly with a tender look", "서로의 손을 꼭 잡은 채 따뜻한 눈빛을 나눕니다.", "나도 고맙소. 오래오래 강건하시오."]]
+            ]
+        };
+        function extOf(topic, pos, e) {
+            const ty = pickCheolgukType(topic), warm = ty >= 5, cls = isClassicTopic(topic);
+            const it = ((EXT[(cls ? 'c' : 'm') + (warm ? 'w' : 'r')] || [])[pos] || [])[e];
+            if (!it) return null;
+            const role = it[0], hb = cls ? ' in hanbok' : '';
+            const c = role === 'P' ? (warm ? 'The kind Korean protagonist' : 'The calm Korean protagonist')
+                : role === 'A' ? 'The arrogant Korean offender'
+                : (warm ? (cls ? 'Friendly Korean villagers' : 'Friendly Korean neighbors') : (cls ? 'Korean villagers' : 'Korean onlookers'));
+            return { role, who: role === 'P' ? 'the protagonist' : role === 'A' ? 'the antagonist' : 'the extras', c: c + hb, a: it[1] + (cls ? ', in a traditional Joseon setting' : ''), n: it[2], l: it[3] };
+        }
+        function ctaText() {
+            if (seriesMode && seriesEp < 3) return '다음 편도 기대해 주세요. 구독하면 놓치지 않아요.';
+            return isClassicTopic(currentTopicTitle) ? '재미있으셨다면 구독과 좋아요 부탁드리오.' : '재미있으셨다면 구독과 좋아요 부탁드려요.';
+        }
+        function setCta(v) { ctaOn = !!v; if (currentTopicTitle) updateInterface(); }
+        const PH_LABEL_R = ['상황', '갈등', '긴장·전환', '반전 시작', '결정적 공개', '사과·여파', '교훈'];
+        const PH_LABEL_W = ['평온한 시작', '작은 사건', '따뜻한 손길', '기쁨', '마음 나눔', '보답', '여운'];
+        function renderLenPlan() {
+            const box = document.getElementById('lenPlanBox'); if (!box) return;
+            const total = currentScenesCount, sec = (total + 1) * 10;
+            const t = currentTopicTitle, ty = t ? pickCheolgukType(t) : 0, L = ty >= 5 ? PH_LABEL_W : PH_LABEL_R;
+            const plan = phasePlan(total, ty);
+            const chips = ['<span style="background:#fde68a;border:2px solid #f59e0b;border-radius:10px;padding:1px 7px;font-weight:900">표지·훅</span>']
+                .concat(plan.map((x, i) => `<span style="background:${x.e === -1 || x.e === 'r' ? '#e0e7ff' : '#dcfce7'};border:2px solid ${x.e === -1 || x.e === 'r' ? '#818cf8' : '#4ade80'};border-radius:10px;padding:1px 7px;font-weight:800">${i + 1} ${L[x.pos]}${x.pos === 6 && ctaOn ? '+구독' : ''}</span>`));
+            const m = Math.floor(sec / 60), ss = sec % 60;
+            box.innerHTML = `<div style="font-weight:900;color:${sec > 180 ? '#be123c' : '#14532d'}">⏱ 표지 포함 ${total + 1}개 × 10초 = 약 ${m}분${ss ? ' ' + ss + '초' : ''} ${sec > 180 ? '⚠️ 3분 초과 → 일반 영상으로 올라갑니다' : '✅ 쇼츠로 올릴 수 있어요'}${seriesMode ? ' (시리즈는 편당 7장 고정)' : ''}</div>`
+                + `<div style="margin-top:4px;font-size:12px;font-weight:700;color:#334155">📐 이 길이의 이야기 구성 <span style="color:#16a34a">(초록=길이에 맞춰 새로 넣은 보강 장면)</span></div>`
+                + `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-size:12px">${chips.join('')}</div>`;
+        }
+        // ===== /길이별 전개 엔진 =====
+
 
         const CHEOLGUK_GROUPS = [["동창회서 무시당한 친구가 회사 대표", "허름한 노인을 쫓아낸 백화점 직원", "신입에게 막말한 선배와 진짜 회장님", "시골 할머니 무시한 은행 직원의 후회", "배달기사 하대한 입주민, 건물주였다", "청소부로 오해한 교수에게 반말한 학생", "낡은 점퍼 손님 내쫓은 딜러의 최후", "알바생 무시한 진상, 본사 사장 딸이었다", "면접장서 비웃던 면접관이 만난 대표", "노점상 할머니 무시한 갑부 며느리", "택시기사 얕보던 승객과 전직 판사", "무명배우 비웃던 감독과 대배우", "이삿짐 일꾼 무시한 이웃, 집주인이었다", "새치기하던 환자 앞에 나타난 병원장", "검소한 신부 무시한 시댁, 재벌 상속녀였다", "수리기사 무시한 부장, 대주주 아들이었다", "등산복 노인 무시한 호텔 직원의 반전", "초보 운전자 조롱한 차주, 정비소 사장", "어린 점장 무시한 어르신, 건물주였다", "인턴 갑질한 팀장, 인턴이 오너 손자", "놀부, 거지 행색 아우를 쫓아냈다가", "변학도 앞에 나타난 암행어사", "거지 차림 걸인 내쫓은 고을 부자 영감", "온달, 바보라 놀리던 이들의 최후", "선녀와 나무꾼, 숨긴 날개옷의 정체", "콩쥐, 구박하던 팥쥐 모녀의 몰락", "심청, 아버지를 속인 화주승의 최후", "장화홍련, 계모의 거짓말 들통", "방자전, 신분 무시하던 도령의 반전", "금도끼 은도끼, 욕심쟁이의 몰락", "흥부, 박씨 하나로 뒤집은 인생", "허생, 장사꾼 무시한 양반의 낭패", "박문수, 암행 점검에 걸린 탐관오리", "춘향, 사또의 수청 요구 응징", "별주부, 거짓말한 용궁 관리 응징", "의좋은 형제 갈라놓던 이웃", "도깨비방망이, 욕심쟁이 형의 최후", "호랑이와 곶감, 허세 부리다 혼쭐", "해와 달, 남매 속인 호랑이 응징", "우렁각시, 총각 재산 노린 사기꾼"], ["블랙박스로 끝낸 보복운전자 응징", "CCTV로 밝혀진 주차장 뺑소니", "녹음 파일로 뒤집은 막말 상사", "카톡 캡처로 끝낸 거짓말쟁이 이웃", "택배 도난범을 잡은 현관 카메라", "층간소음 가해자가 놓친 소음 측정 기록", "월급 떼먹던 사장 앞에 내민 근무기록", "시험 부정 누명을 벗긴 필적 증거", "가게 앞 쓰레기 투기범의 CCTV 박제", "환불 거부 업체에 내민 통화 녹음", "없던 일이라던 시어머니 폭언 녹음", "거짓 눈물 연기한 진상 손님의 영상", "주차 시비 이웃과 블랙박스 한 방", "공금 빼돌린 팀장, 회계 기록으로 발각", "거짓 소문 퍼뜨린 동료와 메신저 기록", "헬스장 사기 트레이너를 잡은 계약 영상", "중고거래 사기꾼 잡은 채팅 캡처", "전세 사기 집주인 앞에 내민 등기부", "몰래 촬영하던 진상 손님을 찾은 증거", "적반하장 접촉사고 가해자와 영상", "학원 원장의 부당 해고를 뒤집은 문자", "카페 진상 손님의 거짓 클레임 영상", "무단 침입 이웃을 잡은 도어 카메라", "마트 도둑 누명 벗긴 CCTV", "허위 후기 쓴 경쟁업체와 로그 기록", "술자리 갑질 상사를 기록한 단체 대화", "택시 바가지 기사를 잡은 영수증", "이삿짐 파손 발뺌과 이삿날 영상", "보험 사기범을 잡은 블랙박스 전체 영상", "회식 강요 부장과 근로기준법 기록", "대리 시험 부탁한 동창과 통화 기록", "부실 시공업체와 현장 사진 기록", "암행어사, 숨겨둔 증거물로 뒤집은 판결", "원님 재판, 증거로 뒤집은 판결", "콩쥐의 찢긴 옷이 밝힌 계모의 학대", "장화홍련, 철산 부사 앞에서 밝혀진 진실", "쥐 둔갑 설화, 가짜를 가려낸 증거", "서동요, 퍼뜨린 소문의 출처 추적", "흥부, 제비 다리 부러뜨린 놀부의 증거", "호랑이 눈썹으로 거짓말쟁이 가려내기"], ["식당서 난동 부린 진상 영상 박제", "지하철 노약자석 무법자 박제", "목줄 없는 무개념 견주 영상", "도로 한복판 보복운전 영상 확산", "엘리베이터 갑질 입주민 영상", "마트 직원에게 소리친 손님 영상", "인플루언서 협찬 갑질 폭로", "무단 투기범이 박제된 동네 게시판", "알바 급여 떼먹은 사장의 후기 폭로", "캠핑장 쓰레기 방치 진상 영상", "카페 노트북 점거 진상 손님 박제", "장애인 주차구역 상습 주차 영상", "새치기 아저씨의 큰소리와 영상 반전", "응급실 난동자 영상 확산", "학부모 갑질 녹취 폭로", "배달 리뷰 협박범의 신상 박제", "해수욕장 바가지 업주 영상 폭로", "놀이터 독점하던 무개념 보호자", "숙박 환불 거부 갑질 사장 폭로", "공공장소 담배 진상 영상과 과태료", "기내 난동 승객 영상 확산", "도서관서 소란 피우던 진상의 반전", "주민 단톡방 갑질 반장 폭로", "골프장 캐디 갑질 손님 영상", "헬스장 기구 독점 진상 영상", "전통시장 상인 무시한 손님 영상", "택배 기사에게 막말한 고객 영상", "버스 기사 무시하던 승객 영상", "이웃 흡연 진상 폭로 영상", "극장 소란 관객 영상 확산", "공연장 새치기 팬 영상 확산", "공원 취식 진상 영상 박제", "놀부, 온 마을에 소문난 심보", "변학도, 한양까지 퍼진 탐관오리 소문", "팥쥐 모녀, 장터에 퍼진 소문의 반전", "흥부 놀부, 온 고을이 지켜본 형제 갈등", "뺑덕어멈, 속인 사연이 온 동네 소문", "방귀쟁이 며느리, 소문난 방귀의 반전", "소금장수 속이던 욕심쟁이, 장터 소문", "신분 자랑하던 도령, 방자 덕에 소문난 망신"], ["임대료 두 배 요구한 건물주의 몰락", "계약 조항 무시한 하청 갑질 상무", "부당 해고 통보한 사장과 노동청", "퇴직금 안 준 업주의 철퇴", "일방 계약 해지한 업체의 위약금", "보증금 안 돌려주던 집주인과 내용증명", "악성 민원 학부모와 교사 보호 규정", "층간소음 가해자와 관리규약 조항", "단가 후려치기 대기업과 공정위", "프랜차이즈 본사 갑질과 가맹사업법", "수당 안 주던 사장과 근로계약서", "허위 광고 업체와 소비자원", "임차인 쫓아내려던 건물주의 패배", "공사 대금 떼먹은 원청과 하도급법", "환불 거부 원장과 환불 규정", "헬스장 먹튀 사장과 소비자 보호", "택배 분실 발뺌 업체와 약관 조항", "관리비 횡령한 관리소장의 적발", "입찰 담합한 업체 철퇴", "무급 노동 시킨 회사와 근로감독", "계약서 한 줄로 뒤집은 분양 사기", "렌터카 수리비 바가지와 계약 조항", "회식 강요 부장과 괴롭힘 신고", "산후휴가 막은 사장의 철퇴", "무단 해고한 점장과 구제 신청", "부당 계약 요구한 제작사의 패배", "프리랜서 대금 떼먹은 의뢰인 철퇴", "통신사 위약금 갑질과 약관 심사", "고객 정보 유출한 업체의 철퇴", "허위 매물 올린 중개인의 면허 정지", "전세 특약 한 줄로 막은 사기", "스톡옵션 약속 뒤집은 대표의 패소", "탐관오리, 암행 감사에 걸린 세곡 횡령", "놀부 땅문서, 흥부의 문서 한 줄 반전", "이방, 장부 조작 적발", "허생, 독점 횡포 부린 상인 응징", "변학도 직권남용, 어사 출두 철퇴", "공양미 삼백 석 사기 문서 적발", "고을 원님, 판결로 뒤집은 땅 분쟁", "박문수, 곡식 장부로 적발한 비리"], ["막말하던 손님이 면접장서 만난 직원", "신입을 괴롭힌 선배의 승진 탈락", "거지 취급한 사람이 찾아온 거래처", "갑질한 고객이 다시 찾은 가게의 반전", "알바 무시한 학생의 취업 면접 반전", "주차장 새치기한 차주와 중요한 계약", "층간소음 이웃이 만난 새 집주인", "진상 손님이 병원서 만난 의사의 반전", "소개팅서 웨이터에게 막말한 남자의 최후", "환승 연애 속인 사람의 인과응보", "동료 공 가로챈 대리의 마지막 보고", "수습 사원 무시하던 팀장의 인사 평가", "커닝하던 친구가 만난 시험 감독관", "시어머니 구박하던 며느리의 입장 역전", "가난한 친구 무시한 결혼식 반전", "길 묻던 노인 외면한 사람의 면접", "아이 학대한 보호자의 CCTV 반전", "빌려간 돈 안 갚던 동창의 부메랑", "마트 직원 무시한 손님과 취업 면접", "유산 독차지한 형제의 몰락", "거짓 소문 퍼뜨린 사람의 부메랑", "배달 기사에 막말한 고객의 반전", "후배 무시하던 선배와 재회한 회사", "비싼 차 자랑하던 지인의 몰락", "식당 불평만 하던 손님의 반전", "이웃집 험담하던 사람의 소문", "아이 방치한 부모의 부메랑", "돈 자랑하던 사촌의 파산", "시험지 유출한 학생의 반전", "무례한 단골에게 돌아온 마지막 주문", "놀부의 제비 다리 학대 부메랑", "선비와 호랑이, 약속 어긴 이의 반전", "콩쥐 신발, 새엄마 모녀의 부메랑", "토끼와 거북이, 방심한 도전자의 몰락", "개미와 베짱이, 놀던 이의 후회", "은혜 갚은 까치, 구해준 이의 보답", "욕심쟁이 영감, 금덩이 대신 후회", "도깨비 감투, 거만한 갑부의 낭패", "혹부리 영감, 욕심쟁이 이웃의 반전", "나무꾼, 도끼 잃은 정직한 청년의 보답"]];
         const CHEOLGUK_TYPE_MAP = {};
@@ -809,7 +1066,6 @@
             } else { const e = document.getElementById('castT'); if (e) e.value = isOtherCat() ? deriveOtherCard(topic).T : ''; }
             protLabel = currentCategory === 'senior' ? '할머니' : '주인공';
             antLabel = currentCategory === 'senior' ? '청년' : '상대';
-            if (emoOn()) emoFillCast(topic);
         }
 
         function castRules(sty) {
@@ -903,13 +1159,9 @@
         };
         const TH_X = /키오스크|셀프 계산대|무인 점포|무인 매장|무인 카페|ATM|접수기|발권기|정산기|체크인|보이스피싱|스미싱|택배|택시 앱|배달 앱|병원|약국|은행|지하철|버스|공항|호텔|주차장|엘리베이터|아파트|식당|카페|마트|편의점|백화점|시장|회사|사무실|학교|학원|결혼식|동창회|회식|면접|전세|월세|환불|계약|중고거래/;
         function themeX(topic) { const m = TH_X.exec(splitTitle(topic)[0]) || TH_X.exec(topic); return m ? m[0] : ''; }
-        function themePos(index, total) {
-            if (index === total) return 6;
-            if (total <= 1) return 0;
-            return Math.min(5, Math.round((index - 1) * 5 / Math.max(1, total - 2)));
-        }
+        function themePos(index, total, topic) { return phAt(index, total, topic).pos; }
         function themeBeat(index, total, topic) {
-            const ev = themeEv(topic), pos = themePos(index, total), C = TH_COMMON, E = TH_EV[ev], sp = splitTitle(topic);
+            const ev = themeEv(topic), ph = phAt(index, total, topic), pos = ph.pos, C = TH_COMMON, E = TH_EV[ev], sp = splitTitle(topic);
             const both = 'the protagonist and the antagonist';
             const opening = { w: 'P', a: "the protagonist calmly dealing with the matter while the antagonist stands right nearby, looking on impatiently", l: "잠시만요, 금방 해결하겠습니다.", n: `${sp[0]}. 이야기는 바로 여기서 시작됩니다.` };
             for (const r of DLG_KIND) if (r[0].test(sp[0])) { opening.l = r[1]; break; }
@@ -921,30 +1173,31 @@
             else if (pos === 4) { b = E[2]; who = 'the antagonist'; }
             else if (pos === 5) { b = TH_TAIL[ev]; who = 'the antagonist'; }
             else { b = { w: 'P', a: C[6].a, l: TH_END[ev], n: `"${sp[0]}" 이야기, ${C[6].n}` }; who = 'the protagonist'; }
+            if (ph.e >= 0) { const xx = extOf(topic, pos, ph.e); if (xx) { b = { w: xx.role, a: xx.a, l: xx.l, n: xx.n }; who = xx.who; } }
             const X = themeX(topic);
             const NOX = [['{X} 쪽 카메라에', '주변 카메라에'], ['{X} 앞에서 있었던 일을', '여기서 있었던 일을'], ['{X}에서 한 일이', '방금 한 일이'], ['{X} 이용 규정', '이용 규정'], ['{X} 규정', '규정'], ['{X}에서 하신 말씀,', '지금까지 하신 말씀,']];
             const fx = t => { if (X) return t.replace(/\{X\}/g, X); NOX.forEach(p => { t = t.split(p[0]).join(p[1]); }); return t.replace(/\{X\}\s?/g, ''); };
             b = Object.assign({}, b, { l: fx(b.l), n: fx(b.n) });
-            return { b, who, pos, ev, sp };
+            return { b, who, pos, ev, sp, ph };
         }
         function themeStep(index, total, topic) {
-            const { b, who, pos, sp } = themeBeat(index, total, topic);
+            const { b, who, pos, sp, ph } = themeBeat(index, total, topic);
             let action = b.a, narration = b.n;
-            if (pos === 0) action += `; the situation: "${sp[0]}"`;
-            if (pos === 4) {
+            const baseB = ph.e === -1;
+            if (pos === 0 && baseB) action += `; the situation: "${sp[0]}"`;
+            if (pos === revealPos(total, topic) && baseB) {
                 const tw = ((document.getElementById('castT') || {}).value || '').trim();
                 if (tw) action += `; the reveal: ${tw}`;
                 if (sp[1]) narration = `그리고 밝혀진 반전, ${sp[1]}. ` + narration;
             }
-            let k = 0;
-            for (let j = index - 1; j >= 1 && themePos(j, total) === pos; j--) k++;
+            const k = ph.e === 'r' ? ph.rk : 0;
             if (k > 0) { action += ", " + CHEOLGUK_SHOT[(k - 1) % CHEOLGUK_SHOT.length]; narration = CHEOLGUK_CONNECT[(k - 1) % CHEOLGUK_CONNECT.length] + " " + narration; }
             let r = { character: who, action, narration };
             r = applySoda(r, index, total);
             return roleify(r);
         }
         function themeDialogue(index, total, topic) {
-            const { b, pos } = themeBeat(index, total, topic);
+            const { b, pos, ph } = themeBeat(index, total, topic);
             let key = b.w, line = b.l;
             const isEnd = index === total;
             if (isEnd && sodaLevel === 'mild') { key = 'P'; line = "진심이 느껴지네요. 다음부턴 조심해 주세요."; }
@@ -953,8 +1206,7 @@
             let title = '대표님';
             for (const r of TITLE_KO_RULES) if (r[0].test(tw)) { title = r[1]; break; }
             line = line.replace(/\{T\}/g, title);
-            let k = 0;
-            for (let j = index - 1; j >= 1 && themePos(j, total) === pos; j--) k++;
+            const k = ph.e === 'r' ? ph.rk : 0;
             if (k > 0) line = DLG_CONNECT[(k - 1) % DLG_CONNECT.length] + line;
             return { role: ROLE_EN[key], ko: ROLE_KO[key], line, key, angry: key === 'A' && pos === 1 };
         }
@@ -1017,7 +1269,7 @@
         // ===== /캐릭터 시트 =====
 
         // ===== 추가 기능 모음 =====
-        let refMode = false, subOn = true, clipSec = 8, voStyle = 0, copiedIdx = new Set(), includeVO = false, sodaLevel = 'normal', listMode = 'cat';
+        let refMode = false, subOn = true, clipSec = 10, voStyle = 0, copiedIdx = new Set(), includeVO = false, sodaLevel = 'normal', listMode = 'cat';
         function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
         function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -1163,7 +1415,11 @@
             copyTextDirect(prompts[i].text, prompts[i].name + ' 프롬프트가 복사되었습니다!');
             markCopied(i);
         }
-        function coverNarration(t) { if (emoOn()) return `가슴 한편에 오래 남아 있던 이야기, "${t}". 지금부터 들려 드립니다.`; return `모두를 경악게 한 그 이야기, "${t}". 지금 그 서막이 열립니다.`; }
+        function coverNarration(t) {
+            const ty = pickCheolgukType(t), cl = isClassicTopic(t);
+            if (ty >= 5) return `"${t}". ${cl ? '옛 이야기 한 자락' : '마음이 따뜻해지는 이야기'}, 지금 시작합니다.`;
+            return `"${t}". ${cl ? '끝까지 들으면 무릎을 칠 이야기' : '끝까지 보시면 속이 뻥 뚫립니다'}.`;
+        }
         function copyAllNarration() {
             let lines = ['[표지] ' + coverNarration(currentTopicTitle)];
             for (let i = 1; i <= currentScenesCount; i++) lines.push(`[${i}번 씬] ` + getUniqueDistributedStep(currentCategory, i, currentScenesCount, currentTopicTitle).narration);
@@ -1171,6 +1427,13 @@
         }
         function toggleVO() { includeVO = !includeVO; updateInterface(); }
         function cycleVoStyle() { voStyle = (voStyle + 1) % 3; updateInterface(); }
+        let advOpen = false;
+        function createHint() {
+            const ua = navigator.userAgent;
+            if (/Android/i.test(ua)) return '📱 위의 <b>초록 버튼을 누르면 복사되고 유튜브 크리에이트가 바로 열립니다.</b> 열리면 입력칸을 길게 눌러 <b>붙여넣기</b>를 누르세요.';
+            if (/iPhone|iPad|iPod/i.test(ua)) return '🍎 아이폰은 복사만 되고 크리에이트가 자동으로 열리지 않습니다. 복사 후 <b>유튜브 크리에이트 앱을 직접 열어</b> 붙여넣으세요. (아이폰용 앱은 일부 나라에서만 제공 [확인 필요])';
+            return '💻 PC에서는 복사만 됩니다. 유튜브 크리에이트는 <b>스마트폰 앱</b>이라 폰에서 이 화면을 열어 사용하세요.';
+        }
         function renderCopyToolbar(container) {
             const prompts = getAllPrompts();
             const nextI = prompts.findIndex((_, k) => !copiedIdx.has(k));
@@ -1211,9 +1474,24 @@
             const tip = document.createElement('div');
             tip.className = "text-xs font-black text-slate-700 bg-white border-2 border-fuchsia-300 rounded-2xl p-3";
             tip.innerText = "💡 유튜브 크리에이트는 그림 첨부가 안 됩니다. 인물이 달라지면 ① 같은 장면을 2~3번 다시 만들어 옷 색깔이 가장 비슷한 것을 고르고 ② 캐릭터 시트의 옷 색·소품을 더 또렷하게 고치세요. (얼굴은 조금씩 달라져도 옷 색이 같으면 같은 인물로 보입니다)";
-            row.appendChild(b1); row.appendChild(b2); row.appendChild(b5); row.appendChild(b8); row.appendChild(b6); row.appendChild(b7); row.appendChild(sec); row.appendChild(b4); row.appendChild(b3);
-            if (seriesMode) bar.appendChild(buildSeriesRow());
-            bar.appendChild(nb); bar.appendChild(row); bar.appendChild(tip);
+            row.appendChild(b1);
+            const adv = document.createElement('details');
+            adv.className = "w-full bg-white/70 border-2 border-slate-300 rounded-2xl p-2";
+            adv.open = advOpen;
+            adv.addEventListener('toggle', () => { advOpen = adv.open; });
+            const sm = document.createElement('summary');
+            sm.className = "cursor-pointer select-none font-black text-sm sm:text-base text-slate-800 p-2";
+            sm.innerText = "⚙️ 소리·자막·고급 설정 (필요할 때만 눌러서 열기)";
+            const row2 = document.createElement('div'); row2.className = "flex flex-wrap gap-2 mt-2";
+            [b2, b5, b8, b6, b7, sec, b4, b3].forEach(x => row2.appendChild(x));
+            adv.appendChild(sm); adv.appendChild(row2); adv.appendChild(tip);
+            const hint = document.createElement('div');
+            hint.className = "text-xs sm:text-sm font-black text-emerald-950 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-2.5 mb-1";
+            hint.innerHTML = createHint();
+            if (seriesMode) container.appendChild(buildSeriesRow());
+            nb.style.cssText = "position:sticky;top:calc(var(--lbH,60px) + 6px);z-index:40;min-height:58px";
+            container.appendChild(nb);
+            bar.appendChild(hint); bar.appendChild(row); bar.appendChild(adv);
             container.appendChild(bar);
         }
 
@@ -1225,20 +1503,21 @@
             const THUMBS = [["그 순간 모두 얼어붙었다", "정체를 알고 소름"], ["증거가 나오자 끝났다", "녹화본 공개"], ["영상 퍼지자 난리났다", "박제당한 최후"], ["규정 한 줄에 무너졌다", "법대로 처리"], ["돌고 돌아 만났다", "인과응보 정석"], ["따뜻한 마음이 돌아왔다", "눈물 나는 반전"], ["다시 만났다", "눈물 나는 재회"], ["작은 기적이 일어났다", "모두가 울었다"]];
             const story = true;
             const thumb = story ? THUMBS[pickCheolgukType(t)] : ["결말이 충격적이다", "끝까지 보세요"];
-            const tags = (emoOn() ? ['#shorts', '#쇼츠', '#감동', '#가족', '#눈물주의'] : ['#shorts', '#쇼츠', '#사이다', '#반전', '#통쾌']).concat(seriesMode ? ['#시리즈'] : []);
+            const tags = ['#shorts', '#쇼츠', '#사이다', '#반전', '#통쾌'].concat(seriesMode ? ['#시리즈'] : []);
             if (cat === 'cheolguk') tags.push('#참교육', '#인과응보');
             else if (cat === 'senior') tags.push('#시니어', '#키오스크', '#어르신', '#디지털');
             else tags.push('#이야기');
             if (CHEOLGUK_CLASSIC_SET.has(t)) tags.push('#전래동화', '#고전', '#옛이야기');
             const first = getUniqueDistributedStep(cat, 1, currentScenesCount, t).narration;
-            const last = getUniqueDistributedStep(cat, currentScenesCount, currentScenesCount, t).narration;
+            const last = getUniqueDistributedStepRaw(cat, currentScenesCount, currentScenesCount, t).narration;
             const desc = `${first}\n\n${last}\n\n구독과 좋아요는 큰 힘이 됩니다 🙏\n※ 이 영상은 창작된 이야기로, 실제 인물·사건과 무관합니다.\n\n${tags.join(' ')}`;
             return [
-                { label: '제목 후보 1', text: `${emoOn() ? '[감동]' : '[사이다]'} ${sh(t, 40)}${seriesMode ? ' [' + seriesEp + '화]' : ''}` },
-                { label: '제목 후보 2', text: `${sh(t, 34)}… 끝까지 보면 ${emoOn() ? '눈물' : '소름'} #shorts` },
-                { label: '제목 후보 3', text: `${emoOn() ? '마지막에 눈물 납니다' : '결말이 통쾌합니다'} | ${sh(t, 30)}` },
+                { label: '제목 후보 1', text: `[사이다] ${sh(t, 40)}${seriesMode ? ' [' + seriesEp + '화]' : ''}` },
+                { label: '제목 후보 2', text: `${sh(t, 34)}… 끝까지 보면 소름 #shorts` },
+                { label: '제목 후보 3', text: `결말이 통쾌합니다 | ${sh(t, 30)}` },
                 { label: '썸네일 문구', text: thumb.join('\n') },
                 { label: '설명란', text: desc },
+                { label: '고정 댓글 (시청자 참여 유도)', text: (pickCheolgukType(t) >= 5 ? '오늘 이야기, 마음에 와닿으셨나요? 여러분의 따뜻한 기억도 댓글로 들려주세요 😊' : '여러분이라면 어떻게 하셨을까요? 댓글로 들려주세요! 다음 이야기도 기대해 주세요 🙌') + '\n구독하고 알림 설정(🔔)하시면 새 이야기를 가장 먼저 만나요.' },
                 { label: '해시태그', text: tags.join(' ') }
             ];
         }
@@ -1363,18 +1642,21 @@
         function topicify(r, index, total, topic, ov) {
             if (CHEOLGUK_CLASSIC_SET.has(topic)) return r;
             const [setup, twist] = (isOtherCat() && !seriesMode && !SERIES_META[topic]) ? [splitBM(topic).base, ''] : splitTitle(topic);
-            const pos = ov !== undefined ? (ov === 6 ? -1 : ov) : (index === total ? -1 : Math.floor((index - 1) * 6 / (total - 1)));
+            const ph0 = ov !== undefined ? null : phAt(index, total, topic);
+            const pos = ov !== undefined ? (ov === 6 ? -1 : ov) : (ph0.pos === 6 ? -1 : (ph0.e === -1 ? ph0.pos : -2));
+            const rp = ov !== undefined ? 4 : revealPos(total, topic);
             const tw = seriesMode ? seriesRevealFor(pickCheolgukType(topic)) : ((document.getElementById('castT') || {}).value || '').trim();
             if (pos === 0) { r.action += `; the situation: "${setup}"`; r.narration = `${setup}. 이야기는 바로 여기서 시작됩니다.`; }
             if ((pos === 3 || pos === 4) && tw && !(seriesMode && seriesEp === 2)) r.action += `; the reveal: ${tw}`;
-            if (pos === 4 && twist && (!seriesMode || seriesEp === 3)) r.narration = `그리고 밝혀진 반전, ${twist}. ` + r.narration;
+            if (pos === rp && twist && (!seriesMode || seriesEp === 3)) r.narration = `그리고 밝혀진 반전, ${twist}. ` + r.narration;
             return r;
         }
         function angerify(r, index, total, topic, ov) {
             const isEnd = ov !== undefined ? ov === 6 : index === total;
             if (isEnd || pickCheolgukType(topic) >= 5) return r;
-            const pos = ov !== undefined ? ov : Math.floor((index - 1) * 6 / (total - 1));
-            if (pos === 0) r.action += ", with the antagonist standing right nearby, looking on impatiently";
+            const ph0 = ov !== undefined ? null : phAt(index, total, topic);
+            const pos = ov !== undefined ? ov : ph0.pos;
+            if (pos === 0 && (!ph0 || ph0.e === -1)) r.action += ", with the antagonist standing right nearby, looking on impatiently";
             if (pos === 1 && /antagonist/.test(r.character)) r.action += ", with an angry furrowed-brow face, glaring and scolding irritably";
             return r;
         }
@@ -1454,15 +1736,20 @@
         const ROLE_EN_OTHER = { P: 'the main character', A: 'the second character', S: 'a bystander' };
         const DLG_CONNECT = ["그리고요, ", "그런데, ", "그래서요, ", "저기, "];
         function getDialogue(index, total, topic) {
-            if (emoOn()) return emoDialogue(index, total, topic);
+            const d = getDialogueRaw(index, total, topic);
+            if (ctaOn && index === total && d.key !== 'A') d.line = d.line + ' ' + ctaText();
+            return d;
+        }
+        function getDialogueRaw(index, total, topic) {
             if (themeActive(topic)) return themeDialogue(index, total, topic);
             const srd = seriesMode && !seriesWarm();
             let ovd;
             if (srd) { const e = seriesEntry(index); if (e[0] === 'G') return fillerDialogue(e[1], topic); if (e[2] === 'hint') return fillerDialogue('HINT', topic); ovd = e[0] === 'E' ? 6 : e[1]; }
             const isEnd = srd ? ovd === 6 : index === total;
-            const pos = srd ? ovd : (isEnd ? 6 : Math.floor((index - 1) * 6 / (total - 1)));
-            const first = isEnd ? index : Math.floor((pos * (total - 1) + 5) / 6) + 1;
-            const k = (srd || isEnd) ? 0 : (index - first);
+            const ph = srd ? null : phAt(index, total, topic);
+            const pos = srd ? ovd : (isEnd ? 6 : ph.pos);
+            const k = (srd || isEnd || !ph) ? 0 : (ph.e === 'r' ? ph.rk : 0);
+            const extHit = (ph && !isEnd && ph.e >= 0) ? extOf(topic, pos, ph.e) : null;
             let role, line, roleEn, ko;
             if (false) {
                 role = DLG_ROLES_OTHER[pos]; line = (DLG_OTHER[currentCategory] || DLG_OTHER.drama)[pos]; roleEn = ROLE_EN_OTHER[role];
@@ -1471,11 +1758,12 @@
                 const classic = isClassicTopic(topic);
                 role = DLG_ROLES[ty][pos];
                 line = (classic ? DLG_CLASSIC : DLG_MODERN)[ty][pos];
-                let kindHit = false;
-                if (!classic && (ty === 0 || ty === 4) && (pos === 0 || pos === 1)) {
+                let kindHit = !!extHit;
+                if (extHit) { role = extHit.role; line = extHit.l; }
+                if (!extHit && !classic && (ty === 0 || ty === 4) && (pos === 0 || pos === 1)) {
                     for (const r of DLG_KIND) if (r[0].test(splitTitle(topic)[0])) { line = pos === 0 ? r[1] : r[2]; kindHit = true; break; }
                 }
-                if (!kindHit && currentCategory === 'senior' && pos === 1 && (ty === 0 || ty === 4)) line = "아니, 이것도 못 하세요?! 뒤에 사람들 기다리는 거 안 보여요?!";
+                if (!kindHit && !extHit && currentCategory === 'senior' && pos === 1 && (ty === 0 || ty === 4)) line = "아니, 이것도 못 하세요?! 뒤에 사람들 기다리는 거 안 보여요?!";
                 if (isEnd && sodaLevel === 'mild') { role = 'P'; line = classic ? "진심이 느껴지는구려. 앞으로는 조심하시오." : "진심이 느껴지네요. 다음부턴 조심해 주세요."; }
                 if (isEnd && sodaLevel === 'spicy') { role = 'A'; line = classic ? "…내가 모든 것을 잃었구나." : "…내가 전부 잃었구나."; }
                 const tw = ((document.getElementById('castT') || {}).value || '');
@@ -1509,7 +1797,7 @@
         // ===== 자막 (영상에 넣기 + SRT 자막 대본) =====
         function subActive() { return subOn && voMode !== 'none'; }
         function toggleSub() { subOn = !subOn; updateInterface(); }
-        function setClipSec(v) { const n = Number(v); clipSec = (n >= 3 && n <= 30) ? n : 8; }
+        function setClipSec(v) { const n = Number(v); clipSec = (n >= 3 && n <= 30) ? n : 10; }
         function srtTime(t) {
             const ms = Math.round(t * 1000), p = (x, n) => String(x).padStart(n, '0');
             return `${p(Math.floor(ms / 3600000), 2)}:${p(Math.floor(ms % 3600000 / 60000), 2)}:${p(Math.floor(ms % 60000 / 1000), 2)},${p(ms % 1000, 3)}`;
@@ -1822,7 +2110,6 @@
         // ===== /추가 기능 모음 =====
 
         function pickCheolgukType(topic) {
-            if (emoOn()) return 5;
             if (seriesMode) return seriesArcFor(topic, seriesEp);
             if (cheolgukType !== 'auto') return Number(cheolgukType);
             if (CHEOLGUK_TYPE_MAP[topic] !== undefined) return CHEOLGUK_TYPE_MAP[topic];
@@ -1838,10 +2125,9 @@
             if (index === total) {
                 return { character: t.end.c, action: t.end.a, narration: t.end.n(tt) };
             }
-            const L = t.beats.length, n = total - 1;
-            const pos = Math.floor((index - 1) * L / n);
-            const first = Math.floor((pos * n + L - 1) / L);
-            const k = (index - 1) - first;
+            const ph = phAt(index, total, topic), pos = ph.pos;
+            if (ph.e >= 0) { const x = extOf(topic, pos, ph.e); if (x) return { character: x.c, action: x.a, narration: x.n }; }
+            const k = ph.e === 'r' ? ph.rk : 0;
             const b = t.beats[pos];
             const narration = (k > 0 ? CHEOLGUK_CONNECT[(k - 1) % CHEOLGUK_CONNECT.length] + " " : "") + b.n(tt);
             const action = b.a + (k > 0 ? ", " + CHEOLGUK_SHOT[(k - 1) % CHEOLGUK_SHOT.length] : "");
@@ -1946,13 +2232,24 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderSceneCountButtons();
-            truePerfectReset();
+            truePerfectReset(true);
         });
 
         function renderSceneCountButtons() {
             const container = document.getElementById('sceneCountButtonsContainer');
             if(!container) return;
             container.innerHTML = '';
+            [['1분', 5], ['2분', 11], ['3분', 16]].forEach(([lab, count]) => {
+                const btn = document.createElement('button');
+                btn.id = `btn-len-${lab}`;
+                btn.onclick = () => setScenes(count);
+                btn.className = count === currentScenesCount
+                    ? "px-4 py-3 rounded-2xl bg-emerald-600 text-white font-black transition shadow-md text-sm sm:text-base border-2 border-emerald-900"
+                    : "px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-black border-2 border-emerald-500 transition text-sm sm:text-base shadow-sm";
+                btn.innerText = `⏱ ${lab} (${count}장)`;
+                container.appendChild(btn);
+            });
+            const sep = document.createElement('span'); sep.className = 'w-full text-xs font-black text-slate-600'; sep.innerText = '또는 장 수를 직접 고르기 (표지는 따로 +1):'; container.appendChild(sep);
             [5, 7, 10, 15, 20, 25, 30].forEach(count => {
                 const btn = document.createElement('button');
                 btn.id = `btn-scene-${count}`;
@@ -1960,9 +2257,10 @@
                 btn.className = count === currentScenesCount 
                     ? "px-3.5 py-2 rounded-2xl bg-blue-600 text-white font-black transition shadow-md text-xs sm:text-sm" 
                     : "px-3.5 py-2 rounded-2xl bg-white hover:bg-blue-100 text-blue-900 font-black border-2 border-blue-300 transition text-xs sm:text-sm shadow-sm";
-                btn.innerText = `${count}장`;
+                btn.innerText = `${count}장` + ((count + 1) * 10 > 180 ? ' (3분 넘음)' : '');
                 container.appendChild(btn);
             });
+            renderLenPlan();
         }
 
         function switchCategory(catKey) {
@@ -2019,7 +2317,6 @@
         function filterTopics() { renderTopicList(); }
 
         function selectTopic(title) {
-            emoMode = false;
             currentTopicTitle = title.replace(/\s*\[\d+\]$/, '').replace(/^\d+\.\s*/, '');
             document.getElementById('activeTitle').innerText = currentTopicTitle;
             document.getElementById('customTopicInput').value = currentTopicTitle;
@@ -2073,12 +2370,10 @@
             let val = document.getElementById('customTopicInput').value.trim();
             if(!val) { alert('주제를 입력해주세요!'); return; }
             currentTopicTitle = val;
-            emoMode = true;
             document.getElementById('activeTitle').innerText = val;
             fillCast();
-            if (typeof setBgm === 'function') setBgm('따스한 감성 발라드');
             updateInterface();
-            alert('💗 나만의 주제가 감성 이야기로 만들어졌습니다!\n(추억 → 그리움 → 깨달음 → 다가감 → 고백 → 포옹 → 따뜻한 결말)');
+            alert('✨ 나만의 주제가 적용되었습니다!');
         }
 
         function setScenes(count) {
@@ -2129,6 +2424,7 @@
         }
 
         function updateInterface() {
+            renderLenPlan();
             if(!currentTopicTitle) return;
 
             let btnContainer = document.getElementById('sequentialButtonsContainer');
@@ -2162,7 +2458,7 @@
                     ? "w-full bg-gradient-to-r from-rose-700 to-pink-700 hover:from-rose-800 hover:to-pink-800 text-white text-sm sm:text-base font-black py-4 px-5 rounded-3xl shadow-xl transition text-center mb-3.5 flex flex-col items-center justify-center gap-1 border-3 border-amber-300" 
                     : "w-full bg-gradient-to-r from-indigo-700 to-violet-700 hover:from-indigo-800 hover:to-violet-800 text-white text-sm sm:text-base font-black py-4 px-5 rounded-3xl shadow-xl transition text-center mb-3.5 flex flex-col items-center justify-center gap-1 border-3 border-indigo-300";
                 
-                let btnTitle = isEnding ? `🎬 [${i}번 씬 - ★ ${emoOn() ? '감동 결말' : '사이다 결말'}] 영문 프롬프트 복사${lenTag(scenePromptText)}` : `🎬 [${i}번 씬] 고유 서사 영상 프롬프트 복사${lenTag(scenePromptText)}`;
+                let btnTitle = isEnding ? `🎬 [${i}번 씬 - ★ 사이다 결말] 영문 프롬프트 복사${lenTag(scenePromptText)}` : `🎬 [${i}번 씬] 고유 서사 영상 프롬프트 복사${lenTag(scenePromptText)}`;
 
                 let b = document.createElement('button');
                 if (copiedIdx.has(i)) btnTitle = '✅ ' + btnTitle;
@@ -2216,7 +2512,7 @@
                 
                 sceneDiv.innerHTML = `
                     <div class="flex justify-between items-center border-b-2 pb-3 ${isEnding ? 'border-rose-300' : 'border-indigo-300'}">
-                        <span class="text-base sm:text-lg font-black ${isEnding ? 'text-rose-950' : 'text-indigo-950'}">🎬 [${i}번째 씬${isEnding ? (emoOn() ? ' - ★ 가슴 뭉클한 감동 결말' : ' - ★ 통쾌한 사이다 결말') : ''}] 고유 서사 연출 씬</span>
+                        <span class="text-base sm:text-lg font-black ${isEnding ? 'text-rose-950' : 'text-indigo-950'}">🎬 [${i}번째 씬${isEnding ? ' - ★ 통쾌한 사이다 결말' : ''}] 고유 서사 연출 씬</span>
                     </div>
                     <div>
                         <span class="text-xs font-black ${isEnding ? 'text-rose-950' : 'text-indigo-950'} block mb-1.5">🚫 [화면 자막 없음 - 한국인 주연 순수 영상 프롬프트]</span>
@@ -2549,7 +2845,7 @@ window.retroClose=function(){document.getElementById('retroOverlay').style.displ
  function $(i){return document.getElementById(i);}
  function paintAuto(){var b=$('cbAuto');if(b)b.innerHTML=autoOn()?'⚡ 복사하면 바로 열기: 켜짐 (끄기)':'⚡ 복사하면 바로 열기: 꺼짐 (켜기)';}
  function cancel(){clearTimeout(timer);clearInterval(tick);timer=tick=null;var c=$('cbCount');if(c)c.style.display='none';}
- window.createIntentUrl=function(){return 'intent://#Intent;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';};
+ window.createIntentUrl=function(){return 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';};
  window.createBarHide=function(){cancel();$('createBar').style.display='none';};
  window.createOpen=function(keep){
   if(!keep)cancel();
@@ -2569,10 +2865,20 @@ window.retroClose=function(){document.getElementById('retroOverlay').style.displ
   paintAuto();
   var isC=(kind!=='other');
   $('cbOpen').style.display=isC?'block':'none';
-  $('cbBtns').style.display=isC?'flex':'none';
+  $('cbBtns').style.display=(isC&&isAndroid())?'flex':'none';
   $('cbHelp').style.display=isC?'block':'none';
   bar.style.display='block';
   if(!isC){timer=setTimeout(window.createBarHide,2200);return;}
+  if(!isAndroid()){
+   var hh=$('cbHelp'),ob=$('cbOpen'),cc=$('cbCount');
+   var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+   if(ob)ob.innerHTML=ios?'🍎 아이폰은 자동으로 열리지 않습니다':'📱 PC에서는 크리에이트가 열리지 않습니다 (폰 전용 앱)';
+   if(hh&&ios)hh.innerHTML='✅ <b>복사는 완료</b>되었습니다. 유튜브 크리에이트 앱을 <b>직접 열어</b> 입력칸을 길게 눌러 <b>붙여넣기</b> 하세요.<br>※ 아이폰용 크리에이트는 일부 나라에서만 제공됩니다 [확인 필요] <a href="https://apps.apple.com/app/id6476327393" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:900;text-decoration:underline">App Store에서 확인</a>';
+   else if(hh)hh.innerHTML='✅ <b>복사는 완료</b>되었습니다. 유튜브 크리에이트는 <b>스마트폰 앱</b>이라 PC에서는 연결되지 않습니다.<br>① 폰에서 이 주소를 열어 같은 방법으로 복사하거나 ② 복사한 글을 <b>카카오톡 \'나와의 채팅\'</b>에 붙여넣어 폰으로 보낸 뒤 크리에이트에 붙여넣으세요.';
+   if(cc)cc.style.display='none';
+   return;
+  }
+  var ob2=$('cbOpen');if(ob2)ob2.innerHTML='🎬 유튜브 크리에이트 열기';
   if(autoOn()&&isAndroid()){
    var c=$('cbCount');c.style.display='block';c.textContent='🎬 유튜브 크리에이트를 여는 중… (안 열리면 위 초록 버튼을 누르세요)';
    window.createOpen(true);
@@ -2581,5 +2887,417 @@ window.retroClose=function(){document.getElementById('retroOverlay').style.displ
 })();
 </script>
 
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);};
+ var KEY='lf_v1', abortFlag=false, busy=false;
+
+ // ----- 롱폼 전용 주제 8분류 × 100 -----
+ var LF_CATS=[
+ {k:'drama',n:'인기 드라마',
+  S:['재벌가에 숨겨진 막내딸','이혼 후 십 년 만에 만난 첫사랑','병원 로비에서 뒤바뀐 두 아이','시장 골목 국밥집 사장님의 정체','하루아침에 파산한 사장의 아내','가짜 며느리로 들어간 집의 진실','삼십 년 만에 열린 낡은 편지함','쌍둥이 자매가 맞바꾼 인생','퇴직금을 모두 걸고 시작한 작은 식당','결혼식 날 사라진 신랑의 반지'],
+  H:['모두가 숨겨 온 비밀이 드러났다','마지막 회에서 모든 것이 뒤집혔다','눈물로 시작해 웃음으로 끝난 한 해','가족이 처음으로 한자리에 모였다','복수가 아닌 용서를 택한 이유','끝까지 지켜 낸 단 하나의 약속','그리고 십 년 뒤, 진짜 주인이 돌아왔다','아무도 몰랐던 한 사람의 선택','서로 다른 두 가족이 하나가 되기까지','한 장의 사진이 바꿔 놓은 운명'],
+  F:'도입 30초에 가장 큰 반전의 단서를 먼저 보여 줍니다 → 챕터마다 "다음이 궁금한" 끝맺음 → 마지막 챕터는 용서·화해 같은 감정 정리로 마무리합니다.'},
+ {k:'cheolguk',n:'참교육·사이다',
+  S:['마트에서 직원을 무시한 손님','주차장을 막아 놓고 큰소리친 이웃','며느리에게 막말만 하던 시어머니','후배의 성과를 가로챈 팀장','공공장소에서 새치기를 한 사람','층간소음을 모른 척하던 윗집','돈만 빌리고 연락을 끊은 친구','노인을 얕보고 가격을 속인 상인','식당에서 반말로 주문하던 손님','단체방에서 뒷말을 하던 모임 회원'],
+  H:['정중하게, 그러나 단호하게 되돌려 준 하루','끝까지 참고 기다린 사람의 통쾌한 한마디','증거 하나로 상황이 완전히 뒤집혔다','모두가 박수를 치게 된 결말','사과를 받아 낸 가장 품위 있는 방법','결국 제 발로 찾아와 고개를 숙였다','뿌린 대로 거둔다는 말의 진짜 뜻','조용히 준비한 반전의 한 방','지켜보던 사람들이 하나둘 나서기 시작했다','화내지 않고 이기는 법을 보여 주다'],
+  F:'1챕터에 무례한 상황을 구체적으로 보여 줍니다 → 중반에 주인공의 인내와 증거 모으기 → 후반에 폭력·욕설 없이 정중하지만 단호한 반격 → 마지막에 사과와 깨달음. (시청자가 일상에서 겪은 무례한 상황과 맞닿을 때 사이다 콘텐츠가 공감을 얻는다는 분석이 있습니다.)'},
+ {k:'daily',n:'감성·일상',
+  S:['새벽 시장에서 만난 할머니의 국밥 한 그릇','오래된 우체통에 도착한 아들의 편지','퇴직 후 처음 맞이한 평일 아침','손주가 그려 준 가족 그림 한 장','비 오는 날 버스 정류장에서 만난 사람','엄마의 낡은 재봉틀이 남긴 이야기','삼십 년 단골 이발소의 마지막 날','친정집 마당 감나무 아래의 약속','혼자 사는 이웃과 나눈 김치 한 통','오랜만에 꺼내 본 결혼 사진첩'],
+  H:['하루가 조용히 따뜻해졌다','잊고 지낸 마음을 다시 찾았다','눈물이 날 만큼 고마운 저녁이었다','작은 친절이 큰 선물이 된 이야기','그날 이후 우리 가족이 달라졌다','오래 참아 온 말을 드디어 꺼냈다','평범해서 더 특별했던 하루','다시 걸어갈 힘을 얻은 계절','세월이 가르쳐 준 가장 큰 행복','마지막까지 남은 건 사람의 온기였다'],
+  F:'소리·냄새·날씨 같은 풍경 묘사를 풍부하게 하고, 속도는 천천히 가져갑니다 → 잠들기 전 들어도 편안한 목소리 톤 → 마지막은 따뜻한 한 문장으로 닫습니다.'},
+ {k:'yadam',n:'야담',
+  S:['한양 선비와 주막 주모의 내기','암행어사를 몰라본 고을 부자','장터에서 사라진 비단 한 필의 수수께끼','가난한 훈장님이 얻은 뜻밖의 보물','고을 원님을 골려 준 영리한 하인','삼 년 동안 비를 기다린 농부의 마을','과거 시험장에서 벌어진 대리 시험 소동','달밤에 고개를 넘던 보부상의 하룻밤','효자문에 얽힌 며느리의 숨은 사연','쌀독이 비어 가던 대감댁의 비밀'],
+  H:['끝내 밝혀진 놀라운 진상','지혜 하나로 위기를 넘긴 사람','욕심이 부른 뜻밖의 결말','한밤중에 드러난 숨은 주인공','고을 사람들이 입을 모아 칭송한 이유','거짓이 무너지고 진실이 일어서다','말 한마디가 운명을 갈랐다','사흘 만에 뒤집힌 재판','은혜를 갚은 뜻밖의 손님','백 년이 지나도 전해지는 이야기'],
+  F:'도입에 수수께끼나 사건을 던집니다 → 지혜·재치로 풀어 가는 과정 → 교훈 한 줄. 말투는 "~했답니다" 같은 옛이야기체로 통일합니다.'},
+ {k:'mindam',n:'민담',
+  S:['산골 마을 도깨비와 나무꾼의 약속','호랑이를 속인 토끼의 열두 고개','은혜 갚은 까치와 가난한 선비','곶감을 두려워한 호랑이 이야기','마을 입구 서낭당을 지키는 할아버지','둔갑한 여우와 마음씨 고운 총각','무쇠솥에서 나온 작은 도깨비','물동이에 담긴 달님의 소원','게으른 아들이 얻은 신기한 박씨','개울을 건너려던 노인과 두꺼비'],
+  H:['착한 마음이 복이 되어 돌아왔다','욕심쟁이가 받은 우스운 벌','꾀 하나로 호랑이를 이긴 날','산신령이 내려 준 세 가지 시험','마을 사람 모두가 함께 웃은 결말','밤새 이어진 도깨비 잔치','약속을 지킨 사람만 받은 선물','처음 듣는데 어딘가 낯익은 이야기','할머니가 들려주던 그 옛날 이야기','잠들기 전에 듣기 좋은 따뜻한 마무리'],
+  F:'"세 번의 시험"처럼 반복 구조를 씁니다 → 의성어·의태어로 재미를 살리고 → 권선징악으로 마무리합니다. 챕터마다 하나의 에피소드를 완결하면 길어도 지루하지 않습니다.'},
+ {k:'fairytale',n:'동화',
+  S:['숲속 작은 집에 사는 곰 할아버지','별을 줍는 소녀와 아기 여우','비를 무서워하던 작은 달팽이','구름 위 마을로 떠난 종이배','꽃씨 한 알을 품은 아기 다람쥐','겨울잠을 자지 못한 아기 곰','시계탑에 사는 외로운 부엉이','바닷가 등대와 어린 거북이','마법 우산을 얻은 쌍둥이 남매','노래를 잃어버린 작은 새'],
+  H:['친구가 되어 함께 걷는 길','용기를 내어 한 걸음 내디딘 하루','나눌수록 커지는 마법의 비밀','서로의 다름을 알게 된 날','잠들기 전 꼭 들려주고 싶은 이야기','포기하지 않아서 만난 기적','작은 친절이 숲 전체를 바꾸다','어두운 밤을 밝힌 작은 불빛','고마운 마음을 배운 모험','끝에서 다시 시작되는 따뜻한 약속'],
+  F:'짧은 문장과 반복되는 후렴을 쓰고, 한 챕터가 끝날 때마다 포근한 마무리 문장을 넣습니다. 무서운 장면 없이 따뜻한 교훈으로 끝냅니다.'},
+ {k:'seolhwa',n:'설화',
+  S:['천 년 묵은 느티나무에 깃든 마을의 수호신','용이 되지 못한 구렁이의 슬픈 소원','별빛을 타고 내려온 산신의 딸','마주 보는 두 바위에 얽힌 사랑','용궁에서 돌아온 어부의 하룻밤','산맥을 만든 거인 할머니','마을의 샘물을 지켜 낸 소녀','천둥 번개를 부르는 신비한 북','달에서 떨어진 옥토끼의 약속','강물에 비친 천 년의 약속'],
+  H:['대대로 전해 내려오는 신비한 유래','하늘과 땅이 함께 감동한 순간','사람의 정성이 신령을 움직였다','지금도 마을에 남아 있는 흔적','세월이 흘러도 변하지 않은 마음','작은 소원이 큰 전설이 되기까지','자연이 들려주는 오래된 약속','신비로운 밤이 지나고 맞은 새벽','대를 이어 지켜 온 마을의 규칙','먼 훗날 사람들이 기억하게 된 이름'],
+  F:'"그래서 지금도 ~가 남아 있다"는 유래담 구조로 마무리합니다 → 신비로운 분위기의 장면 묘사 → 실제 전해지는 설화와 혼동되지 않게 "창작 설화"임을 밝힙니다.'},
+ {k:'senior',n:'시니어 디지털·키오스크',
+  S:['패스트푸드 키오스크 앞에서 멈춰 선 부모님','은행 앱 이체가 두려웠던 아버지의 첫 도전','보이스피싱 문자를 알아본 어머니의 한마디','손주와 영상통화를 처음 해 본 날','배달 앱으로 처음 시킨 짜장면 한 그릇','병원 무인 접수기 앞에서 배운 용기','기차표를 스스로 예매해 본 여행','단체 채팅방에서 인기 스타가 된 할머니','스마트폰 사진첩에서 찾아낸 오래된 추억','키오스크를 비웃던 사람에게 건넨 따뜻한 한마디'],
+  H:['알고 나니 하나도 어렵지 않았다','천천히 배우니 오히려 가장 빨랐다','사기 전화를 정중히 끊어 낸 통쾌함','자녀에게 묻지 않고 혼자 해낸 하루','디지털이 무서웠던 마음이 자신감으로 바뀌다','주변 사람들이 박수를 보낸 순간','실수해도 괜찮다는 걸 배운 날','손끝 하나로 세상이 가까워졌다','배움에는 나이가 없다는 증명','오늘부터 나도 디지털 사용자'],
+  F:'이야기 중간에 ①②③ 단계별 따라 하기를 넣고, 화면의 위치·모양·색을 말로 설명합니다 → 사기·안전 주의 한 문장 포함 → 기관 전화번호·금액 같은 수치는 단정하지 않고 "확인 필요"로 안내합니다.'}
+ ];
+ var lfCat=0,lfSel=-1;
+ function lfTopics(ci){var c=LF_CATS[ci],a=[];for(var k=0;k<100;k++){var s=k%10,h=(Math.floor(k/10)+s)%10;a.push(c.S[s]+' — '+c.H[h]);}return a;}
+ function catName(){return LF_CATS[lfCat].n;}
+ window.lfRenderCats=function(){
+  var h='';LF_CATS.forEach(function(c,i){h+='<button type="button" class="lfb'+(i===lfCat?' g':'')+'" style="margin:0" onclick="lfSetCat('+i+')">'+c.n+' 100</button>';});
+  $('lfCats').innerHTML=h;$('lfFormula').innerHTML='📊 <b>'+catName()+'</b> 롱폼 작성 공식: '+LF_CATS[lfCat].F;
+ };
+ window.lfSetCat=function(i){lfCat=i;lfSel=-1;$('lfSearch').value='';lfRenderCats();lfRenderTopics();try{localStorage.setItem('lf_cat',i);}catch(e){}save();};
+ window.lfRenderTopics=function(){
+  var q=($('lfSearch').value||'').trim(),L=lfTopics(lfCat),h='',n=0;
+  L.forEach(function(t,i){if(q&&t.indexOf(q)<0)return;n++;var on=(i===lfSel);h+='<button type="button" onclick="lfPick('+i+')" style="display:block;width:100%;text-align:left;margin:3px 0;padding:10px;border-radius:10px;font-size:14px;font-weight:800;border:2px solid '+(on?'#e11d48':'#ddd6fe')+';background:'+(on?'#fef3c7':'#fff')+';cursor:pointer">'+(on?'✅ ':'')+(i+1)+'. '+t+'</button>';});
+  $('lfTopicList').innerHTML=h||'<div style="padding:10px">검색 결과가 없습니다.</div>';
+ };
+ window.lfPick=function(i){
+  lfSel=i;var t=lfTopics(lfCat)[i];$('lfTopic').value=t;lfChange();lfRenderTopics();
+  if(window.showPickToast)window.showPickToast('✅ 롱폼 주제가 선택되었습니다',t,true);
+  if(navigator.vibrate)navigator.vibrate(40);
+ };
+ window.lfRandom=function(){var i=Math.floor(Math.random()*100);$('lfSearch').value='';lfSel=i;lfRenderTopics();window.lfPick(i);var b=$('lfTopicList').querySelector('[style*="e11d48"]');if(b)b.scrollIntoView({block:'nearest'});if(window.showPickToast)window.showPickToast('🎲 랜덤 롱폼 주제가 선택되었습니다',lfTopics(lfCat)[i],true);};
+ window.lfCopyAnalysis=function(){
+  var t=topic();
+  cp('유튜브에서 한국어 "'+catName()+'" 롱폼(30분 이상) 영상을 올리는 채널을 구독자 수 순으로 1~5위까지 찾아 주세요.\n각 채널에 대해 표로 정리해 주세요: 채널명 / 구독자 수(확인 날짜) / 대표 영상 제목 3개의 공통 패턴 / 영상 길이 / 썸네일 문구 특징 / 도입 30초 구성 / 챕터(전개) 구성.\n그다음 1) 5개 채널의 공통 성공 공식 5가지 2) 우리 주제 "'+t+'"에 적용한 제목 후보 10개 3) 60분 대본의 챕터 구성안을 써 주세요.\n확인되지 않은 수치는 지어내지 말고 "[확인 필요]"로 표시하고, 근거 링크를 함께 적어 주세요.','인기 채널 분석 프롬프트가 복사되었습니다! 검색이 되는 AI(제미나이·Claude 등)에 붙여넣으세요.');
+ };
+
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({mins:$('lfMins').value,cpm:$('lfCpm').value,topic:$('lfTopic').value,cat:lfCat,chars:$('lfChars').value,plan:$('lfPlan').value,recap:$('lfRecap').value,script:$('lfScript').value,title:$('lfTitle').value}));}catch(e){}}
+ function mins(){return parseInt($('lfMins').value,10)||60;}
+ function cpm(){var v=parseInt($('lfCpm').value,10);return (v>=100&&v<=800)?v:350;}
+ function nCh(){return Math.round(mins()/10);}
+ function topic(){var t=$('lfTopic').value.trim();if(!t&&typeof currentTopicTitle!=='undefined')t=currentTopicTitle||'';return t||'(주제를 입력하세요)';}
+ function genre(){return LF_CATS[lfCat].n;}
+ function cp(text,msg){if(window.copyTextDirect)window.copyTextDirect(text,msg,'other');else{try{navigator.clipboard.writeText(text);}catch(e){}alert(msg);}}
+ function fmt(n){return n.toLocaleString('ko-KR');}
+
+ window.lfToggle=function(){
+  var p=$('lfPanel'),open=p.style.display==='none';
+  p.style.display=open?'block':'none';
+  $('lfToggle').innerHTML=open?'📺 롱폼 모드 닫기':'📺 롱폼 모드 열기 · 60분 / 90분 / 120분<br><span style="font-size:14px;font-weight:700">👆 누르면 맨 위에 단계별 사용 안내가 나옵니다</span>';
+  if(open){if(!$('lfTopic').value&&typeof currentTopicTitle!=='undefined'&&currentTopicTitle)$('lfTopic').value=currentTopicTitle;lfChange();p.scrollIntoView({behavior:'smooth',block:'start'});}
+ };
+ window.lfChange=function(){
+  var n=nCh(),per=cpm()*10;
+  $('lfCalc').innerHTML='전체 '+mins()+'분 = <b>'+n+'챕터</b> · 챕터당 약 <b>'+fmt(per)+'자</b> · 전체 약 <b>'+fmt(per*n)+'자</b>';
+  var L=$('lfChapList'),h='';
+  for(var i=1;i<=n;i++){h+='<div class="lfch"><span>'+i+'챕터 ('+((i-1)*10)+'~'+(i*10)+'분)</span><button class="lfb" type="button" onclick="lfCopyCh('+i+')">📋 '+i+'챕터 대본 프롬프트 복사</button></div>';}
+  L.innerHTML=h;
+  var s=$('lfNo'),cur=s.value||'1';s.innerHTML='';
+  for(var j=1;j<=n;j++){var o=document.createElement('option');o.value=j;o.textContent=j+'챕터 ('+((j-1)*10)+'~'+(j*10)+'분)';s.appendChild(o);}
+  s.value=(parseInt(cur,10)<=n)?cur:'1';
+  save();if(window.lfSpkLater)lfSpkLater();
+ };
+ function rule(){return '형식 규칙:\n- 나레이션(읽는 글)만 쓴다. 괄호 지문·번호·이모지·소제목·"나레이션:" 같은 머리말은 쓰지 않는다.\n- 문장은 짧게(한 문장 40자 안팎), 어려운 한자어·외래어는 피하고 듣기 쉬운 말로 쓴다.\n- 대사는 반드시 한 줄에 "이름: 대사" 형식으로 쓰고(예: 은숙: 어머님, 잠시만요.), 해설 나레이션은 이름 없이 따로 한 줄로 쓴다. 대사 안에 큰따옴표는 쓰지 않는다.\n- 같은 표현·같은 사건을 반복해서 분량을 채우지 않는다.';}
+ window.lfCopyPlan=function(){
+  var n=nCh(),t=topic(),g=genre(),c=$('lfChars').value.trim();
+  var p='너는 유튜브 롱폼 나레이션 작가다.\n주제: '+t+(g?'\n장르: '+g:'')+(c?'\n등장인물·분위기: '+c:'')+'\n총 길이: '+mins()+'분 = '+n+'챕터(챕터당 10분, 챕터당 약 '+fmt(cpm()*10)+'자).\n\n지금은 본문을 쓰지 말고 "전체 구성"만 만들어라.\n1) 등장인물 표: 이름·나이·직업·성격·말투(끝까지 바뀌지 않는 고정 설정)\n2) 챕터별 구성 표('+n+'개): 챕터 번호 / 소제목 / 핵심 사건 2~3개 / 챕터의 마지막 장면(다음 챕터가 궁금해지는 끝맺음)\n3) 전체 결말 한 문장\n'+(LF_CATS[lfCat].k==='drama'||LF_CATS[lfCat].k==='cheolguk'||LF_CATS[lfCat].k==='daily'||LF_CATS[lfCat].k==='senior'?'배경은 현대 한국으로 한다.\n':'')+'작성 공식(반드시 반영): '+LF_CATS[lfCat].F+'\n누구나 이해하기 쉬운 이야기로 구성한다. 허구의 창작 이야기이며 실존 인물·실제 사건·실제 상호는 쓰지 않는다.';
+  cp(p,'전체 구성 프롬프트가 복사되었습니다! AI에 붙여넣으세요.');
+ };
+ window.lfCopyCh=function(i){
+  var n=nCh(),t=topic(),plan=$('lfPlan').value.trim(),recap=$('lfRecap').value.trim(),last=(i===n);
+  var p='너는 유튜브 롱폼 나레이션 작가다.\n주제: '+t+'\n지금 쓸 부분: '+i+'/'+n+'챕터 (전체 '+mins()+'분 중 '+((i-1)*10)+'~'+(i*10)+'분)\n분량: 약 '+fmt(cpm()*10)+'자 (±10%)\n\n[전체 구성 — 반드시 그대로 따른다]\n'+(plan||'(전체 구성을 먼저 만들어 이 자리에 붙여넣으세요)')+'\n\n[앞 챕터 요약]\n'+(i===1?'(첫 챕터입니다. 인물 소개와 사건의 시작을 자연스럽게 보여 준다.)':(recap||'(앞 챕터 요약을 붙여넣으세요)'))+'\n\n'+i+'챕터 본문을 써라.\n'+(last?'- 마지막 챕터이므로 모든 사건을 정리하고 결말로 마무리한다.':'- 끝부분은 전체 구성에 적힌 \''+i+'챕터의 마지막 장면\'으로 끝내 다음 챕터로 이어지게 한다. 결말을 미리 말하지 않는다.')+'\n- 인물 이름·말투는 전체 구성의 고정 설정을 따른다.\n- 작성 공식: '+LF_CATS[lfCat].F+'\n'+rule();
+  cp(p,i+'챕터 프롬프트가 복사되었습니다!');
+ };
+ window.lfCopyRecap=function(){
+  cp('방금 쓴 챕터를 다음 챕터를 쓸 때 참고할 수 있게 7문장 이내로 요약해 줘.\n- 일어난 사건 순서\n- 인물들의 현재 상태·감정\n- 아직 풀리지 않은 갈등\n요약만 출력하고 다른 말은 하지 마.','요약 요청이 복사되었습니다! 받은 답을 위 \'앞 챕터 요약\' 칸에 붙여넣으세요.');
+ };
+
+ // ----- 자막 나누기 -----
+ function parseLine(p){var m=p.match(/^\s*([가-힣A-Za-z0-9]{1,8}(?: [가-힣A-Za-z0-9]{1,6})?)\s*[:：]\s*(.+)$/);if(m)return {sp:m[1].trim(),t:m[2].replace(/^["“'‘]+|["”'’]+$/g,'').trim()};return {sp:'',t:p};}
+ function splitCues(text){
+  var parts=text.replace(/\r/g,'').split(/\n+/),sents=[];
+  parts.forEach(function(p){var pl=parseLine(p),m=pl.t.match(/[^.!?。…]+[.!?。…]*["”'’)]*\s*/g);if(m)m.forEach(function(s){s=s.trim();if(s)sents.push({t:s,sp:pl.sp});});});
+  var out=[],MAX=34;
+  sents.forEach(function(o){
+   var s=o.t;
+   while(s.length>MAX){
+    var cut=s.lastIndexOf(' ',MAX);if(cut<12)cut=s.indexOf(' ',MAX);if(cut<0||cut>MAX+14)cut=MAX;
+    out.push({t:s.slice(0,cut).trim(),sp:o.sp});s=s.slice(cut).trim();
+   }
+   if(s)out.push({t:s,sp:o.sp});
+  });
+  return out;
+ }
+ var SPC=['#f472b6','#60a5fa','#34d399','#fbbf24','#a78bfa','#fb7185','#22d3ee','#f97316'],spNames=[];
+ function spColor(n){var k=spNames.indexOf(n);if(k<0){spNames.push(n);k=spNames.length-1;}return SPC[k%SPC.length];}
+ function drawTag(ctx,by,fs,name){
+  ctx.font='900 '+Math.round(fs*0.62)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  var w=ctx.measureText(name).width+36,h=Math.round(fs*0.9);
+  ctx.fillStyle=spColor(name);ctx.fillRect(25,by-h-4,w,h);ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,25+w/2,by-h/2-4);
+ }
+ function motionAmp(){var v=parseFloat(($('lfMotion')||{}).value);return isNaN(v)?0.12:v;}
+ function drawPhoto(ctx,W,H,im,fit,k,u,amp){
+  if(im.vid)amp=0;var el=im.el,cov=Math.max(W/im.width,H/im.height),mode=k%4,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,z,dx=0;
+  if(mode===0)z=1+amp*e;else if(mode===2)z=1+amp*(1-e);else{z=1+amp*0.8;dx=(mode===1?(e-0.5):(0.5-e))*amp*W*0.9;}
+  if(fit==='contain'){
+   var s0=cov*1.15;ctx.globalAlpha=.55;ctx.drawImage(el,(W-im.width*s0)/2,(H-im.height*s0)/2,im.width*s0,im.height*s0);ctx.globalAlpha=1;
+   ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);
+   var sc=Math.min(W/im.width,(H*0.78)/im.height)*z,iw=im.width*sc,ih=im.height*sc;ctx.drawImage(el,W/2+dx-iw/2,H*0.42-ih/2,iw,ih);
+  }else{
+   var sc2=cov*z,iw2=im.width*sc2,ih2=im.height*sc2;ctx.drawImage(el,(W-iw2)/2+dx,(H-ih2)/2,iw2,ih2);ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(0,0,W,H);
+  }
+ }
+ function buildCues(text,D){
+  var arr=splitCues(text),w=arr.map(function(o){return Math.max(6,o.t.replace(/\s/g,'').length);}),tot=w.reduce(function(a,b){return a+b;},0),cum=0,cues=[];
+  arr.forEach(function(o,i){var st=cum/tot*D;cum+=w[i];cues.push({s:st,e:cum/tot*D,t:o.t,sp:o.sp});});
+  return cues;
+ }
+ function audioDur(file){
+  return new Promise(function(res){
+   if(!file){res(0);return;}
+   var a=document.createElement('audio');a.preload='metadata';a.src=URL.createObjectURL(file);
+   a.onloadedmetadata=function(){res(isFinite(a.duration)?a.duration:0);};a.onerror=function(){res(0);};
+  });
+ }
+ function estDur(text){return Math.max(5,text.replace(/\s/g,'').length/(cpm()/60));}
+ function tc(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),ms=Math.floor((t%1)*1000);var z=function(n,l){return ('000'+n).slice(-l);};return z(h,2)+':'+z(m,2)+':'+z(s,2)+','+z(ms,3);}
+ function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
+ function fname(){return (topic().replace(/[\\\/:*?"<>|\s]+/g,'_').slice(0,30)||'롱폼')+'_'+$('lfNo').value+'챕터';}
+
+ window.lfSrt=async function(){
+  var text=$('lfScript').value.trim();if(!text){alert('대본을 먼저 붙여넣으세요.');return;}
+  var f=$('lfAudio').files[0],D=await audioDur(f)||estDur(text),cues=buildCues(text,D),srt='';
+  cues.forEach(function(c,i){srt+=(i+1)+'\n'+tc(c.s)+' --> '+tc(c.e)+'\n'+(c.sp?'('+c.sp+') ':'')+c.t+'\n\n';});
+  dl(new Blob([srt],{type:'text/plain;charset=utf-8'}),fname()+'.srt');
+  $('lfStatus').textContent='자막 파일을 저장했습니다. ('+cues.length+'줄, 길이 '+Math.round(D/60*10)/10+'분'+(f?'':' · 음성이 없어 글자 수로 계산한 시간')+')';
+ };
+
+ // ----- 영상 만들기 -----
+ function loadImgs(files){
+  return Promise.all(Array.prototype.map.call(files||[],function(f){return new Promise(function(res){
+   var url=URL.createObjectURL(f);
+   if(/^video\//.test(f.type)||/\.(mp4|webm|mov|m4v)$/i.test(f.name)){
+    var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.loop=false;
+    v.onloadeddata=function(){res({el:v,width:v.videoWidth||1280,height:v.videoHeight||720,vid:true,act:false});};v.onerror=function(){res(null);};v.src=url;
+   }else{
+    var im=new Image();im.onload=function(){res({el:im,width:im.width,height:im.height,vid:false});};im.onerror=function(){res(null);};im.src=url;
+   }
+  });})).then(function(a){return a.filter(Boolean);});
+ }
+ function syncVid(imgs,k){imgs.forEach(function(m,i){if(!m.vid)return;if(i===k){if(!m.act){m.act=true;try{m.el.currentTime=0;}catch(e){}var pr=m.el.play();if(pr&&pr.catch)pr.catch(function(){});}}else if(m.act){m.act=false;try{m.el.pause();}catch(e){}}});}
+ function stopVids(imgs){imgs.forEach(function(m){if(m.vid){m.act=false;try{m.el.pause();}catch(e){}}});}
+ function wrapLines(ctx,text,maxW){
+  var words=text.split(' '),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});
+  if(cur)lines.push(cur);return lines;
+ }
+
+ window.lfVoiceChange=function(){
+  var v=$('lfVoice').value;
+  $('lfFileBox').style.display=(v==='file')?'block':'none';$('lfMicBox').style.display=(v==='mic')?'block':'none';$('lfTtsBox').style.display=(v==='tts')?'block':'none';
+  $('lfGo').style.display=(v==='tts')?'none':'inline-block';$('lfPlayBtn').style.display=(v==='tts')?'inline-block':'none';
+  if(v==='tts'){fillVoices();lfRefreshSpk();}
+ };
+ function koVoices(){try{return speechSynthesis.getVoices().filter(function(x){return /^ko/i.test(x.lang);});}catch(e){return [];}}
+ function fillVoices(){
+  var s=$('lfTtsVoice'),vs=koVoices();
+  if(!('speechSynthesis' in window)){s.innerHTML='<option value="">이 브라우저는 읽어주기를 지원하지 않습니다</option>';return;}
+  if(!vs.length){s.innerHTML='<option value="">한국어 목소리를 찾는 중… (없으면 기기 설정에서 한국어 음성 설치)</option>';return;}
+  var cur=s.value;s.innerHTML='';vs.forEach(function(x,i){var o=document.createElement('option');o.value=x.name;o.textContent=x.name+(x.localService?'':' (온라인)');s.appendChild(o);});
+  if(cur)s.value=cur;
+  if(window.lfRefreshSpk&&$('lfVoice').value==='tts')lfRefreshSpk();
+ }
+ try{speechSynthesis.onvoiceschanged=fillVoices;}catch(e){}
+ function pickVoice(){var n=$('lfTtsVoice').value,vs=koVoices();for(var i=0;i<vs.length;i++)if(vs[i].name===n)return vs[i];return vs[0]||null;}
+ window.lfTtsTest=function(){
+  if(!('speechSynthesis' in window)){alert('이 브라우저는 읽어주기를 지원하지 않습니다. 크롬을 사용해 주세요.');return;}
+  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('안녕하세요. 수강생 여러분, 오늘도 반갑습니다.');u.lang='ko-KR';var v=pickVoice();if(v)u.voice=v;u.rate=parseFloat($('lfTtsRate').value)||0.95;speechSynthesis.speak(u);
+ };
+ // 화면 한 장 그리기 (읽어주기 재생용)
+ function drawFrame(ctx,W,H,o){
+  ctx.fillStyle=o.bg;ctx.fillRect(0,0,W,H);
+  var imgs=o.imgs;
+  if(imgs.length){
+   var nI=imgs.length,kI=Math.min(nI-1,Math.floor(o.seg)),uI=Math.min(1,Math.max(0,o.seg-kI));
+   syncVid(imgs,kI);drawPhoto(ctx,W,H,imgs[kI],o.fit,kI,uI,o.amp);
+  }else{var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,o.bg);g.addColorStop(1,'#000');ctx.globalAlpha=.55;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+  var fs=o.fs;ctx.font='900 '+Math.round(fs*0.55)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
+  var tw=Math.min(W-40,ctx.measureText(o.title).width+40);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(20,20,tw,Math.round(fs*0.9));ctx.fillStyle='#fde047';ctx.fillText(o.title,40,20+Math.round(fs*0.45));
+  if(o.cue){
+   ctx.font='900 '+Math.round(fs)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+   var lines=wrapLines(ctx,o.cue,W-90),lh=Math.round(fs*1.3),bh=lines.length*lh+30,by=H-bh-Math.round(H*0.05);
+   ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(25,by,W-50,bh);if(o.sp)drawTag(ctx,by,fs,o.sp);ctx.font='900 '+Math.round(fs)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#000';ctx.fillStyle='#fff';
+   lines.forEach(function(L,li){var y=by+15+lh*li+lh/2;ctx.strokeText(L,W/2,y);ctx.fillText(L,W/2,y);});
+  }
+ }
+ var ttsStop=false;
+ // ----- 화자별 목소리 -----
+ var spkCfg={'':{v:'',p:1}};
+ var PITCH_DEF=[1.25,0.8,1.4,0.7,1.1,0.9];
+ window.lfRefreshSpk=function(){
+  var box=$('lfSpk');if(!box)return;
+  var text=$('lfScript').value,names=[];
+  try{splitCues(text).forEach(function(o){if(o.sp&&names.indexOf(o.sp)<0)names.push(o.sp);});}catch(e){}
+  var vs=koVoices(),h='';
+  function row(key,label,idx){
+   if(!spkCfg[key]){spkCfg[key]={v:vs.length?vs[idx%vs.length].name:'',p:key===''?1:PITCH_DEF[(idx-1)%PITCH_DEF.length]};}
+   var c=spkCfg[key],vo='<option value="">(기본 목소리)</option>',po='';
+   vs.forEach(function(x){vo+='<option value="'+x.name+'"'+(c.v===x.name?' selected':'')+'>'+x.name+'</option>';});
+   [[0.7,'아주 낮게'],[0.8,'낮게'],[1,'보통'],[1.25,'높게'],[1.4,'아주 높게']].forEach(function(a){po+='<option value="'+a[0]+'"'+(Math.abs(c.p-a[0])<0.06?' selected':'')+'>'+a[1]+'</option>';});
+   var k=key.replace(/'/g,'');
+   return '<div class="lfrow" style="align-items:end;margin-top:4px"><div style="flex:1 1 90px"><b style="color:'+(key?spColor(key):'#111')+'">'+label+'</b></div><div style="flex:2 1 150px"><select onchange="lfSpkSet(\''+k+'\',\'v\',this.value)">'+vo+'</select></div><div style="flex:1 1 100px"><select onchange="lfSpkSet(\''+k+'\',\'p\',this.value)">'+po+'</select></div></div>';
+  }
+  h+=row('','해설(이름 없는 글)',0);
+  names.forEach(function(n,i){h+=row(n,n,i+1);});
+  if(!names.length)h+='<div style="font-size:13px;margin-top:4px">대본에 <b>"은숙: 어머님, 잠시만요."</b>처럼 <b>이름: 대사</b>를 쓰면 인물마다 목소리·이름표·색을 따로 정할 수 있습니다.</div>';
+  box.innerHTML=h;
+ };
+ window.lfSpkSet=function(k,f,v){if(!spkCfg[k])spkCfg[k]={v:'',p:1};spkCfg[k][f]=(f==='p')?parseFloat(v):v;};
+ var spkTimer=null;
+ window.lfSpkLater=function(){clearTimeout(spkTimer);spkTimer=setTimeout(function(){if($('lfVoice').value==='tts')lfRefreshSpk();},500);};
+
+ window.lfPlayTts=async function(){
+  var text=$('lfScript').value.trim();if(!text){alert('대본을 먼저 붙여넣으세요.');return;}
+  if(/너는 유튜브 롱폼 나레이션 작가다|형식 규칙:|작성 공식\(반드시|\[전체 구성/.test(text)){alert('대본 칸에 "프롬프트" 글이 들어 있습니다.\n프롬프트가 아니라, AI가 써 준 이야기 본문(나레이션)만 붙여넣어 주세요.');return;}
+  if(!('speechSynthesis' in window)){alert('이 브라우저는 읽어주기를 지원하지 않습니다. 크롬을 사용해 주세요.');return;}
+  if(!koVoices().length&&!confirm('한국어 목소리를 찾지 못했습니다. 기기 기본 목소리로 읽을 수 있지만 소리가 안 나올 수 있습니다.\n계속할까요?'))return;
+  var imgs=await loadImgs($('lfImgs').files),cues=splitCues(text),vert=$('lfRatio').value==='v',W=vert?720:1280,H=vert?1280:720;
+  var fsz=parseInt($('lfFs').value,10)*(vert?0.62:0.78),title=($('lfTitle').value.trim()||topic())+'  ·  '+$('lfNo').value+'/'+nCh()+'챕터',bg=$('lfBg').value,fit=$('lfFit').value,amp=motionAmp();
+  var ov=document.createElement('div');ov.id='lfPlayer';ov.style.cssText='position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;';
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='max-width:100vw;max-height:100vh;width:auto;height:auto;'+(vert?'height:100vh;':'width:100vw;');ov.appendChild(cv);
+  var bar=document.createElement('div');bar.style.cssText='position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:.85';
+  var bp=document.createElement('button'),bx=document.createElement('button');
+  [bp,bx].forEach(function(b){b.type='button';b.style.cssText='background:#e11d48;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 12px;font-weight:900;font-size:14px';});
+  bp.textContent='⏸ 일시정지';bx.textContent='■ 종료';bar.appendChild(bp);bar.appendChild(bx);ov.appendChild(bar);document.body.appendChild(ov);
+  try{if(ov.requestFullscreen)ov.requestFullscreen();}catch(e){}
+  var ctx=cv.getContext('2d'),idx=-1,paused=false;ttsStop=false;
+  var cueT0=0,cueEst=2,banner='';
+  function frame(){
+   var c=idx>=0&&idx<cues.length?cues[idx]:null,fr=c?Math.min(.999,(performance.now()-cueT0)/1000/cueEst):0,pr=cues.length?(Math.max(0,idx)+fr)/cues.length:0;
+   drawFrame(ctx,W,H,{bg:bg,imgs:imgs,fit:fit,fs:fsz,title:title,cue:banner||(c?c.t:''),sp:banner?'':(c?c.sp:''),seg:pr*imgs.length,amp:amp});
+  }
+  (function loop(){if(ttsStop)return;frame();requestAnimationFrame(loop);})();
+  function close(){stopVids(imgs);ttsStop=true;try{speechSynthesis.cancel();}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}ov.remove();$('lfStatus').textContent='읽어주기를 마쳤습니다.';}
+  bx.onclick=close;
+  bp.onclick=function(){if(!paused){paused=true;speechSynthesis.pause();bp.textContent='▶ 계속';}else{paused=false;speechSynthesis.resume();bp.textContent='⏸ 일시정지';}};
+  for(var c=3;c>=1&&!ttsStop;c--){banner='🔴 '+c+'초 뒤 시작합니다 (화면 녹화를 지금 시작하세요)';await new Promise(function(r){setTimeout(r,1000);});}
+  banner='';
+  var rate=parseFloat($('lfTtsRate').value)||0.95,voice=pickVoice();
+  lfRefreshSpk();
+  function next(){
+   if(ttsStop)return;idx++;
+   if(idx>=cues.length){banner='— 끝 —';setTimeout(function(){if(!ttsStop)close();},2500);return;}
+   var cu=cues[idx],cfg=spkCfg[cu.sp]||spkCfg['']||{},vo=voice;
+   if(cfg.v){var vs=koVoices();for(var q=0;q<vs.length;q++)if(vs[q].name===cfg.v){vo=vs[q];break;}}
+   cueT0=performance.now();cueEst=Math.max(0.8,cu.t.length/(cpm()/60*rate));
+   var u=new SpeechSynthesisUtterance(cu.t);u.lang='ko-KR';if(vo)u.voice=vo;u.rate=rate;u.pitch=cfg.p||1;
+   u.onend=function(){setTimeout(next,180);};u.onerror=function(){setTimeout(next,180);};
+   speechSynthesis.speak(u);
+  }
+  next();
+ };
+
+ window.lfCopyScenes=function(){
+  var n=$('lfNo').value,sc=$('lfScript').value.trim();
+  cp('아래는 유튜브 롱폼의 '+n+'챕터(10분) 나레이션 대본이다.\n대본을 1분 단위 10장면으로 나누고, 장면마다 이미지 생성 AI에 넣을 그림 프롬프트를 한국어로 써라.\n규칙:\n- 등장인물의 얼굴·나이·머리·옷 색을 먼저 한 번 정해서 모든 장면에 똑같이 적는다(인물이 장면마다 달라지지 않게).\n- 한 장면에 인물은 1~2명, 장소·표정·행동·시간대를 구체적으로 쓴다.\n- 글자(간판·자막)는 그림 안에 넣지 않는다. 폭력·피·무기 묘사는 하지 않는다.\n- 비율은 가로 16:9.\n- 출력은 "1. …"부터 "10. …"까지 번호 목록만.\n\n[대본]\n'+(sc||'(여기에 챕터 대본을 붙여넣으세요)'),'장면 그림 프롬프트 요청이 복사되었습니다! AI에 붙여넣으세요.');
+ };
+ window.lfCopyClips=function(){
+  var n=$('lfNo').value,sc=$('lfScript').value.trim(),K=parseInt($('lfClipN').value,10)||10,L=parseInt($('lfClipL').value,10)||8,vert=$('lfRatio').value==='v';
+  cp('아래는 유튜브 롱폼 '+n+'챕터(10분) 나레이션 대본이다.\n영상 생성 AI(유튜브 크리에이트의 Veo, 제미나이, Flow 등)에 넣을 "움직이는 클립" 프롬프트를 '+K+'개 만들어라.\n\n규칙:\n- 대본에서 가장 중요한 장면 '+K+'개를 시간 순서대로 고른다. 각 클립 길이는 '+L+'초.\n- 항목 형식: "번호 / 대본 구간(처음 10자…) / 영어 프롬프트"\n- 영어 프롬프트(한 개당 700자 이내)에는 반드시 넣는다:\n  1) 인물 외형 고정 설명(예: Korean woman in her 50s, short black bob, beige cardigan)을 모든 클립에 똑같이\n  2) 장소·시간대·조명\n  3) 인물의 동작 한 가지(걷기, 돌아보기, 고개 끄덕이기 등)와 표정 변화\n  4) 카메라 움직임 한 가지(천천히 다가가기, 좌우 이동 등)\n  5) "'+(vert?'vertical 9:16':'horizontal 16:9')+', no text, no subtitles, no logos"\n- 실존 인물·유명인·브랜드 이름은 쓰지 않는다. 폭력·피·무기 묘사는 하지 않는다.\n- 말하는 장면은 입이 자연스럽게 움직이는 정도로만 쓰고, 대사 내용은 프롬프트에 넣지 않는다(소리는 따로 입힌다).\n- 출력은 번호 목록만.\n\n[대본]\n'+(sc||'(여기에 챕터 대본을 붙여넣으세요)'),'클립 프롬프트 요청이 복사되었습니다! 영상 생성 AI에 쓸 영어 프롬프트를 AI가 써 줍니다.');
+ };
+ window.lfAbort=function(){abortFlag=true;};
+ window.lfMake=async function(){
+  if(busy)return;
+  var text=$('lfScript').value.trim();if(!text){alert('대본을 먼저 붙여넣으세요.');return;}
+  if(typeof MediaRecorder==='undefined'){alert('이 브라우저는 영상 만들기를 지원하지 않습니다. 크롬을 사용해 주세요.');return;}
+  if(/너는 유튜브 롱폼 나레이션 작가다|형식 규칙:|작성 공식\(반드시|\[전체 구성/.test(text)){alert('대본 칸에 "프롬프트" 글이 들어 있습니다.\n프롬프트가 아니라, AI가 써 준 이야기 본문(나레이션)만 붙여넣어 주세요.');return;}
+  var voice=$('lfVoice').value;
+  if(voice==='file'&&!$('lfAudio').files[0]&&!confirm('음성 파일이 없어 소리가 없는 영상이 만들어집니다.\n(소리를 넣으려면 취소를 누르고 음성 파일을 올리거나 "내 목소리로 녹음"을 고르세요)\n\n그래도 소리 없이 만들까요?'))return;
+  busy=true;abortFlag=false;$('lfGo').style.display='none';$('lfStop').style.display='inline-block';$('lfOut').innerHTML='';
+  var st=$('lfStatus'),pg=$('lfProg');st.textContent='준비 중…';pg.style.width='0';
+  try{
+   var mic=null,f=(voice==='file')?$('lfAudio').files[0]:null,imgs=await loadImgs($('lfImgs').files),D=await audioDur(f),hasAudio=!!f&&D>0;
+   if(voice==='mic'){try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}catch(e){throw new Error('마이크를 사용할 수 없습니다. 주소창 왼쪽 자물쇠에서 마이크를 허용해 주세요.');}}
+   if(!hasAudio)D=estDur(text);
+   var cues=buildCues(text,D),vert=$('lfRatio').value==='v',W=vert?720:1280,H=vert?1280:720;
+   var cv=$('lfCv'),ctx=cv.getContext('2d');cv.width=W;cv.height=H;cv.style.display='block';
+   var fs=parseInt($('lfFs').value,10)*(vert?0.62:0.78),bg=$('lfBg').value,title=($('lfTitle').value.trim()||topic())+'  ·  '+$('lfNo').value+'/'+nCh()+'챕터';
+   var amp=motionAmp(),stream=cv.captureStream(30),aud=null,actx=null;
+   if(mic)mic.getAudioTracks().forEach(function(t){stream.addTrack(t);});
+   if(hasAudio){
+    aud=new Audio();aud.src=URL.createObjectURL(f);aud.preload='auto';
+    var AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
+    var src=actx.createMediaElementSource(aud),dst=actx.createMediaStreamDestination();src.connect(dst);
+    dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);});
+    if(actx.state==='suspended')await actx.resume();
+   }
+   var types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],mime='';
+   for(var i=0;i<types.length;i++){if(MediaRecorder.isTypeSupported(types[i])){mime=types[i];break;}}
+   var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:2500000,audioBitsPerSecond:128000}:undefined),chunks=[];
+   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+   var done=new Promise(function(r){rec.onstop=r;});
+   var t0=0,ci=0,raf;
+   function now(){return hasAudio?aud.currentTime:(performance.now()-t0)/1000;}
+   function draw(){
+    var t=now();
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    if(imgs.length){
+     var seg=t/D*imgs.length,k=Math.min(imgs.length-1,Math.floor(seg)),uu=Math.min(1,Math.max(0,seg-k));
+     syncVid(imgs,k);drawPhoto(ctx,W,H,imgs[k],$('lfFit').value,k,uu,amp);
+    }else{var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,bg);g.addColorStop(1,'#000');ctx.globalAlpha=.55;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    // 제목
+    ctx.font='900 '+Math.round(fs*0.55)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';ctx.textBaseline='middle';
+    var tw=Math.min(W-40,ctx.measureText(title).width+40);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(20,20,tw,Math.round(fs*0.9));
+    ctx.fillStyle='#fde047';ctx.textAlign='left';ctx.fillText(title,40,20+Math.round(fs*0.45));
+    // 자막
+    while(ci<cues.length-1&&t>=cues[ci].e)ci++;
+    var c=cues[ci];
+    if(c){
+     ctx.font='900 '+Math.round(fs)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+     var lines=wrapLines(ctx,c.t,W-90),lh=Math.round(fs*1.3),bh=lines.length*lh+30,by=H-bh-Math.round(H*0.05);
+     ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(25,by,W-50,bh);
+     if(c.sp)drawTag(ctx,by,fs,c.sp);ctx.font='900 '+Math.round(fs)+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';ctx.textBaseline='middle';
+     ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#000';ctx.fillStyle='#fff';
+     lines.forEach(function(L,li){var y=by+15+lh*li+lh/2;ctx.strokeText(L,W/2,y);ctx.fillText(L,W/2,y);});
+    }
+    var pct=Math.min(100,t/D*100);pg.style.width=pct+'%';
+    st.textContent=(mic?'🎙 녹음 중 — 자막을 읽어 주세요 · ':'🎬 ')+'만드는 중… '+Math.floor(t/60)+'분 '+Math.floor(t%60)+'초 / '+Math.floor(D/60)+'분 '+Math.floor(D%60)+'초 ('+Math.round(pct)+'%) — 화면을 켜 두세요';
+    if(abortFlag){finish(true);return;}
+    if(t>=D-0.05&&!hasAudio){finish(false);return;}
+    raf=requestAnimationFrame(draw);
+   }
+   var ended=false;
+   function finish(abort){if(ended)return;ended=true;stopVids(imgs);cancelAnimationFrame(raf);if(aud)aud.pause();setTimeout(function(){try{rec.stop();}catch(e){}},350);}
+   if(hasAudio)aud.onended=function(){finish(false);};
+   if(mic){for(var cd=3;cd>=1;cd--){st.textContent='🎙 '+cd+'초 뒤 시작합니다. 자막을 소리 내어 읽을 준비를 하세요…';await new Promise(function(r){setTimeout(r,1000);});if(abortFlag)break;}}
+   rec.start(1000);t0=performance.now();
+   if(hasAudio){await aud.play();}
+   draw();
+   await done;
+   if(actx)try{actx.close();}catch(e){}
+   if(mic)mic.getTracks().forEach(function(t){t.stop();});
+   var ext=(mime.indexOf('mp4')>=0)?'mp4':'webm',blob=new Blob(chunks,{type:mime||'video/webm'});
+   if(abortFlag){st.textContent='중지했습니다.';}
+   else{
+    st.textContent='✅ 완성되었습니다! '+((hasAudio||mic)?'(소리 포함) ':'(⚠️ 소리 없는 영상입니다) ')+'아래 영상을 확인하고 저장하세요. ('+(Math.round(blob.size/1048576*10)/10)+'MB'+(ext==='webm'?' · webm 형식: 유튜브 업로드는 가능, 일부 편집기는 mp4가 필요':'')+')';pg.style.width='100%';
+    var url=URL.createObjectURL(blob),o=$('lfOut');
+    o.innerHTML='<video controls playsinline style="width:100%;max-width:560px;border-radius:12px;background:#000"></video><div style="margin-top:8px"><button class="lfb g" type="button" id="lfSave">💾 영상 저장 ('+ext+')</button></div>';
+    o.querySelector('video').src=url;$('lfSave').onclick=function(){dl(blob,fname()+'.'+ext);};
+    window.__lfLast={size:blob.size,ext:ext,dur:D};
+   }
+  }catch(e){
+   $('lfStatus').textContent='문제가 생겼습니다: '+(e&&e.message?e.message:e)+' — 크롬에서 다시 시도해 주세요.';
+  }
+  busy=false;$('lfGo').style.display='inline-block';$('lfStop').style.display='none';
+ };
+
+ document.addEventListener('DOMContentLoaded',function(){
+  var s=load();
+  if(s.mins)$('lfMins').value=s.mins;if(s.cpm)$('lfCpm').value=s.cpm;
+  ['topic','chars','plan','recap','script','title'].forEach(function(k){var e=$('lf'+k.charAt(0).toUpperCase()+k.slice(1));if(e&&s[k])e.value=s[k];});
+  if(typeof s.cat==='number'&&s.cat>=0&&s.cat<8)lfCat=s.cat;
+  lfRenderCats();lfRenderTopics();lfChange();
+ });
+})();
+</script>
+
+<script>
+(function(){
+ function setLb(){var b=document.getElementById('lectureBar');if(b)document.documentElement.style.setProperty('--lbH',b.offsetHeight+'px');}
+ window.addEventListener('resize',setLb);window.addEventListener('load',setLb);setTimeout(setLb,300);setTimeout(setLb,1500);
+ window.quickStart=function(){
+  var t=document.getElementById('topicListContainer')||document.getElementById('searchInput');
+  var cat=document.getElementById('cat-cheolguk');var target=(cat&&cat.closest('div'))||t;
+  if(target){var y=target.getBoundingClientRect().top+window.scrollY-((parseInt(getComputedStyle(document.documentElement).getPropertyValue('--lbH'))||60)+8);window.scrollTo({top:y,behavior:'smooth'});}
+ };
+ // 폰 화면: 긴 10단계 안내는 접어 두고(필요하면 눌러서 펼치기), 생성기가 바로 보이게
+ function collapseOld(){
+  if(window.innerWidth>700)return;
+  document.querySelectorAll('details').forEach(function(d){var sm=d.querySelector('summary');if(sm&&/처음 쓰시는 분을 위한 사용 방법/.test(sm.textContent))d.open=false;});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',collapseOld);else collapseOld();
+})();
+</script>
 </body>
 </html>
