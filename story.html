@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원터치 나의 이야기 · 대본 생성기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:linear-gradient(180deg,#1b1250 0,#2b1a6b 260px,#f3efff 260px,#f6f2ff 100%);color:#241a4a;font-size:17px;line-height:1.55;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 90px}
+header{text-align:center;color:#fff;padding:30px 8px 26px}
+header .tag{display:inline-block;padding:4px 16px;border-radius:99px;background:linear-gradient(90deg,#ffd76a,#ff9ec4);color:#3b1a5e;font-weight:800;font-size:14px;letter-spacing:.08em}
+header h1{margin:12px 0 6px;font-family:'Noto Serif KR','Batang','Times New Roman',serif;font-size:clamp(30px,7vw,48px);line-height:1.15;background:linear-gradient(90deg,#ffe38a,#ffb3d1 45%,#9be7ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.01em}
+header p{margin:0;color:#e3dcff;font-size:16px}
+.panel{background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 36px rgba(40,20,110,.22);border:1px solid #e6defb;margin-bottom:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.steps div{flex:1 1 170px;background:rgba(255,255,255,.14);color:#fff;border-radius:16px;padding:10px 12px;font-size:15px;border:1px solid rgba(255,255,255,.25)}
+.steps b{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:linear-gradient(135deg,#ffd76a,#ff9ec4);color:#3b1a5e;margin-right:6px}
+label{display:block;font-weight:800;margin:14px 0 6px;color:#3a2480}
+label small{font-weight:500;color:#7b6bb0}
+input[type=text],select,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #d9cffa;border-radius:14px;background:#fbf9ff;color:#241a4a;outline:none}
+input[type=text]:focus,select:focus,textarea:focus{border-color:#8a5cff;box-shadow:0 0 0 4px rgba(138,92,255,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:99px;border:2px solid #d9cffa;background:#fff;font:inherit;font-weight:700;color:#4a2fa0;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,#7a4dff,#ff5fa2);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(122,77,255,.35)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+details.opt{margin-top:14px;background:#f6f1ff;border-radius:16px;padding:10px 14px;border:1px dashed #bfaef0}
+details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
+.btnbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:14px 20px;cursor:pointer;color:#fff;box-shadow:0 8px 18px rgba(60,30,140,.25);transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.go{flex:2 1 220px;font-size:20px;background:linear-gradient(135deg,#7a4dff,#ff5fa2 60%,#ffa94d)}
+.btn.rs{flex:1 1 120px;background:linear-gradient(135deg,#5f6b8c,#3e4766)}
+.btn.cp{background:linear-gradient(135deg,#17b890,#2d9cff)}
+.btn.cp2{background:linear-gradient(135deg,#ff8a3d,#ff4f7a)}
+#out{display:none}
+#out.on{display:block}
+.tools{position:sticky;top:0;z-index:5;background:rgba(246,242,255,.94);backdrop-filter:blur(8px);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools .btn{padding:10px 14px;font-size:15px}
+.prog{margin-left:auto;font-weight:800;color:#5a38c0;font-size:15px}
+.cover{background:linear-gradient(135deg,#150a3d,#3b1a7a 55%,#7a1f6b);border-radius:24px;padding:18px;margin-bottom:14px;color:#fff;box-shadow:0 12px 30px rgba(40,10,100,.35)}
+.cover h3{margin:0 0 8px;font-size:17px;color:#ffd76a}
+.cvp{border-radius:16px;padding:22px 10px 70px;text-align:center;background:linear-gradient(160deg,#3f86ff,#7a4dff 50%,#ff5fa2);margin:6px 0 10px;min-height:130px;position:relative;overflow:hidden}
+.cvp .t{font-family:'Noto Serif KR','Batang',serif;font-weight:900;font-size:clamp(26px,7vw,44px);line-height:1.2;word-break:keep-all}
+.cvp .s{position:absolute;left:0;right:0;bottom:12px;font-size:13px;color:#ffffffcc}
+.sty{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sty button{font:inherit;font-weight:800;border:2px solid transparent;border-radius:12px;padding:6px 11px;cursor:pointer;background:#2b1a5a;color:#fff;font-size:14px}
+.sty button.on{border-color:#ffd76a}
+.cvtip{font-size:14px;color:#e5dcff;margin:6px 0 0}
+.card{background:#fff;border-radius:22px;padding:14px 14px 14px 16px;margin-bottom:12px;border:1px solid #e6defb;box-shadow:0 8px 22px rgba(60,30,140,.12);border-left:8px solid var(--c);transition:.2s}
+.card.done{background:#f1fbf6;border-left-color:#17b890}
+.card.done .no{background:#17b890!important}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.no{min-width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:18px;background:var(--c);padding:0 6px}
+.lab{font-weight:800;color:#3a2480;flex:1}
+.cnt{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#eae3ff;color:#5a38c0;white-space:nowrap}
+.cnt.warn{background:#ffe3c9;color:#b34700}
+.card textarea{min-height:72px;resize:vertical;font-size:18px;font-weight:600;line-height:1.55;background:#fffdf7;border-color:#ecdca6}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.acts .btn{padding:10px 16px;font-size:15px;flex:1 1 140px}
+.acts .btn.ghost{background:#fff;color:#5a38c0;border:2px solid #cfc2f7;box-shadow:none}
+.pr{margin-top:8px;background:#f6f1ff;border-radius:14px;padding:8px 12px;font-size:15px;border:1px dashed #bfaef0}
+.pr summary{cursor:pointer;font-weight:800;color:#5a38c0}
+.pr textarea{margin-top:8px;min-height:130px;font-size:15px;background:#fff;border-color:#d9cffa;font-weight:500}
+.guide{background:#fff;border-radius:20px;padding:16px 18px;margin-top:8px;border:1px solid #e6defb;font-size:15.5px}
+.guide b{color:#5a38c0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:#241a4a;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.row{grid-template-columns:1fr}.panel{padding:16px}body{font-size:16px}.card textarea{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="tag">AI 디지털 강사 · 이한경</span>
+ <h1>원터치 나의 이야기</h1>
+ <p>이름과 주제만 넣으면 표지 + 16장면 대본이 한 번에 나옵니다</p>
+</header>
+
+<div class="steps">
+ <div><b>1</b>이름·주제 넣기</div>
+ <div><b>2</b>대본 복사</div>
+ <div><b>3</b>유튜브 크리에이트에 붙이기</div>
+</div>
+
+<div class="panel">
+ <label for="nm">내 이름 <small>(영상에 나올 이름)</small></label>
+ <input type="text" id="nm" placeholder="예: 홍길동" autocomplete="off">
+
+ <label>이야기 주제 고르기</label>
+ <div class="chips" id="tp"></div>
+ <div id="cuWrap" style="display:none">
+  <label for="cu">주제 한 단어 <small>(예: 손주, 건강, 요리, 텃밭)</small></label>
+  <input type="text" id="cu" placeholder="예: 텃밭" autocomplete="off">
+ </div>
+
+ <div class="row" style="margin-top:4px">
+  <div><label for="sx">그림 속 주인공</label><select id="sx"><option>남성</option><option>여성</option></select></div>
+  <div><label for="ag">지금 나이대 모습</label><select id="ag"><option>50대</option><option selected>60대</option><option>70대</option></select></div>
+  <div><label for="ra">영상 화면</label><select id="ra"><option value="16:9 가로">가로 (16:9)</option><option value="9:16 세로">세로 (9:16)</option></select></div>
+ </div>
+
+ <details class="opt">
+  <summary>더 자세히 쓰면 내 이야기에 가까워져요 (선택)</summary>
+  <div class="row2">
+   <div><label for="d1">고향 <small>(예: 충남 공주)</small></label><input type="text" id="d1" placeholder="비워도 됩니다"></div>
+   <div><label for="d2">하던 일 <small>(예: 교사, 농사)</small></label><input type="text" id="d2" placeholder="비워도 됩니다"></div>
+   <div><label for="d3">좋아하는 것 <small>(예: 등산, 노래)</small></label><input type="text" id="d3" placeholder="비워도 됩니다"></div>
+   <div><label for="d4">가족 <small>(예: 아내와 두 딸)</small></label><input type="text" id="d4" placeholder="비워도 됩니다"></div>
+  </div>
+ </details>
+
+ <div class="btnbar">
+  <button class="btn go" id="go" type="button">✨ 대본 만들기</button>
+  <button class="btn rs" id="rs" type="button">↺ 초기화</button>
+ </div>
+</div>
+
+<div id="out">
+ <div class="tools">
+  <button class="btn" id="opn" type="button" style="background:linear-gradient(135deg,#ff2d55,#ff8a00)">▶ 유튜브 크리에이트만 열기</button>
+  <button class="btn cp" id="allN" type="button">📋 전체 복사 (번호 있음)</button>
+  <button class="btn cp2" id="allP" type="button">📋 전체 복사 (문장만)</button>
+  <span class="prog" id="prog">0 / 17 복사함</span>
+ </div>
+
+ <div class="cover" id="cover">
+  <h3>🎬 표지 상단 자막 색 (눈에 확 띄는 색)</h3>
+  <div class="sty" id="sty"></div>
+  <div class="cvp" id="cvp"><div class="t" id="cvt"></div><div class="s">↑ 표지 그림 위쪽에 이렇게 큰 글자로 넣어요</div></div>
+  <p class="cvtip" id="cvtip"></p>
+ </div>
+
+ <div id="cards"></div>
+
+ <div class="guide">
+  <b>유튜브 크리에이트에서 이렇게 하세요</b><br>
+  ① 갤러리에 그림 17장을 저장합니다 (표지 + 1~16번).<br>
+  ② 새 프로젝트에 그림을 번호 순서대로 넣고, 한 장면을 <b>10초</b>로 맞춥니다.<br>
+  ③ 카드의 <b>[복사]</b>를 누른 뒤, 크리에이트의 <b>글자(Text)</b>에 붙여넣어 자막을 만듭니다.<br>
+  ④ <b>음성 해설(Voiceover)</b>을 누르고 같은 문장을 천천히 읽어 녹음합니다.<br>
+  ⑤ 표지는 위쪽에 큰 제목 글자를 넣고, 위 색을 참고해 글자 색과 윤곽선을 정합니다.
+ </div>
+</div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var KEY='onetouch_story_v1';
+var EX='나의 이야기';
+var TOPICS=[EX,'인생','직업','가족','취미','고향','여행','배움','직접 입력'];
+var DEF={d1:'그리운 고향',d2:'맡은 일',d3:'좋아하는 일',d4:'사랑하는 가족'};
+
+var T={
+'나의 이야기':["안녕하세요, 이한경 AI 디지털 강사입니다. 제가 걸어온 가르침의 길을 들려드리겠습니다.", "1975년, 서강대학교 컴퓨터공학과를 졸업하며 저의 새로운 인생이 시작되었습니다.", "졸업 후 삼성에서 신입사원을 가르치는 교육 강사가 되었습니다.", "1983년까지 8년 동안, 가르치는 기쁨과 책임을 배웠습니다.", "세월이 흘러, 새로운 배움이 저를 다시 찾아왔습니다.", "2021년부터 2023년까지 송산복지관에서 AI 스마트폰을 가르쳤습니다.", "수강생 여러분의 환한 웃음이 저에게 가장 큰 힘이 되었습니다.", "2023년에는 홈플러스 문화센터에서도 배움을 나눴습니다.", "2025년에는 아래한글 ITQ 자격증도 얻었습니다.", "2026년, 경기 디지털 배움터 강사로 함께했습니다.", "의정부시 교육재단에서 수강생 여러분과 AI 동영상 만들기를 배웠습니다.", "11월 26일 종강의 날, 함께 배운 시간이 저의 행복이었습니다.", "처음 만든 영상을 가족에게 보내고 기뻐하던 모습이 잊히지 않습니다.", "지나온 경험을 자산으로, 인공지능을 일상으로 만들어 가겠습니다.", "2027년에도 새로운 수강생 여러분을 기다리겠습니다.", "이한경 AI 디지털 강사, 배움을 나누는 길에 언제나 함께하겠습니다."],
+'인생':[
+'저는 {고향}에서 태어나 어린 시절을 보냈습니다.',
+'그 시절 저는 호기심 많고 씩씩한 아이였습니다.',
+'청년이 되어 꿈을 안고 세상으로 나아갔습니다.',
+'{일}에 최선을 다하며 하루하루 열심히 살았습니다.',
+'{가족}의 사랑이 저의 가장 큰 힘이었습니다.',
+'힘들고 지친 날도 많았지만 포기하지 않았습니다.',
+'그때마다 곁에서 응원해 준 사람들이 있었습니다.',
+'{취미}에 빠져 웃음이 가득했던 날도 참 많았습니다.',
+'세월이 흘러 새로운 배움이 저를 찾아왔습니다.',
+'스마트폰과 인공지능을 배우며 세상이 넓어졌습니다.',
+'함께 배우는 친구들을 만나 웃음이 늘었습니다.',
+'오늘도 저는 배우고 웃으며 즐겁게 지냅니다.',
+'지금의 제가 있기까지 도와주신 모든 분께 감사합니다.',
+'인생은 나이가 아니라 마음으로 사는 것임을 배웠습니다.',
+'앞으로도 새로운 도전을 멈추지 않겠습니다.',
+'{이름}의 {주제} 이야기, 지금도 아름답게 쓰는 중입니다.'],
+'직업':[
+'저는 {고향}에서 자라 일하는 어른이 되기를 꿈꿨습니다.',
+'처음 일을 시작하던 날의 설렘을 지금도 기억합니다.',
+'{일}, 하나씩 배우며 서툴렀지만 조금씩 익혀 갔습니다.',
+'맡은 일에 최선을 다하는 것이 저의 자랑이었습니다.',
+'일터에서 만난 동료들은 또 하나의 가족이었습니다.',
+'힘든 순간마다 {가족} 생각에 마음을 다잡았습니다.',
+'어려움을 이겨 낼 때마다 한 뼘씩 성장했습니다.',
+'일을 해냈을 때의 보람은 무엇과도 바꿀 수 없었습니다.',
+'시간이 흘러 일터를 떠나는 날이 찾아왔습니다.',
+'아쉬움도 잠시, 스마트폰과 인공지능을 새로 배웠습니다.',
+'지나온 경험이 새로운 배움에 큰 힘이 되었습니다.',
+'이제는 {취미}도 즐기며 여유를 누립니다.',
+'일할 수 있었던 모든 날들에 감사드립니다.',
+'일은 끝나도 배움과 성장은 끝나지 않음을 알았습니다.',
+'앞으로 제 경험을 나누며 보람을 이어 가겠습니다.',
+'{이름}의 {주제} 이야기, 이제 새로운 장을 열어 갑니다.'],
+'가족':[
+'{가족}, 그 이름만으로도 저는 늘 든든합니다.',
+'{고향}에서 부모님 품에 자라던 시절이 그립습니다.',
+'가족이 되던 날의 설렘을 지금도 잊지 못합니다.',
+'함께 밥을 먹고 웃던 평범한 하루가 가장 소중했습니다.',
+'아이들이 자라는 모습을 보며 저도 함께 자랐습니다.',
+'힘든 날에는 서로의 손을 꼭 잡아 주었습니다.',
+'가족의 사랑이 어떤 어려움도 이겨 내게 했습니다.',
+'온 가족이 모여 웃던 명절의 풍경이 떠오릅니다.',
+'세월이 흘러 가족의 모습도 조금씩 달라졌습니다.',
+'스마트폰 영상통화로 멀리 있어도 가까워졌습니다.',
+'한 장의 사진 속에도 가족의 사랑이 담겨 있습니다.',
+'오늘도 {가족}의 안부를 묻는 것이 제 기쁨입니다.',
+'제 곁을 지켜 준 가족에게 고마운 마음을 전합니다.',
+'가족은 말보다 마음으로 이어진다는 것을 배웠습니다.',
+'앞으로도 사랑을 나누며 함께 걸어가겠습니다.',
+'{이름}의 {주제} 이야기, 사랑으로 오늘도 이어집니다.'],
+'취미':[
+'저는 어릴 적부터 {취미}에 마음이 끌렸습니다.',
+'좋아하는 일에 빠지면 시간 가는 줄 몰랐습니다.',
+'처음에는 서툴렀지만 조금씩 실력이 늘었습니다.',
+'바쁜 날에도 {취미} 시간만큼은 놓치지 않았습니다.',
+'{취미}, 그것은 지친 마음을 쉬게 하는 쉼터였습니다.',
+'때로는 그만두고 싶은 순간도 있었습니다.',
+'그래도 좋아하는 마음이 저를 다시 일으켜 세웠습니다.',
+'같은 취미를 가진 사람들과 만나 웃음이 늘었습니다.',
+'스마트폰으로 제 모습을 사진과 영상에 담기 시작했습니다.',
+'인공지능의 도움으로 새로운 표현을 배우고 있습니다.',
+'가족과 친구에게 보여 주니 칭찬이 큰 힘이 되었습니다.',
+'오늘도 {취미} 속에서 하루가 즐겁게 흘러갑니다.',
+'즐거움을 알게 해 준 모든 인연에 감사합니다.',
+'좋아하는 일이 있으면 마음은 언제나 청춘입니다.',
+'앞으로도 즐거운 도전을 이어 가겠습니다.',
+'{이름}의 {주제} 이야기, 오늘도 즐겁게 이어집니다.'],
+'고향':[
+'제 마음의 고향, {고향}. 생각만 해도 따뜻해집니다.',
+'어릴 적 뛰놀던 골목과 들판이 눈에 선합니다.',
+'친구들과 해 지는 줄 모르고 놀던 시절이었습니다.',
+'집으로 돌아가면 어머니의 밥 냄새가 반겨 주었습니다.',
+'계절마다 달라지던 고향의 풍경이 그립습니다.',
+'먹고사느라 고향을 떠나던 날 마음이 무거웠습니다.',
+'낯선 곳에서도 고향을 떠올리며 힘을 냈습니다.',
+'명절에 고향을 찾으면 모든 피로가 사라졌습니다.',
+'세월 따라 고향의 모습도 많이 달라졌습니다.',
+'스마트폰으로 고향의 사진과 영상을 간직하고 있습니다.',
+'영상통화로 고향 사람들과 안부를 나눕니다.',
+'오늘도 마음은 어느새 고향 길을 걷고 있습니다.',
+'저를 키워 준 고향과 이웃들께 감사드립니다.',
+'고향은 장소가 아니라 마음에 있음을 알았습니다.',
+'앞으로도 고향의 이야기를 소중히 이어 가겠습니다.',
+'{이름}의 {주제} 이야기, 고향이 있어 행복합니다.'],
+'여행':[
+'저는 낯선 곳으로 떠나는 설렘을 사랑합니다.',
+'첫 여행의 두근거림을 지금도 잊지 못합니다.',
+'가방을 싸는 순간부터 이미 여행은 시작됩니다.',
+'새로운 길에서 만난 풍경이 마음을 환하게 했습니다.',
+'{가족}의 손을 잡고 떠난 여행은 더욱 특별했습니다.',
+'길을 잃고 헤매던 날도 지금은 웃음거리가 되었습니다.',
+'여행은 지친 마음을 다시 일으켜 주었습니다.',
+'낯선 사람들과 나눈 따뜻한 정이 오래 남았습니다.',
+'이제는 스마트폰이 여행의 든든한 친구가 되었습니다.',
+'사진과 영상으로 여행의 추억을 담고 있습니다.',
+'인공지능으로 가고 싶은 곳의 정보도 쉽게 찾습니다.',
+'오늘도 다음 여행지를 상상하며 설렙니다.',
+'함께해 준 모든 동행에게 고마운 마음을 전합니다.',
+'여행은 나를 새롭게 만나는 시간임을 배웠습니다.',
+'앞으로도 가고 싶은 곳을 하나씩 찾아가겠습니다.',
+'{이름}의 {주제} 이야기, 다음 여행은 어디일까요.'],
+'배움':[
+'저는 평생 배움의 즐거움을 믿어 온 사람입니다.',
+'어릴 적 {고향}에서 글자를 배우던 기쁨이 떠오릅니다.',
+'{일}에 몰두하며 배움은 곧 삶이라는 것을 알았습니다.',
+'시간이 흘러 세상은 빠르게 달라졌습니다.',
+'처음 스마트폰을 손에 쥐었을 때 많이 낯설었습니다.',
+'화면이 어렵고 모르는 것투성이라 망설였습니다.',
+'그래도 한 걸음씩 천천히 따라 해 보았습니다.',
+'카카오톡으로 사진을 보내던 날의 기쁨이 컸습니다.',
+'인공지능으로 글과 그림, 영상을 만들어 보았습니다.',
+'내가 만든 영상 속 주인공이 되어 보았습니다.',
+'함께 배우는 수강생 여러분 덕분에 힘이 났습니다.',
+'이제는 배운 것을 {가족}에게도 알려 드립니다.',
+'가르쳐 주신 선생님과 동료들께 감사드립니다.',
+'배움에는 나이가 없다는 것을 몸으로 알았습니다.',
+'앞으로도 새로운 것을 배우며 도전하겠습니다.',
+'{이름}의 {주제} 이야기, 배움은 오늘도 계속됩니다.'],
+'직접 입력':[
+'저는 {이름}입니다. 오늘은 {주제} 이야기를 해 보겠습니다.',
+'제 삶 속의 {주제}, 그 시작은 이렇습니다.',
+'{고향}에서 보낸 어린 시절에도 {주제}의 기억이 있습니다.',
+'{일}에 몰두하던 때에도 {주제}의 소중함을 느꼈습니다.',
+'{가족} 곁에서 {주제}의 의미를 더 알게 되었습니다.',
+'힘든 순간에도 {주제}가 저에게 큰 힘이 되었습니다.',
+'{주제}의 도움으로 어려움을 이겨 낼 수 있었습니다.',
+'{주제} 덕분에 웃음 가득한 날이 많았습니다.',
+'세월이 흘러 {주제}에 대한 마음도 깊어졌습니다.',
+'스마트폰과 인공지능으로 {주제}의 추억을 기록합니다.',
+'{주제} 이야기를 나누며 새로운 친구도 만났습니다.',
+'오늘도 {주제}의 즐거움 속에서 하루를 보냅니다.',
+'{주제} 이야기를 함께해 준 모든 분께 감사합니다.',
+'{주제}에서 배운 것은 마음이 가장 중요하다는 것입니다.',
+'앞으로도 {주제}의 이야기를 계속 이어 가겠습니다.',
+'{이름}의 {주제} 이야기, 지금도 쓰고 있습니다.']
+};
+
+var LAB=['어린 시절','어린 시절 놀이','청년 시절','일하던 날','가족과 함께','힘들었던 때','응원해 준 사람들','행복한 순간','세월이 흘러','스마트폰·AI 배움','함께 배우는 친구','오늘의 일상','감사 인사','깨달음','앞으로의 다짐','마무리 인사'];
+
+var IMG=[
+'주인공이 정면을 보며 따뜻하게 미소 짓는 상반신. 화면 위쪽에 제목 글자를 넣을 수 있도록 윗부분은 여백을 넉넉히 둔다. 배경은 {주제} 이야기가 떠오르는 아름다운 풍경.',
+'같은 얼굴 특징의 어린이 모습. {고향}의 정겨운 마을 풍경 속에서 환하게 웃는다.',
+'어린 시절의 주인공이 친구들과 들판이나 골목에서 신나게 뛰어논다. 햇살이 따뜻하다.',
+'20대 청년 모습의 주인공(같은 얼굴 특징)이 꿈을 안고 힘차게 앞을 바라보며 길을 걸어간다.',
+'주인공이 {일}에 열중하는 모습. 성실하고 밝은 표정.',
+'주인공이 {가족}과 함께 식탁에 모여 웃으며 식사하는 따뜻한 장면.',
+'주인공이 비 오는 창가에서 잠시 생각에 잠긴 모습. 표정에는 희망이 남아 있다.',
+'주변 사람들이 주인공의 어깨를 두드리며 응원해 주는 따뜻한 장면.',
+'주인공이 {취미}를 즐기며 활짝 웃는 행복한 모습.',
+'창밖으로 계절이 바뀌고 책상 위 달력이 한 장씩 넘어가는 시간의 흐름. 주인공이 창가에서 미소 짓는다.',
+'주인공이 스마트폰과 노트북의 AI 화면을 보며 즐겁게 배우는 모습.',
+'교실에서 주인공이 친구들과 함께 스마트폰을 보며 웃는 장면.',
+'주인공이 오늘의 일상을 즐기는 모습. 따뜻한 집 안 또는 공원, 여유로운 표정.',
+'주인공이 두 손을 모아 감사 인사를 전하는 따뜻한 장면.',
+'주인공이 공원 벤치에서 지난 시간을 되돌아보며 잔잔히 미소 짓는다.',
+'주인공이 언덕 위에서 떠오르는 해를 바라보며 새로운 도전을 다짐하는 모습.',
+'주인공이 정면을 향해 공손히 인사하며 웃는다. 아래쪽은 자막을 넣을 수 있도록 여백을 넉넉히 둔다.'
+];
+
+var LABX=["강사 소개", "대학 졸업", "삼성 입사", "8년의 교육", "세월이 흘러", "송산복지관", "수강생의 웃음", "문화센터", "자격증", "디지털 배움터", "의정부 교육재단", "종강의 날", "가족과 영상", "경험이 자산", "2027년 모집", "마무리 인사"];
+var IMGX=["주인공이 정면을 보며 따뜻하게 미소 짓는 상반신. 화면 위쪽에 제목 글자를 넣을 수 있도록 윗부분은 여백을 넉넉히 둔다. 배경은 따뜻한 햇살이 드는 교실과 책장.", "주인공이 스마트폰을 들고 엄지를 세우며 환하게 웃는 정면 상반신, 뒤로 따뜻한 햇살의 교실과 책장.", "20대 청년 시절 모습의 주인공(같은 얼굴 특징)이 졸업 가운을 입고 졸업장을 들고 대학 캠퍼스에서 활짝 웃는다. 벚꽃이 날린다.", "30대 모습의 주인공이 1970~80년대 회사 연수실 칠판 앞에서 신입사원들에게 열정적으로 설명한다. 신입사원들이 집중해서 듣는다.", "연수실에서 신입사원들이 고개를 끄덕이며 공책에 필기하고, 30대 주인공이 뿌듯하게 지켜본다. 칠판에 간단한 그림.", "책상 위 달력이 한 장씩 날아가고 창밖 계절이 바뀌는 시간의 흐름 연출. 주인공이 창가에서 미소 지으며 스마트폰을 바라본다.", "복지관 강의실, 큰 화면에 스마트폰 그림과 AI 아이콘. 주인공이 수강생 여러분 앞에서 설명하고 수강생들이 밝게 웃으며 따라 한다.", "수강생 여러분이 스마트폰을 들고 활짝 웃는 클로즈업. 옆에서 주인공이 흐뭇하게 지켜본다. 남녀 50~70대, 너무 나이 들어 보이지 않게.", "문화센터 교실에서 수강생들이 노트북과 스마트폰을 함께 보며 실습하고 주인공이 옆에서 도와준다.", "노트북 앞에서 자격증을 두 손으로 들고 기뻐하는 주인공. 책상 위에 노트와 커피.", "디지털 배움터 간판 느낌의 아이콘이 보이는 밝은 교실 입구, 가방을 메고 활기차게 들어서는 주인공.", "교실 전경, 큰 화면에 AI가 만든 영상이 재생되고 수강생들이 놀라며 감탄한다. 주인공이 화면 옆에 서 있다.", "종강의 날. 칠판에 꽃 장식, 수강생 여러분과 주인공이 모두 함께 웃으며 손을 흔드는 단체 장면.", "따뜻한 거실에서 한 수강생(60대 여성, 밝은 인상)이 스마트폰으로 가족에게 영상을 보여 주며 웃는다. 가족이 함께 들여다본다.", "책상 위에 오래된 강의 노트와 최신 노트북이 나란히 놓여 있고, 주인공이 흐뭇하게 바라본다.", "문이 활짝 열린 밝은 교실, 햇살이 쏟아지고 책상마다 스마트폰이 놓여 있다. 새 학기를 기다리는 설렘.", "주인공이 정면을 향해 공손히 인사하며 웃는다. 아래쪽은 자막을 넣을 수 있도록 여백을 넉넉히 둔다."];
+var STY=[
+{n:'노랑 + 검정 윤곽',c:'#FFE933',o:'#111111',t:'글자 노랑, 윤곽선 검정'},
+{n:'흰색 + 빨강 윤곽',c:'#FFFFFF',o:'#D6001C',t:'글자 흰색, 윤곽선 빨강'},
+{n:'하늘 + 남색 윤곽',c:'#7DF3FF',o:'#0A1F6B',t:'글자 하늘색, 윤곽선 남색'},
+{n:'분홍 + 보라 윤곽',c:'#FFC2E2',o:'#4B0C7A',t:'글자 분홍, 윤곽선 보라'},
+{n:'연두 + 진초록 윤곽',c:'#C9FF5E',o:'#0B4A1F',t:'글자 연두, 윤곽선 진초록'}
+];
+
+var st={topic:EX,sty:0,made:false,done:{}};
+
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},1800)}
+function copy(txt){
+ if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(txt).then(function(){return true}).catch(function(){return fb(txt)})}
+ return Promise.resolve(fb(txt));
+}
+function fb(txt){try{var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,999999);var ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function vals(){
+ var topic=st.topic==='직접 입력'?($('cu').value.trim()||'나의 이야기'):(st.topic===EX?'나의':st.topic);
+ return {이름:$('nm').value.trim()||(st.topic===EX?'이한경':''),주제:topic,고향:$('d1').value.trim()||DEF.d1,일:$('d2').value.trim()||DEF.d2,취미:$('d3').value.trim()||DEF.d3,가족:$('d4').value.trim()||DEF.d4};
+}
+function fill(s,v){return s.replace(/\{(이름|주제|고향|일|취미|가족)\}/g,function(m,k){return v[k]})}
+
+function build(){
+ var v=vals();
+ var lines=T[st.topic].map(function(s){return fill(s,v)});
+ var title=st.topic===EX?v.이름+'의 나의 이야기':v.이름+'의 '+v.주제+' 이야기';
+ var cover=st.topic===EX?'지금부터 '+v.이름+' 강사의 나의 이야기를 시작합니다.':'안녕하세요, '+v.이름+'입니다. 제 '+v.주제+' 이야기를 들려드리겠습니다.';
+ var IM=st.topic===EX?IMGX:IMG,LB=st.topic===EX?LABX:LAB;
+ var sx=$('sx').value,ag=$('ag').value,ra=$('ra').value;
+ var base='첨부한 내 사진과 같은 인물('+sx+', 지금은 '+ag+'의 모습으로 보이는 건강하고 밝은 인상)을 주인공으로 그려줘. 3D 애니메이션 영화 느낌의 따뜻한 만화풍, '+ra+' 화면, 밝고 선명한 색감. 그림 안에 글자는 넣지 않는다. 장면: ';
+ var items=[{no:'표지',lab:'표지 (상단 제목 + 인사)',txt:cover,img:base+fill(IM[0],v)}];
+ for(var i=0;i<16;i++){items.push({no:String(i+1),lab:LB[i],txt:lines[i],img:base+fill(IM[i+1],v)})}
+ return {title:title,items:items};
+}
+
+function sec(s){return Math.max(1,Math.round(s.replace(/\s/g,'').length/3.5))}
+
+function renderCover(title){
+ var s=STY[st.sty];
+ var t=$('cvt');t.textContent=title;t.style.color=s.c;t.style.webkitTextStroke='0';
+ t.style.textShadow='-3px -3px 0 '+s.o+',3px -3px 0 '+s.o+',-3px 3px 0 '+s.o+',3px 3px 0 '+s.o+',0 5px 12px rgba(0,0,0,.35)';
+ $('cvtip').innerHTML='크리에이트 글자 설정: <b>'+esc(s.t)+'</b> · 위치는 화면 위쪽 · 크기는 크게 · 제목 문구: <b>'+esc(title)+'</b>';
+ var b=$('sty');
+ b.innerHTML='';
+ STY.forEach(function(x,i){
+  var e=document.createElement('button');e.type='button';e.textContent=x.n;
+  if(i===st.sty)e.className='on';
+  e.onclick=function(){st.sty=i;renderCover(title);save()};
+  b.appendChild(e);
+ });
+}
+
+function renderCards(items){
+ var box=$('cards');box.innerHTML='';
+ items.forEach(function(it,i){
+  var c=document.createElement('div');c.className='card'+(st.done[i]?' done':'');
+  var hue=i===0?45:(i*21+260)%360;
+  c.style.setProperty('--c',i===0?'#ffb300':'hsl('+hue+',75%,55%)');
+  c.innerHTML='<div class="top"><div class="no">'+it.no+'</div><div class="lab">'+esc(it.lab)+'</div><span class="cnt"></span></div>'
+   +'<textarea rows="2" spellcheck="false"></textarea>'
+   +'<div class="acts"><button type="button" class="btn cp go1">🎬 말하는 영상 문구 복사 + 크리에이트 열기</button><button type="button" class="btn cp go2" style="background:linear-gradient(135deg,#ff8a00,#ff3d8b)">📝 자막 대본 복사 + 크리에이트 열기</button></div>'
+   +'<details class="pr"><summary>🖼 이 장면 그림 프롬프트 (제미나이용)</summary><textarea rows="5" readonly></textarea><div class="acts"><button type="button" class="btn ghost">그림 프롬프트 복사</button></div></details>';
+  var ta=c.querySelectorAll('textarea')[0],pt=c.querySelectorAll('textarea')[1],cnt=c.querySelector('.cnt');
+  ta.value=it.txt;pt.value=it.img;
+  function upd(){var n=ta.value.replace(/\s/g,'').length,s=sec(ta.value);cnt.textContent=n+'자 · 약 '+s+'초';cnt.className='cnt'+(s>10?' warn':'');ta.style.height='auto';ta.style.height=Math.max(72,ta.scrollHeight+4)+'px'}
+  ta.addEventListener('input',function(){upd();c.classList.remove('done');delete st.done[i];prog()});
+  function go(txt,msg){copy(txt).then(function(ok){if(ok){c.classList.add('done');st.done[i]=1;prog();toast((it.no==='표지'?'표지':it.no+'번')+' '+msg+' 복사! 크리에이트를 엽니다');setTimeout(openCreate,350)}else toast('복사가 안 돼요. 글자를 길게 눌러 복사해 주세요')})}
+  c.querySelector('.go1').onclick=function(){go(speakPrompt(ta.value),'말하는 영상 문구')};
+  c.querySelector('.go2').onclick=function(){go(ta.value,'자막 대본')};
+  c.querySelector('.pr .btn').onclick=function(){copy(pt.value).then(function(ok){toast(ok?'그림 프롬프트를 복사했어요':'복사가 안 돼요')})};
+  box.appendChild(c);setTimeout(upd,0);
+ });
+ prog();
+}
+
+
+function speakPrompt(t){return '첨부한 그림 속 주인공이 카메라를 바라보며 다음 말을 또렷한 한국어로 직접 말한다: "'+t.trim()+'" 입 모양이 말과 정확히 맞고, 표정과 손짓이 자연스럽다. 배경의 인물과 풍경도 부드럽게 움직인다. 화면에 글자와 자막은 넣지 않는다. 8초 길이.'}
+function openCreate(){
+ var ua=navigator.userAgent||'';
+ if(/Android/i.test(ua)){location.href='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.apps.youtube.creator;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.creator')+';end'}
+ else if(/iPhone|iPad|iPod/i.test(ua)){location.href='https://apps.apple.com/app/id6476327393'}
+ else{toast('PC에서는 스마트폰으로 열어 주세요')}
+}
+function prog(){var n=Object.keys(st.done).length;$('prog').textContent=n+' / 17 복사함'}
+
+function allText(withNo){
+ return Array.prototype.map.call(document.querySelectorAll('#cards .card'),function(c,i){
+  var t=c.querySelector('textarea').value.trim();
+  var no=c.querySelector('.no').textContent;
+  return withNo?((no==='표지'?'표지':no+'번')+'. '+t):t;
+ }).join('\n');
+}
+
+function generate(quiet){
+ var v=vals();
+ if(!v.이름){toast('이름을 먼저 적어 주세요');$('nm').focus();return}
+ if(st.topic==='직접 입력'&&!$('cu').value.trim()){toast('주제 한 단어를 적어 주세요');$('cu').focus();return}
+ var r=build();st.made=true;st.done={};
+ $('out').classList.add('on');
+ renderCover(r.title);renderCards(r.items);save();
+ if(quiet!==true)setTimeout(function(){$('out').scrollIntoView({behavior:'smooth',block:'start'})},60);
+}
+
+function renderTopics(){
+ var b=$('tp');b.innerHTML='';
+ TOPICS.forEach(function(t){
+  var e=document.createElement('button');e.type='button';e.className='chip'+(t===st.topic?' on':'');e.textContent=t==='직접 입력'?'✏️ 직접 입력':(t===EX?'⭐ 나의 이야기 (강사 예시)':t);
+  e.onclick=function(){st.topic=t;renderTopics();$('cuWrap').style.display=t==='직접 입력'?'block':'none';save()};
+  b.appendChild(e);
+ });
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({nm:$('nm').value,cu:$('cu').value,d1:$('d1').value,d2:$('d2').value,d3:$('d3').value,d4:$('d4').value,sx:$('sx').value,ag:$('ag').value,ra:$('ra').value,topic:st.topic,sty:st.sty}))}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(!j)return;['nm','cu','d1','d2','d3','d4','sx','ag','ra'].forEach(function(k){if(j[k]!=null)$(k).value=j[k]});if(j.topic&&T[j.topic])st.topic=j.topic;if(typeof j.sty==='number')st.sty=j.sty}catch(e){}}
+
+function reset(){
+ ['nm','cu','d1','d2','d3','d4'].forEach(function(k){$(k).value=''});
+ $('sx').selectedIndex=0;$('ag').selectedIndex=1;$('ra').selectedIndex=0;
+ st.topic=EX;st.sty=0;st.made=false;st.done={};
+ $('cuWrap').style.display='none';renderTopics();
+ $('out').classList.remove('on');$('cards').innerHTML='';
+ try{localStorage.removeItem(KEY)}catch(e){}
+ window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌아왔어요');
+}
+
+$('go').onclick=function(){generate()};
+$('rs').onclick=reset;
+$('opn').onclick=openCreate;
+$('allN').onclick=function(){copy(allText(true)).then(function(ok){toast(ok?'17개 대본을 번호와 함께 복사했어요':'복사가 안 돼요')})};
+$('allP').onclick=function(){copy(allText(false)).then(function(ok){toast(ok?'17개 대본을 문장만 복사했어요':'복사가 안 돼요')})};
+['nm','cu','d1','d2','d3','d4','sx','ag','ra'].forEach(function(k){$(k).addEventListener('change',function(){save();if(st.made)generate(true)})});
+$('nm').addEventListener('keydown',function(e){if(e.key==='Enter')generate()});
+
+load();renderTopics();$('cuWrap').style.display=st.topic==='직접 입력'?'block':'none';
+})();
+</script>
+</body>
+</html>
