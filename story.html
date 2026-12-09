@@ -59,6 +59,15 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
 .cnt{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#eae3ff;color:#5a38c0;white-space:nowrap}
 .cnt.warn{background:#ffe3c9;color:#b34700}
 .card textarea{min-height:72px;resize:vertical;font-size:18px;font-weight:600;line-height:1.55;background:#fffdf7;border-color:#ecdca6}
+.upl{margin-top:8px;padding:8px 12px;border-radius:12px;background:#fff4d6;border:1px dashed #f0b429;color:#7a4b00;font-size:14.5px}
+.demo{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#ffd76a,#ff7eb3 55%,#8a5cff);color:#2a1250;font:inherit;font-weight:800;font-size:18px;text-align:left;cursor:pointer;box-shadow:0 10px 26px rgba(255,120,170,.4)}
+.demo .pl{flex:0 0 52px;height:52px;border-radius:50%;background:#fff;color:#e0306f;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.demo small{display:block;font-weight:600;font-size:14px;color:#4a2a70}
+#vm{position:fixed;inset:0;z-index:99;background:rgba(10,6,30,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+#vm.on{display:flex}
+#vm video{max-width:100%;max-height:82vh;border-radius:16px;background:#000}
+#vm .x{margin-top:12px;padding:12px 28px;border:0;border-radius:99px;background:#fff;color:#3a2480;font:inherit;font-weight:800;font-size:17px}
+#vm .msg{color:#ffd76a;font-weight:700;margin-top:10px;text-align:center}
 .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .acts .btn{padding:10px 16px;font-size:15px;flex:1 1 140px}
 .acts .btn.ghost{background:#fff;color:#5a38c0;border:2px solid #cfc2f7;box-shadow:none}
@@ -80,6 +89,7 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
  <p>이름과 주제만 넣으면 표지 + 16장면 대본이 한 번에 나옵니다</p>
 </header>
 
+<button type="button" class="demo" id="demo"><span class="pl">▶</span><span>나의 이야기 (이한경) 영상 보기<small>누르면 바로 재생됩니다 · 완성 예시 영상</small></span></button>
 <div class="steps">
  <div><b>1</b>이름·주제 넣기</div>
  <div><b>2</b>대본 복사</div>
@@ -99,10 +109,11 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
  </div>
 
  <div class="row" style="margin-top:4px">
-  <div><label for="sx">그림 속 주인공</label><select id="sx"><option>남성</option><option>여성</option></select></div>
+  <div><label for="sx">그림 속 주인공 <small>(여성이면 꼭 바꿔 주세요)</small></label><select id="sx"><option>남성</option><option>여성</option></select></div>
   <div><label for="ag">지금 나이대 모습</label><select id="ag"><option>50대</option><option selected>60대</option><option>70대</option></select></div>
   <div><label for="ra">영상 화면</label><select id="ra"><option value="16:9 가로">가로 (16:9)</option><option value="9:16 세로">세로 (9:16)</option></select></div>
  </div>
+ <div class="row" style="margin-top:4px"><div style="grid-column:1/-1"><label for="ns">영상 길이 (표지 포함 단계 수) <small>한 단계 = 10초</small></label><select id="ns"><option value="7">7단계 (표지+6장면 · 약 70초)</option><option value="10" selected>10단계 (표지+9장면 · 약 100초)</option><option value="15">15단계 (표지+14장면 · 약 150초)</option><option value="17">17단계 전체 (표지+16장면 · 약 170초)</option></select></div></div>
 
  <details class="opt">
   <summary>더 자세히 쓰면 내 이야기에 가까워져요 (선택)</summary>
@@ -139,14 +150,16 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
 
  <div class="guide">
   <b>유튜브 크리에이트에서 이렇게 하세요</b><br>
-  ① 갤러리에 그림 17장을 저장합니다 (표지 + 1~16번).<br>
-  ② 새 프로젝트에 그림을 번호 순서대로 넣고, 한 장면을 <b>10초</b>로 맞춥니다.<br>
-  ③ 카드의 <b>[복사]</b>를 누른 뒤, 크리에이트의 <b>글자(Text)</b>에 붙여넣어 자막을 만듭니다.<br>
-  ④ <b>음성 해설(Voiceover)</b>을 누르고 같은 문장을 천천히 읽어 녹음합니다.<br>
-  ⑤ 표지는 위쪽에 큰 제목 글자를 넣고, 위 색을 참고해 글자 색과 윤곽선을 정합니다.
+  ① 갤러리에 내 사진(그림)을 단계 수만큼 저장합니다 (표지 + 1번, 2번 … 순서대로).<br>
+  ② <b>단계마다</b> 크리에이트에서 새 클립을 만들고, 그 단계의 <b>내 사진을 올립니다.</b><br>
+  ③ 해당 카드의 <b>🎬 영상+음성+자막 문구 복사</b>를 누르면 복사되고 크리에이트가 열립니다. 붙여넣어 영상을 만듭니다 (한 단계 10초).<br>
+  ④ 자막이 틀리면 <b>📝 자막 대본 복사</b>로 복사해 글자(Text)에 붙여넣습니다.<br>
+  ⑤ 표지는 위쪽에 큰 제목 글자를 넣고, 위 색을 참고해 글자 색과 윤곽선을 정합니다.<br>
+  ⑥ 모든 단계를 번호 순서대로 이어 붙이고 저장합니다.
  </div>
 </div>
 </div>
+<div id="vm"><video id="vv" controls playsinline preload="auto" poster="story_poster.jpg"></video><div class="msg" id="vmsg"></div><button class="x" id="vx" type="button">✕ 닫기</button></div>
 <div id="toast"></div>
 
 <script>
@@ -163,7 +176,7 @@ var T={
 '인생':[
 '저는 {고향}에서 태어나 어린 시절을 보냈습니다.',
 '그 시절 저는 호기심 많고 씩씩한 아이였습니다.',
-'청년이 되어 꿈을 안고 세상으로 나아갔습니다.',
+'젊은 날, 꿈을 안고 세상으로 나아갔습니다.',
 '{일}에 최선을 다하며 하루하루 열심히 살았습니다.',
 '{가족}의 사랑이 저의 가장 큰 힘이었습니다.',
 '힘들고 지친 날도 많았지만 포기하지 않았습니다.',
@@ -298,13 +311,13 @@ var T={
 '{이름}의 {주제} 이야기, 지금도 쓰고 있습니다.']
 };
 
-var LAB=['어린 시절','어린 시절 놀이','청년 시절','일하던 날','가족과 함께','힘들었던 때','응원해 준 사람들','행복한 순간','세월이 흘러','스마트폰·AI 배움','함께 배우는 친구','오늘의 일상','감사 인사','깨달음','앞으로의 다짐','마무리 인사'];
+var LAB=['어린 시절','어린 시절 놀이','젊은 시절','일하던 날','가족과 함께','힘들었던 때','응원해 준 사람들','행복한 순간','세월이 흘러','스마트폰·AI 배움','함께 배우는 친구','오늘의 일상','감사 인사','깨달음','앞으로의 다짐','마무리 인사'];
 
 var IMG=[
 '주인공이 정면을 보며 따뜻하게 미소 짓는 상반신. 화면 위쪽에 제목 글자를 넣을 수 있도록 윗부분은 여백을 넉넉히 둔다. 배경은 {주제} 이야기가 떠오르는 아름다운 풍경.',
 '같은 얼굴 특징의 어린이 모습. {고향}의 정겨운 마을 풍경 속에서 환하게 웃는다.',
 '어린 시절의 주인공이 친구들과 들판이나 골목에서 신나게 뛰어논다. 햇살이 따뜻하다.',
-'20대 청년 모습의 주인공(같은 얼굴 특징)이 꿈을 안고 힘차게 앞을 바라보며 길을 걸어간다.',
+'20대 젊은 모습의 주인공(같은 얼굴 특징)이 꿈을 안고 힘차게 앞을 바라보며 길을 걸어간다.',
 '주인공이 {일}에 열중하는 모습. 성실하고 밝은 표정.',
 '주인공이 {가족}과 함께 식탁에 모여 웃으며 식사하는 따뜻한 장면.',
 '주인공이 비 오는 창가에서 잠시 생각에 잠긴 모습. 표정에는 희망이 남아 있다.',
@@ -330,6 +343,64 @@ var STY=[
 {n:'연두 + 진초록 윤곽',c:'#C9FF5E',o:'#0B4A1F',t:'글자 연두, 윤곽선 진초록'}
 ];
 
+var AI={
+'글쓰기':{t:'제미나이',a:'스마트폰에 AI와 함께 글을 쓰는',r:'나의 글'},
+'이미지 만들기':{t:'제미나이',a:'스마트폰으로 AI 그림을 만드는',r:'나만의 그림'},
+'시화집 만들기':{t:'제미나이',a:'시와 수채화 삽화를 함께 고르며 시화를 만드는',r:'시화집'},
+'디카+시 만들기':{t:'제미나이',a:'스마트폰으로 찍은 사진에 어울리는 시를 붙이는',r:'디카시'},
+'수노로 노래 만들기':{t:'수노(Suno)',a:'스마트폰으로 나의 노래를 만드는',r:'나만의 노래'},
+'제미나이로 음악 만들기':{t:'제미나이',a:'스마트폰으로 음악을 만들어 들어 보는',r:'나만의 음악'},
+'전자책 만들기':{t:'제미나이',a:'스마트폰과 노트북으로 전자책 원고를 정리하는',r:'나의 전자책'},
+'유튜브 크리에이트로 동영상 만들기':{t:'유튜브 크리에이트',a:'스마트폰으로 동영상을 편집하는',r:'나의 동영상'},
+'동영상 유튜브에 올리기':{t:'유튜브',a:'스마트폰으로 완성한 동영상을 유튜브에 올리는',r:'나의 유튜브 영상'},
+'사진 노래 영상 만들기':{t:'드림페이스',a:'사진 속 인물이 노래하는 영상을 만드는',r:'노래하는 사진 영상'},
+'목소리 더빙 만들기':{t:'클로바더빙',a:'글에 어울리는 목소리를 입히는',r:'목소리 더빙'},
+'추억 영상앨범 만들기':{t:'키네마스터',a:'가족사진으로 추억 영상앨범을 만드는',r:'추억 영상앨범'},
+'AI 쇼츠 만들기':{t:'유튜브 크리에이트',a:'세로 쇼츠 영상을 만드는',r:'나의 쇼츠'},
+'카톡 보이스톡·영상통화':{t:'카카오톡',a:'스마트폰으로 가족과 영상통화를 하는',r:'가족과의 영상통화'},
+'스미싱 예방하기':{t:'스마트폰 문자',a:'수상한 문자를 열어 보지 않고 확인하는',r:'안전한 스마트폰 습관'},
+'노트북LM으로 슬라이드 만들기':{t:'노트북LM',a:'발표 자료 슬라이드를 만드는',r:'나의 슬라이드'},
+'갤럭시 사진 편집하기':{t:'갤럭시 갤러리',a:'스마트폰 갤러리에서 사진을 멋지게 고치는',r:'멋지게 고친 사진'}
+};
+var AIT=[
+'{주제}, 그 시작은 작은 호기심이었습니다.',
+'처음에는 {주제}, 너무 어렵게만 느껴졌습니다.',
+'스마트폰을 손에 쥐고 용기를 내어 수업에 나갔습니다.',
+'강사님의 설명에 따라 {도구} 화면을 처음 열어 보았습니다.',
+'한 단계씩 따라 하니 화면이 조금씩 채워졌습니다.',
+'몇 번 실수도 했지만 포기하지 않았습니다.',
+'옆자리 수강생 여러분이 서로 도와주어 큰 힘이 되었습니다.',
+'드디어 완성했습니다. {결과}, 제 손으로 만들었습니다.',
+'완성된 작품을 보니 가슴이 벅차올랐습니다.',
+'가족에게 보여 주었더니 모두 놀라며 박수를 보냈습니다.',
+'이제는 {주제}, 저의 일상 속 즐거움이 되었습니다.',
+'배움에는 나이가 없다는 말을 몸으로 느꼈습니다.',
+'새로운 것을 배울 때마다 마음이 젊어집니다.',
+'도와주신 강사님과 수강생 여러분께 감사드립니다.',
+'{도구} 덕분에 앞으로도 계속 만들어 가겠습니다.',
+'{이름}의 {주제} 이야기, 지금도 이어지고 있습니다.'];
+var AILAB=['배움의 시작','어려웠던 처음','수업 가는 길','첫 화면 열기','한 단계씩','실수해도 괜찮아','서로 도와요','작품 완성','뿌듯한 순간','가족의 박수','일상의 즐거움','배움엔 나이가 없어요','젊어지는 마음','감사 인사','앞으로의 다짐','마무리 인사'];
+var AIIMG=[
+'주인공이 정면을 보며 따뜻하게 미소 짓는 상반신. 화면 위쪽에 제목 글자를 넣을 수 있도록 윗부분은 여백을 넉넉히 둔다. 배경은 {활동} 분위기가 느껴지는 밝은 교실.',
+'주인공이 카메라를 보고 인사하며 손에 스마트폰을 들고 있다.',
+'주인공이 스마트폰을 보며 어렵다는 듯 고개를 갸웃하는 표정.',
+'주인공이 밝은 얼굴로 교실 문을 열고 들어서는 장면.',
+'주인공이 스마트폰에서 {도구} 화면을 처음 열어 보며 눈을 크게 뜬다.',
+'주인공이 {활동} 모습. 집중한 표정.',
+'주인공이 실수에 머쓱하게 웃으며 머리를 긁는다.',
+'옆자리 수강생이 주인공의 스마트폰을 함께 보며 도와주는 따뜻한 장면.',
+'주인공이 스마트폰 화면에 완성작({결과})을 띄우고 두 팔을 번쩍 드는 기쁜 장면.',
+'주인공이 완성작을 보며 가슴에 손을 얹고 감동한 표정.',
+'주인공이 가족 앞에서 스마트폰 화면을 보여 주고, 가족이 박수를 치며 놀라는 장면.',
+'주인공이 집 거실이나 공원에서 {도구}로 즐겁게 작업하는 일상.',
+'주인공이 책상에 노트와 스마트폰을 펼쳐 놓고 환하게 웃는다.',
+'주인공이 창가에서 젊고 활기찬 표정으로 미소 짓는다.',
+'주인공이 두 손을 모아 감사 인사를 전하는 장면. 뒤에서 강사님과 수강생들이 웃고 있다.',
+'주인공이 언덕 위에서 스마트폰을 들고 새로운 작품을 다짐하는 모습.',
+'주인공이 정면을 향해 공손히 인사하며 웃는다. 아래쪽은 자막을 넣을 수 있도록 여백을 넉넉히 둔다.'];
+Object.keys(AI).forEach(function(k){T[k]=AIT});
+var AIK=Object.keys(AI);
+
 var st={topic:EX,sty:0,made:false,done:{}};
 
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},1800)}
@@ -340,22 +411,30 @@ function copy(txt){
 function fb(txt){try{var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,999999);var ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+function TP(){var n=($('nm').value||'').trim();if(st.topic===EX&&n&&n!=='이한경')return '인생';return st.topic}
 function vals(){
- var topic=st.topic==='직접 입력'?($('cu').value.trim()||'나의 이야기'):(st.topic===EX?'나의':st.topic);
- return {이름:$('nm').value.trim()||(st.topic===EX?'이한경':''),주제:topic,고향:$('d1').value.trim()||DEF.d1,일:$('d2').value.trim()||DEF.d2,취미:$('d3').value.trim()||DEF.d3,가족:$('d4').value.trim()||DEF.d4};
+ var topic=TP()==='직접 입력'?($('cu').value.trim()||'나의 이야기'):(TP()===EX?'나의':TP());
+ var X=AI[TP()]||{};return {도구:X.t||'',활동:X.a||'',결과:X.r||'',이름:$('nm').value.trim()||(TP()===EX?'이한경':''),주제:topic,고향:$('d1').value.trim()||DEF.d1,일:$('d2').value.trim()||DEF.d2,취미:$('d3').value.trim()||DEF.d3,가족:$('d4').value.trim()||DEF.d4};
 }
-function fill(s,v){return s.replace(/\{(이름|주제|고향|일|취미|가족)\}/g,function(m,k){return v[k]})}
+function fill(s,v){return s.replace(/\{(이름|주제|고향|일|취미|가족|도구|활동|결과)\}/g,function(m,k){return v[k]})}
 
 function build(){
  var v=vals();
- var lines=T[st.topic].map(function(s){return fill(s,v)});
- var title=st.topic===EX?v.이름+'의 나의 이야기':v.이름+'의 '+v.주제+' 이야기';
- var cover=st.topic===EX?'지금부터 '+v.이름+' 강사의 나의 이야기를 시작합니다.':'안녕하세요, '+v.이름+'입니다. 제 '+v.주제+' 이야기를 들려드리겠습니다.';
- var IM=st.topic===EX?IMGX:IMG,LB=st.topic===EX?LABX:LAB;
+ var lines=T[TP()].map(function(s){return fill(s,v)});
+ var title=(st.topic===EX||TP()===EX)?v.이름+'의 나의 이야기':v.이름+'의 '+v.주제+' 이야기';
+ var cover=TP()===EX?'지금부터 '+v.이름+' 강사의 나의 이야기를 시작합니다.':'안녕하세요, '+v.이름+'입니다. 제 '+v.주제+' 이야기를 들려드리겠습니다.';
+ var IM=AI[TP()]?AIIMG:(TP()===EX?IMGX:IMG),LB=AI[TP()]?AILAB:(TP()===EX?LABX:LAB);
  var sx=$('sx').value,ag=$('ag').value,ra=$('ra').value;
  var base='첨부한 내 사진과 같은 인물('+sx+', 지금은 '+ag+'의 모습으로 보이는 건강하고 밝은 인상)을 주인공으로 그려줘. 3D 애니메이션 영화 느낌의 따뜻한 만화풍, '+ra+' 화면, 밝고 선명한 색감. 그림 안에 글자는 넣지 않는다. 장면: ';
  var items=[{no:'표지',lab:'표지 (상단 제목 + 인사)',txt:cover,img:base+fill(IM[0],v)}];
  for(var i=0;i<16;i++){items.push({no:String(i+1),lab:LB[i],txt:lines[i],img:base+fill(IM[i+1],v)})}
+ var ns=parseInt($('ns').value,10)||17;
+ if(ns<17){
+  var PICK=st.topic===EX&&TP()===EX?{7:[0,2,5,9,13,15],10:[0,1,2,5,8,10,11,13,15],15:[0,1,2,3,5,7,8,9,10,11,12,13,14,15]}:{7:[0,3,7,9,12,15],10:[0,2,4,7,9,11,13,14,15],15:[0,1,2,3,4,6,7,8,9,11,12,13,14,15]};
+  var keep=[items[0]].concat(PICK[ns].map(function(k){return items[k+1]}));
+  keep.forEach(function(it,i){if(i>0)it.no=String(i)});
+  items=keep;
+ }
  return {title:title,items:items};
 }
 
@@ -384,14 +463,15 @@ function renderCards(items){
   c.style.setProperty('--c',i===0?'#ffb300':'hsl('+hue+',75%,55%)');
   c.innerHTML='<div class="top"><div class="no">'+it.no+'</div><div class="lab">'+esc(it.lab)+'</div><span class="cnt"></span></div>'
    +'<textarea rows="2" spellcheck="false"></textarea>'
-   +'<div class="acts"><button type="button" class="btn cp go1">🎬 말하는 영상 문구 복사 + 크리에이트 열기</button><button type="button" class="btn cp go2" style="background:linear-gradient(135deg,#ff8a00,#ff3d8b)">📝 자막 대본 복사 + 크리에이트 열기</button></div>'
+   +'<div class="upl">📷 <b>유튜브 크리에이트에서 이 단계마다 내 사진을 올립니다</b> ('+(it.no==="표지"?"표지 그림":it.no+"번 그림")+')</div>'
+   +'<div class="acts"><button type="button" class="btn cp go1">🎬 영상+음성+자막 문구 복사 + 크리에이트 열기</button><button type="button" class="btn cp go2" style="background:linear-gradient(135deg,#ff8a00,#ff3d8b)">📝 자막 대본 복사 + 크리에이트 열기</button></div>'
    +'<details class="pr"><summary>🖼 이 장면 그림 프롬프트 (제미나이용)</summary><textarea rows="5" readonly></textarea><div class="acts"><button type="button" class="btn ghost">그림 프롬프트 복사</button></div></details>';
   var ta=c.querySelectorAll('textarea')[0],pt=c.querySelectorAll('textarea')[1],cnt=c.querySelector('.cnt');
   ta.value=it.txt;pt.value=it.img;
   function upd(){var n=ta.value.replace(/\s/g,'').length,s=sec(ta.value);cnt.textContent=n+'자 · 약 '+s+'초';cnt.className='cnt'+(s>10?' warn':'');ta.style.height='auto';ta.style.height=Math.max(72,ta.scrollHeight+4)+'px'}
   ta.addEventListener('input',function(){upd();c.classList.remove('done');delete st.done[i];prog()});
-  function go(txt,msg){copy(txt).then(function(ok){if(ok){c.classList.add('done');st.done[i]=1;prog();toast((it.no==='표지'?'표지':it.no+'번')+' '+msg+' 복사! 크리에이트를 엽니다');setTimeout(openCreate,350)}else toast('복사가 안 돼요. 글자를 길게 눌러 복사해 주세요')})}
-  c.querySelector('.go1').onclick=function(){go(speakPrompt(ta.value),'말하는 영상 문구')};
+  function go(txt,msg){var ok=fb(txt);try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).catch(function(){})}catch(e){}c.classList.add('done');st.done[i]=1;prog();toast((it.no==='표지'?'표지':it.no+'번')+' '+msg+' 복사! 크리에이트로 이동');openCreate()}
+  c.querySelector('.go1').onclick=function(){go(speakPrompt(ta.value,it.no==='표지'),'영상+음성+자막 문구')};
   c.querySelector('.go2').onclick=function(){go(ta.value,'자막 대본')};
   c.querySelector('.pr .btn').onclick=function(){copy(pt.value).then(function(ok){toast(ok?'그림 프롬프트를 복사했어요':'복사가 안 돼요')})};
   box.appendChild(c);setTimeout(upd,0);
@@ -400,14 +480,19 @@ function renderCards(items){
 }
 
 
-function speakPrompt(t){return '첨부한 그림 속 주인공이 카메라를 바라보며 다음 말을 또렷한 한국어로 직접 말한다: "'+t.trim()+'" 입 모양이 말과 정확히 맞고, 표정과 손짓이 자연스럽다. 배경의 인물과 풍경도 부드럽게 움직인다. 화면에 글자와 자막은 넣지 않는다. 8초 길이.'}
+function speakPrompt(t,cover){
+ t=t.trim();
+ var m='첨부한 그림 속 주인공이 카메라를 바라보며 다음 말을 또렷한 한국어로 직접 말한다: "'+t+'" 입 모양이 말과 정확히 맞고, 표정과 손짓이 자연스럽다. 배경의 인물과 풍경도 부드럽게 움직인다. ';
+ m+='화면 아래쪽 가운데에 같은 문장을 한국어 자막으로 보여준다: "'+t+'" 자막은 굵은 흰 글자에 검은 윤곽선, 읽기 쉬운 크기로, 말하는 동안 계속 보인다. ';
+ if(cover){var ti=($('cvt')&&$('cvt').textContent)||'',sy=STY[st.sty];m+='화면 맨 위에는 큰 제목 "'+ti+'"를 '+sy.t+'로 크게 보여준다. '}
+ return m+'8초 길이.'}
 function openCreate(){
  var ua=navigator.userAgent||'';
- if(/Android/i.test(ua)){location.href='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.apps.youtube.creator;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.creator')+';end'}
+ if(/Android/i.test(ua)){location.href='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.apps.youtube.producer;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.producer')+';end'}
  else if(/iPhone|iPad|iPod/i.test(ua)){location.href='https://apps.apple.com/app/id6476327393'}
  else{toast('PC에서는 스마트폰으로 열어 주세요')}
 }
-function prog(){var n=Object.keys(st.done).length;$('prog').textContent=n+' / 17 복사함'}
+function prog(){var n=Object.keys(st.done).length;$('prog').textContent=n+' / '+(parseInt($('ns').value,10)||17)+' 복사함'}
 
 function allText(withNo){
  return Array.prototype.map.call(document.querySelectorAll('#cards .card'),function(c,i){
@@ -434,14 +519,20 @@ function renderTopics(){
   e.onclick=function(){st.topic=t;renderTopics();$('cuWrap').style.display=t==='직접 입력'?'block':'none';save()};
   b.appendChild(e);
  });
+ var h=document.createElement('div');h.style.cssText='flex:1 1 100%;font-weight:800;color:#5a38c0;margin-top:8px';h.textContent='📱 스마트폰·AI 배움 주제 (배운 것 이야기)';b.appendChild(h);
+ AIK.forEach(function(t){
+  var e=document.createElement('button');e.type='button';e.className='chip'+(t===st.topic?' on':'');e.textContent=t;
+  e.onclick=function(){st.topic=t;renderTopics();$('cuWrap').style.display='none';save()};
+  b.appendChild(e);
+ });
 }
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify({nm:$('nm').value,cu:$('cu').value,d1:$('d1').value,d2:$('d2').value,d3:$('d3').value,d4:$('d4').value,sx:$('sx').value,ag:$('ag').value,ra:$('ra').value,topic:st.topic,sty:st.sty}))}catch(e){}}
-function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(!j)return;['nm','cu','d1','d2','d3','d4','sx','ag','ra'].forEach(function(k){if(j[k]!=null)$(k).value=j[k]});if(j.topic&&T[j.topic])st.topic=j.topic;if(typeof j.sty==='number')st.sty=j.sty}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(!j)return;['nm','cu','d1','d2','d3','d4','sx','ag','ra','ns'].forEach(function(k){if(j[k]!=null)$(k).value=j[k]});if(j.topic&&T[j.topic])st.topic=j.topic;if(typeof j.sty==='number')st.sty=j.sty}catch(e){}}
 
 function reset(){
  ['nm','cu','d1','d2','d3','d4'].forEach(function(k){$(k).value=''});
- $('sx').selectedIndex=0;$('ag').selectedIndex=1;$('ra').selectedIndex=0;
+ $('ns').selectedIndex=1;$('sx').selectedIndex=0;$('ag').selectedIndex=1;$('ra').selectedIndex=0;
  st.topic=EX;st.sty=0;st.made=false;st.done={};
  $('cuWrap').style.display='none';renderTopics();
  $('out').classList.remove('on');$('cards').innerHTML='';
@@ -452,12 +543,22 @@ function reset(){
 $('go').onclick=function(){generate()};
 $('rs').onclick=reset;
 $('opn').onclick=openCreate;
-$('allN').onclick=function(){copy(allText(true)).then(function(ok){toast(ok?'17개 대본을 번호와 함께 복사했어요':'복사가 안 돼요')})};
-$('allP').onclick=function(){copy(allText(false)).then(function(ok){toast(ok?'17개 대본을 문장만 복사했어요':'복사가 안 돼요')})};
-['nm','cu','d1','d2','d3','d4','sx','ag','ra'].forEach(function(k){$(k).addEventListener('change',function(){save();if(st.made)generate(true)})});
+$('allN').onclick=function(){var t=allText(true);fb(t);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(e){}toast('전체 대본을 복사했어요. 크리에이트로 이동');openCreate()};
+$('allP').onclick=function(){var t=allText(false);fb(t);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(e){}toast('전체 대본(문장만)을 복사했어요. 크리에이트로 이동');openCreate()};
+['nm','cu','d1','d2','d3','d4','sx','ag','ra','ns'].forEach(function(k){$(k).addEventListener('change',function(){save();if(st.made)generate(true)})});
 $('nm').addEventListener('keydown',function(e){if(e.key==='Enter')generate()});
 
 load();renderTopics();$('cuWrap').style.display=st.topic==='직접 입력'?'block':'none';
+})();
+
+(function(){var vm=document.getElementById('vm'),vv=document.getElementById('vv'),msg=document.getElementById('vmsg');
+function close(){clearTimeout(close._t);vv.pause();vm.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('demo').onclick=function(){msg.textContent='';vm.classList.add('on');document.body.style.overflow='hidden';
+ if(!vv.getAttribute('src'))vv.src='story_video.mp4';
+ var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});
+ clearTimeout(close._t);close._t=setTimeout(function(){if(vv.readyState===0)msg.textContent='영상을 불러오지 못했어요. GitHub에 story_video.mp4 와 story_poster.jpg 가 story.html 과 같은 곳에 올라가 있는지 확인해 주세요. (올린 직후라면 1~2분 뒤 새로고침)'},3500)};
+vv.addEventListener('error',function(){msg.textContent='영상 파일(story_video.mp4)을 찾을 수 없어요. story.html과 같은 곳에 올려 주세요.'});
+document.getElementById('vx').onclick=close;vm.addEventListener('click',function(e){if(e.target===vm)close()});
 })();
 </script>
 </body>
