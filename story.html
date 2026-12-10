@@ -68,6 +68,31 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
 #vm video{max-width:100%;max-height:82vh;border-radius:16px;background:#000}
 #vm .x{margin-top:12px;padding:12px 28px;border:0;border-radius:99px;background:#fff;color:#3a2480;font:inherit;font-weight:800;font-size:17px}
 #vm .msg{color:#ffd76a;font-weight:700;margin-top:10px;text-align:center}
+.mdbox{margin:16px 0 6px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff3c4,#ffe0ef);border:3px solid #ffb300}
+.mdt{font-weight:900;font-size:19px;color:#5a2a00;margin-bottom:10px}
+.mdgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mdc{font:inherit;text-align:left;padding:14px 12px;border-radius:16px;border:3px solid #d9cffa;background:#fff;color:#3a2480;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.mdc b{font-size:20px;line-height:1.25}
+.mdc span{font-size:14.5px;color:#6b5aa0;line-height:1.4}
+.mdc.on{border-color:#e0306f;background:linear-gradient(135deg,#7a4dff,#ff5fa2);color:#fff;box-shadow:0 8px 20px rgba(224,48,111,.4)}
+.mdc.on span{color:#fff}
+@media(max-width:560px){.mdgrid{grid-template-columns:1fr}}
+.how{margin:0 0 14px;border-radius:20px;background:#fff;border:3px solid #ffd76a;overflow:hidden}
+.how summary{padding:14px 16px;font-weight:900;font-size:18px;color:#5a2a00;background:linear-gradient(135deg,#fff3c4,#ffe0ef);cursor:pointer;line-height:1.4}
+.hw{padding:12px;display:flex;flex-direction:column;gap:10px}
+.hs{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:#f7f3ff;border:2px solid #d9cffa;cursor:pointer;color:#241a4a}
+.hs .hn{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#7a4dff,#ff5fa2);color:#fff}
+.hs .hb b{font-size:19px;color:#3a2480}
+.hs .hb p{margin:6px 0 0;font-size:17px;line-height:1.7}
+.hs.pre{background:#fff7dc;border-color:#ffd76a;cursor:default}
+.hs.pre .hn{background:#ffb300;font-size:15px}
+.hs.hint{background:#e9fbf4;border-color:#8fe0c0;cursor:default}
+.hs.hint .hn{background:#17b890}
+.hs.ok{background:#e9fbf4;border-color:#17b890}
+.hs.ok .hn{background:#17b890}
+.hs.ok .hn::after{content:"✔";font-size:22px}
+.hs.ok .hn{font-size:0}
+.hs.ok .hn::after{font-size:24px}
 .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .acts .btn{padding:10px 16px;font-size:15px;flex:1 1 140px}
 .acts .btn.ghost{background:#fff;color:#5a38c0;border:2px solid #cfc2f7;box-shadow:none}
@@ -90,6 +115,22 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
 </header>
 
 <button type="button" class="demo" id="demo"><span class="pl">▶</span><span>나의 이야기 (이한경) 영상 보기<small>누르면 바로 재생됩니다 · 완성 예시 영상</small></span></button>
+<details class="how" id="how" open>
+ <summary>📖 따라하기 · 처음이신 분은 여기부터 (한 단계씩 눌러서 체크하세요)</summary>
+ <div class="hw">
+  <div class="hs pre"><div class="hn">준비</div><div class="hb"><b>미리 준비할 것 2가지</b><p>① 휴대폰에 <b>유튜브 크리에이트</b> 앱이 깔려 있어야 해요.<br>② 내 얼굴이 크게 나온 <b>정면 사진 한 장</b>을 갤러리에 저장해 두세요.</p></div></div>
+  <div class="hs" data-s="1"><div class="hn">1</div><div class="hb"><b>이름 쓰기</b><p>아래 <b>"내 이름"</b> 칸을 누르고 내 이름을 씁니다.<br>예: 홍길동</p></div></div>
+  <div class="hs" data-s="2"><div class="hn">2</div><div class="hb"><b>이야기 주제 고르기</b><p>동그란 버튼 중에서 <b>하나만</b> 누릅니다.<br>(인생, 글쓰기, 수노로 노래 만들기 …) 누르면 <b>보라색</b>으로 바뀝니다.</p></div></div>
+  <div class="hs" data-s="3"><div class="hn">3</div><div class="hb"><b>영상 만드는 방식 고르기</b><p><b>② 내 사진 한 장만 올리기</b>를 누르세요.<br>보라색·분홍색으로 바뀌면 됩니다.</p></div></div>
+  <div class="hs" data-s="4"><div class="hn">4</div><div class="hb"><b>"대본 만들기" 버튼 누르기</b><p>화면을 조금 내리면 큰 <b>대본 만들기</b> 버튼이 있어요. 누르면 <b>표지와 장면 카드</b>가 쭉 나옵니다.</p></div></div>
+  <div class="hs" data-s="5"><div class="hn">5</div><div class="hb"><b>표지 카드부터 시작</b><p>맨 위 <b>표지</b> 카드의 초록색 버튼<br><b>🎬 영상+음성+자막 문구 복사 + 크리에이트 열기</b>를 누릅니다.<br>→ 글이 <b>저절로 복사</b>되고 <b>유튜브 크리에이트</b>가 열려요.</p></div></div>
+  <div class="hs" data-s="6"><div class="hn">6</div><div class="hb"><b>크리에이트에서 영상 만들기</b><p>① <b>새 클립 만들기</b>(AI로 만들기) 메뉴를 엽니다.<br>② <b>내 사진 한 장</b>을 고릅니다.<br>③ 글 쓰는 칸을 <b>길게 꾹</b> 누르고 <b>붙여넣기</b>를 누릅니다.<br>④ <b>만들기</b>를 누르고 잠시 기다립니다.</p></div></div>
+  <div class="hs" data-s="7"><div class="hn">7</div><div class="hb"><b>다음 장면도 똑같이</b><p>다시 이 화면으로 돌아와 <b>1번 카드, 2번 카드 …</b> 순서대로 5~6번을 반복합니다.<br>다 한 카드는 <b>초록색</b>으로 바뀌어요.</p></div></div>
+  <div class="hs" data-s="8"><div class="hn">8</div><div class="hb"><b>글자가 틀리면 고치기</b><p>자막 글자가 이상하면 카드의 주황색 버튼<br><b>📝 자막 대본 복사 + 크리에이트 열기</b>를 누르세요.<br>크리에이트의 <b>글자(Text)</b>에 붙여넣으면 정확한 글이 들어갑니다.</p></div></div>
+  <div class="hs" data-s="9"><div class="hn">9</div><div class="hb"><b>이어 붙여서 저장하기</b><p>장면 영상을 <b>번호 순서대로</b> 이어 붙이고 <b>저장</b>합니다.<br>유튜브에 올리려면 크리에이트의 <b>업로드</b>를 누릅니다.</p></div></div>
+  <div class="hs hint"><div class="hn">💡</div><div class="hb"><b>막힐 때는</b><p>맨 위 분홍색 <b>"나의 이야기 (이한경) 영상 보기"</b>를 눌러 완성된 예시를 먼저 보세요.</p></div></div>
+ </div>
+</details>
 <div class="steps">
  <div><b>1</b>이름·주제 넣기</div>
  <div><b>2</b>대본 복사</div>
@@ -100,6 +141,15 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
 <div class="panel">
  <label for="nm">내 이름 <small>(영상에 나올 이름)</small></label>
  <input type="text" id="nm" placeholder="예: 홍길동" autocomplete="off">
+
+ <div class="mdbox">
+  <div class="mdt">🎬 영상 만드는 방식을 고르세요</div>
+  <div class="mdgrid">
+   <button type="button" class="mdc on" data-v="1"><b>① 장면마다 그림 올리기</b><span>장면 그림 16장을 만들어 두었을 때<br>(제미나이 그림 필요)</span></button>
+   <button type="button" class="mdc" data-v="2"><b>② 내 사진 한 장만 올리기</b><span>제미나이 그림 없이<br>내 사진 한 장으로 모든 장면 ⭐쉬움</span></button>
+  </div>
+  <select id="md" style="display:none"><option value="1">1</option><option value="2">2</option></select>
+ </div>
 
  <label>이야기 주제 고르기</label>
  <div class="chips" id="tp"></div>
@@ -113,6 +163,7 @@ details.opt summary{cursor:pointer;font-weight:800;color:#5a38c0}
   <div><label for="ag">지금 나이대 모습</label><select id="ag"><option>50대</option><option selected>60대</option><option>70대</option></select></div>
   <div><label for="ra">영상 화면</label><select id="ra"><option value="16:9 가로">가로 (16:9)</option><option value="9:16 세로">세로 (9:16)</option></select></div>
  </div>
+ 
  <div class="row" style="margin-top:4px"><div style="grid-column:1/-1"><label for="ns">영상 길이 (표지 포함 단계 수) <small>한 단계 = 10초</small></label><select id="ns"><option value="7">7단계 (표지+6장면 · 약 70초)</option><option value="10" selected>10단계 (표지+9장면 · 약 100초)</option><option value="15">15단계 (표지+14장면 · 약 150초)</option><option value="17">17단계 전체 (표지+16장면 · 약 170초)</option></select></div></div>
 
  <details class="opt">
@@ -426,8 +477,8 @@ function build(){
  var IM=AI[TP()]?AIIMG:(TP()===EX?IMGX:IMG),LB=AI[TP()]?AILAB:(TP()===EX?LABX:LAB);
  var sx=$('sx').value,ag=$('ag').value,ra=$('ra').value;
  var base='첨부한 내 사진과 같은 인물('+sx+', 지금은 '+ag+'의 모습으로 보이는 건강하고 밝은 인상)을 주인공으로 그려줘. 3D 애니메이션 영화 느낌의 따뜻한 만화풍, '+ra+' 화면, 밝고 선명한 색감. 그림 안에 글자는 넣지 않는다. 장면: ';
- var items=[{no:'표지',lab:'표지 (상단 제목 + 인사)',txt:cover,img:base+fill(IM[0],v)}];
- for(var i=0;i<16;i++){items.push({no:String(i+1),lab:LB[i],txt:lines[i],img:base+fill(IM[i+1],v)})}
+ var items=[{no:'표지',lab:'표지 (상단 제목 + 인사)',txt:cover,img:base+fill(IM[0],v),scene:fill(IM[0],v)}];
+ for(var i=0;i<16;i++){items.push({no:String(i+1),lab:LB[i],txt:lines[i],img:base+fill(IM[i+1],v),scene:fill(IM[i+1],v)})}
  var ns=parseInt($('ns').value,10)||17;
  if(ns<17){
   var PICK=st.topic===EX&&TP()===EX?{7:[0,2,5,9,13,15],10:[0,1,2,5,8,10,11,13,15],15:[0,1,2,3,5,7,8,9,10,11,12,13,14,15]}:{7:[0,3,7,9,12,15],10:[0,2,4,7,9,11,13,14,15],15:[0,1,2,3,4,6,7,8,9,11,12,13,14,15]};
@@ -463,7 +514,7 @@ function renderCards(items){
   c.style.setProperty('--c',i===0?'#ffb300':'hsl('+hue+',75%,55%)');
   c.innerHTML='<div class="top"><div class="no">'+it.no+'</div><div class="lab">'+esc(it.lab)+'</div><span class="cnt"></span></div>'
    +'<textarea rows="2" spellcheck="false"></textarea>'
-   +'<div class="upl">📷 <b>유튜브 크리에이트에서 이 단계마다 내 사진을 올립니다</b> ('+(it.no==="표지"?"표지 그림":it.no+"번 그림")+')</div>'
+   +'<div class="upl">'+($('md').value==='2'?'📷 <b>유튜브 크리에이트에서 같은 내 사진 한 장을 올립니다</b> (장면 설명은 문구에 들어 있어요)':'📷 <b>유튜브 크리에이트에서 이 단계마다 내 사진을 올립니다</b> ('+(it.no==="표지"?"표지 그림":it.no+"번 그림")+')')+'</div>'
    +'<div class="acts"><button type="button" class="btn cp go1">🎬 영상+음성+자막 문구 복사 + 크리에이트 열기</button><button type="button" class="btn cp go2" style="background:linear-gradient(135deg,#ff8a00,#ff3d8b)">📝 자막 대본 복사 + 크리에이트 열기</button></div>'
    +'<details class="pr"><summary>🖼 이 장면 그림 프롬프트 (제미나이용)</summary><textarea rows="5" readonly></textarea><div class="acts"><button type="button" class="btn ghost">그림 프롬프트 복사</button></div></details>';
   var ta=c.querySelectorAll('textarea')[0],pt=c.querySelectorAll('textarea')[1],cnt=c.querySelector('.cnt');
@@ -471,7 +522,7 @@ function renderCards(items){
   function upd(){var n=ta.value.replace(/\s/g,'').length,s=sec(ta.value);cnt.textContent=n+'자 · 약 '+s+'초';cnt.className='cnt'+(s>10?' warn':'');ta.style.height='auto';ta.style.height=Math.max(72,ta.scrollHeight+4)+'px'}
   ta.addEventListener('input',function(){upd();c.classList.remove('done');delete st.done[i];prog()});
   function go(txt,msg){var ok=fb(txt);try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).catch(function(){})}catch(e){}c.classList.add('done');st.done[i]=1;prog();toast((it.no==='표지'?'표지':it.no+'번')+' '+msg+' 복사! 크리에이트로 이동');openCreate()}
-  c.querySelector('.go1').onclick=function(){go(speakPrompt(ta.value,it.no==='표지'),'영상+음성+자막 문구')};
+  c.querySelector('.go1').onclick=function(){go(speakPrompt(ta.value,it.no==='표지',it.scene),'영상+음성+자막 문구')};
   c.querySelector('.go2').onclick=function(){go(ta.value,'자막 대본')};
   c.querySelector('.pr .btn').onclick=function(){copy(pt.value).then(function(ok){toast(ok?'그림 프롬프트를 복사했어요':'복사가 안 돼요')})};
   box.appendChild(c);setTimeout(upd,0);
@@ -480,9 +531,10 @@ function renderCards(items){
 }
 
 
-function speakPrompt(t,cover){
- t=t.trim();
- var m='첨부한 그림 속 주인공이 카메라를 바라보며 다음 말을 또렷한 한국어로 직접 말한다: "'+t+'" 입 모양이 말과 정확히 맞고, 표정과 손짓이 자연스럽다. 배경의 인물과 풍경도 부드럽게 움직인다. ';
+function speakPrompt(t,cover,scene){
+ t=t.trim();var one=$('md')&&$('md').value==='2'&&scene;
+ var m=one?('첨부한 내 사진 속 인물을 주인공으로 한다(얼굴과 머리 모양은 사진과 똑같이). 장면: '+scene+' 주인공이 카메라를 바라보며 다음 말을 또렷한 한국어로 직접 말한다: "'+t+'" '):('첨부한 그림 속 주인공이 카메라를 바라보며 다음 말을 또렷한 한국어로 직접 말한다: "'+t+'" ');
+ m+='입 모양이 말과 정확히 맞고, 표정과 손짓이 자연스럽다. 배경의 인물과 풍경도 부드럽게 움직인다. ';
  m+='화면 아래쪽 가운데에 같은 문장을 한국어 자막으로 보여준다: "'+t+'" 자막은 굵은 흰 글자에 검은 윤곽선, 읽기 쉬운 크기로, 말하는 동안 계속 보인다. ';
  if(cover){var ti=($('cvt')&&$('cvt').textContent)||'',sy=STY[st.sty];m+='화면 맨 위에는 큰 제목 "'+ti+'"를 '+sy.t+'로 크게 보여준다. '}
  return m+'8초 길이.'}
@@ -528,11 +580,11 @@ function renderTopics(){
 }
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify({nm:$('nm').value,cu:$('cu').value,d1:$('d1').value,d2:$('d2').value,d3:$('d3').value,d4:$('d4').value,sx:$('sx').value,ag:$('ag').value,ra:$('ra').value,topic:st.topic,sty:st.sty}))}catch(e){}}
-function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(!j)return;['nm','cu','d1','d2','d3','d4','sx','ag','ra','ns'].forEach(function(k){if(j[k]!=null)$(k).value=j[k]});if(j.topic&&T[j.topic])st.topic=j.topic;if(typeof j.sty==='number')st.sty=j.sty}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(!j)return;['nm','cu','d1','d2','d3','d4','sx','ag','ra','ns','md'].forEach(function(k){if(j[k]!=null)$(k).value=j[k]});if(j.topic&&T[j.topic])st.topic=j.topic;if(typeof j.sty==='number')st.sty=j.sty}catch(e){}}
 
 function reset(){
  ['nm','cu','d1','d2','d3','d4'].forEach(function(k){$(k).value=''});
- $('ns').selectedIndex=1;$('sx').selectedIndex=0;$('ag').selectedIndex=1;$('ra').selectedIndex=0;
+ $('ns').selectedIndex=1;$('md').selectedIndex=0;if(window.__mdsync)window.__mdsync();$('sx').selectedIndex=0;$('ag').selectedIndex=1;$('ra').selectedIndex=0;
  st.topic=EX;st.sty=0;st.made=false;st.done={};
  $('cuWrap').style.display='none';renderTopics();
  $('out').classList.remove('on');$('cards').innerHTML='';
@@ -545,7 +597,7 @@ $('rs').onclick=reset;
 $('opn').onclick=openCreate;
 $('allN').onclick=function(){var t=allText(true);fb(t);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(e){}toast('전체 대본을 복사했어요. 크리에이트로 이동');openCreate()};
 $('allP').onclick=function(){var t=allText(false);fb(t);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(e){}toast('전체 대본(문장만)을 복사했어요. 크리에이트로 이동');openCreate()};
-['nm','cu','d1','d2','d3','d4','sx','ag','ra','ns'].forEach(function(k){$(k).addEventListener('change',function(){save();if(st.made)generate(true)})});
+['nm','cu','d1','d2','d3','d4','sx','ag','ra','ns','md'].forEach(function(k){$(k).addEventListener('change',function(){save();if(st.made)generate(true)})});
 $('nm').addEventListener('keydown',function(e){if(e.key==='Enter')generate()});
 
 load();renderTopics();$('cuWrap').style.display=st.topic==='직접 입력'?'block':'none';
@@ -560,6 +612,14 @@ document.getElementById('demo').onclick=function(){msg.textContent='';vm.classLi
 vv.addEventListener('error',function(){msg.textContent='영상 파일(story_video.mp4)을 찾을 수 없어요. story.html과 같은 곳에 올려 주세요.'});
 document.getElementById('vx').onclick=close;vm.addEventListener('click',function(e){if(e.target===vm)close()});
 })();
+
+(function(){var sel=document.getElementById('md');function sync(){[].forEach.call(document.querySelectorAll('.mdc'),function(b){b.classList.toggle('on',b.dataset.v===sel.value)})}
+[].forEach.call(document.querySelectorAll('.mdc'),function(b){b.onclick=function(){sel.value=b.dataset.v;sync();sel.dispatchEvent(new Event('change'))}});
+sel.addEventListener('change',sync);window.__mdsync=sync;setTimeout(sync,0)})();
+
+(function(){var K='onetouch_how_v1',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+[].forEach.call(document.querySelectorAll('.hs[data-s]'),function(el){var k=el.dataset.s;if(d[k])el.classList.add('ok');
+ el.addEventListener('click',function(){el.classList.toggle('ok');d[k]=el.classList.contains('ok')?1:0;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}})})})();
 </script>
 </body>
 </html>
