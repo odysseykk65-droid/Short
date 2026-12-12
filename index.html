@@ -48,7 +48,7 @@
             <ol class="space-y-2.5">
             <li class="flex gap-3 bg-white border-2 border-indigo-300 rounded-2xl p-3.5 shadow-sm">
                 <span class="shrink-0 w-9 h-9 rounded-full bg-indigo-700 text-white font-black flex items-center justify-center text-base shadow">1</span>
-                <div class="text-sm sm:text-base font-black text-slate-950 leading-relaxed"><div class="text-indigo-900 text-base sm:text-lg mb-0.5">주제 고르기</div>왼쪽(폰에서는 위쪽)의 탭에서 종류를 고릅니다: 드라마 · 참교육 · 일상 · 야담 · 민담 · 동화 · 설화 · <b>시니어(키오스크·스마트폰)</b>. 목록에서 마음에 드는 주제를 누르세요.<ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-800"><li>🔍 검색칸에 단어를 쓰면 주제가 걸러집니다.</li><li>🎲 <b>랜덤 주제</b>: 고민될 때 눌러 보세요.</li><li>☆ 별을 누르면 <b>즐겨찾기</b>에 담기고, 🕘 <b>최근</b>에서 방금 쓴 주제를 다시 열 수 있습니다.</li><li>내 이야기를 쓰고 싶다면 '나만의 주제' 칸에 문장을 쓰고 <b>[✨ 나만의 주제 적용하기]</b>를 누르세요.</li></ul></div>
+                <div class="text-sm sm:text-base font-black text-slate-950 leading-relaxed"><div class="text-indigo-900 text-base sm:text-lg mb-0.5">주제 고르기</div>왼쪽(폰에서는 위쪽)의 탭에서 종류를 고릅니다: 드라마 · 참교육 · 일상 · 야담 · 민담 · 동화 · 설화 · <b>시니어(키오스크·스마트폰)</b>. 목록에서 마음에 드는 주제를 누르세요.<ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-800"><li>🔍 검색칸에 단어를 쓰면 주제가 걸러집니다.</li><li>🎲 <b>랜덤 주제</b>: 고민될 때 눌러 보세요.</li><li>☆ 별을 누르면 <b>즐겨찾기</b>에 담기고, 🕘 <b>최근</b>에서 방금 쓴 주제를 다시 열 수 있습니다.</li><li>내 주제를 직접 쓰는 기능은 <b>Pro 버전</b>에서 쓸 수 있습니다.</li></ul></div>
             </li>
             <li class="flex gap-3 bg-white border-2 border-indigo-300 rounded-2xl p-3.5 shadow-sm">
                 <span class="shrink-0 w-9 h-9 rounded-full bg-indigo-700 text-white font-black flex items-center justify-center text-base shadow">2</span>
@@ -107,11 +107,11 @@
             <div class="bg-white border-4 border-violet-500 rounded-3xl p-5 sm:p-6 shadow-xl card-box">
                 <div class="flex items-center gap-2 mb-3">
                     <span class="bg-violet-700 text-white text-xs font-black px-3 py-1.5 rounded-full shadow">1단계</span>
-                    <h2 class="text-base font-black text-violet-950">영상 주제 선택 또는 직접 입력</h2>
+                    <h2 class="text-base font-black text-violet-950">영상 주제 선택</h2>
                 </div>
-                <textarea id="customTopicInput" rows="2" placeholder="(예: 며느리를 무시하던 시어머니의 통쾌한 최후 등)" class="w-full p-3.5 bg-violet-50 border-3 border-violet-400 rounded-2xl text-sm font-black text-slate-950 placeholder-slate-500 focus:ring-4 focus:ring-violet-400 focus:outline-none resize-none mb-3 shadow-inner"></textarea>
+                <textarea id="customTopicInput" rows="2" readonly placeholder="아래 목록에서 주제를 골라 주세요" class="w-full p-3.5 bg-violet-50 border-3 border-violet-400 rounded-2xl text-sm font-black text-slate-950 placeholder-slate-500 focus:ring-4 focus:ring-violet-400 focus:outline-none resize-none mb-3 shadow-inner"></textarea>
                 <button onclick="generateCustomStory()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-base font-black py-3.5 px-4 rounded-2xl transition shadow-lg flex items-center justify-center gap-2 border-2 border-emerald-300">
-                    ✨ 나만의 주제 적용하기
+                    🔒 내 주제 직접 입력은 Pro 버전에서
                 </button>
             </div>
 
@@ -1044,6 +1044,7 @@
         }
 
         function generateCustomStory() {
+            alert('📗 체험판에서는 아래 목록의 주제를 골라 만들어 주세요.\n\n내 주제 직접 입력은 Pro 버전에서 쓸 수 있습니다.'); return;
             let val = document.getElementById('customTopicInput').value.trim();
             if(!val) { alert('주제를 입력해주세요!'); return; }
             currentTopicTitle = val;
