@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 이미지 만들기 생성기</title>
+<meta name="claude:search" content="2시간 AI 이미지 만들기 강의를 슬라이드 대신 진행하는 강의용 생성기 앱입니다. 강의 순서별 따라하기 단계와 강사 멘트, 프롬프트 조립기, 주제별 프롬프트 모음, 그림 고치기 명령어, 실습 체크리스트가 들어 있습니다. 제미나이 무료 이미지 생성으로 실습하며, 밝고 컬러풀한 카드형 화면으로 스마트폰과 PC에서 모두 쓸 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141826);--ink:light-dark(#1b1e2b,#f1f2f7);--soft:light-dark(#4a5068,#c4c8d8);--card:light-dark(#ffffff,#1f2436);--line:light-dark(#e3e5ee,#333950);--pink:#ff5c8a;--blue:#2f7cf6;--teal:#12b5a6;--sun:#ffb020;--violet:#7a5cff;--red:#e8292f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:8px 18px;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(120deg,#ff6f91,#ff9671 45%,#ffc75f);color:#fff;padding:26px 0 30px}
+.top .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(34px,6vw,54px);text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.top p{margin:6px 0 0;font-size:18px;max-width:60ch}
+.reset{background:#fff;color:#e2335f;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:8px;padding:10px 18px;max-width:1240px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:light-dark(#f1f3fa,#262c42);padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px}
+.time{margin-top:18px;background:rgba(255,255,255,.22);border-radius:18px;padding:14px}
+.time b{display:block;margin-bottom:8px}
+.tl{display:flex;height:52px;border-radius:12px;overflow:hidden}
+.tl div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:1.1;padding:0 2px;border-right:2px solid rgba(255,255,255,.6)}
+@media(max-width:600px){.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;gap:4px;background:none}.tl div{width:auto!important;border:0;border-radius:8px;padding:6px 2px;font-size:13px;min-height:44px}.tl div em{display:block}}
+.tl em{font-style:normal;font-weight:400;font-size:11px;opacity:.9}
+.tlkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px}
+.tlkey span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;background:var(--c);vertical-align:-1px}
+.mo{display:none}@media(max-width:600px){.mo{display:inline}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h1>AI 이미지 만들기 생성기</h1>
+        <p>말 한마디로 그림을 만드는 2시간 실습 수업. 이 화면 하나만 보고 따라 하면 됩니다. 실습 도구는 무료로 쓰는 <b>구글 제미나이</b>입니다.</p>
+      </div>
+      <button class="reset" data-reset>전체 초기화</button>
+    </div>
+    <div class="time">
+      <b>오늘 2시간 순서 (실습 시간 약 85분)</b>
+      <div class="tl" id="tl"></div>
+      <div class="tlkey"><span style="--c:#7a5cff">설명</span><span style="--c:#12b5a6">실습</span><span style="--c:#8a94a6">쉬는 시간</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#guide{background:#d8f1ff;padding:30px 0;color:#1b1e2b}
+#guide .sec-h p{color:#3b5566}
+.intro{background:#fff;border-radius:20px;padding:18px 20px;font-size:18px;margin-bottom:14px;border-left:8px solid var(--blue)}
+.intro p{margin:0 0 6px}.intro p:last-child{margin:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+.gbox{background:#fff;border-radius:20px;padding:18px;border-top:8px solid var(--c)}
+.gbox h3{font-size:24px;color:var(--c);margin-bottom:8px}
+.gbox ol,.gbox ul{margin:0;padding-left:22px}
+.gbox li{padding:4px 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:14px 0}
+.parts a{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:#1b1e2b;border:2px solid transparent}
+.parts a:hover{border-color:var(--blue)}
+.parts .no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center}
+.parts b{display:block;font-size:17px}
+.parts span{font-size:15px;color:#4a5068}
+</style>
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>이 생성기는 무엇인가요?</h2><p>처음 여신 분은 이 안내부터 천천히 읽어 주세요.</p></div></div>
+    <div class="intro">
+      <p><b>AI 이미지 만들기 생성기</b>는 PPT 슬라이드 대신 쓰는 <b>2시간 실습 수업용 앱</b>입니다.</p>
+      <p>수업 순서, 따라 하기 단계, 그림 주문서(프롬프트), 그림 고치는 말이 모두 이 화면 하나에 들어 있습니다. 버튼만 누르면 복사되고 제미나이가 열리니, <b>긴 글을 손으로 칠 필요가 없습니다.</b></p>
+      <p>수업이 끝난 뒤에도 같은 주소로 들어오면 집에서 계속 연습할 수 있습니다.</p>
+    </div>
+
+    <div class="parts" id="parts"></div>
+
+    <div class="g3">
+      <div class="gbox" style="--c:#e8292f">
+        <h3>수강생 여러분 사용법</h3>
+        <ol>
+          <li>강사가 알려 준 주소로 이 생성기를 엽니다.</li>
+          <li>휴대폰에 제미나이 앱을 설치하고 구글 계정으로 로그인합니다.</li>
+          <li>'1. 따라하기 수업'에서 지금 순서 버튼을 누릅니다.</li>
+          <li>빨간 숫자 1, 2, 3 순서대로 따라 합니다.</li>
+          <li>프롬프트 옆 <b>'복사+제미나이'</b>를 누릅니다.</li>
+          <li>제미나이 입력창을 길게 눌러 '붙여넣기' → 보내기를 누릅니다.</li>
+          <li>다 한 실습은 '5. 오늘 실습 체크'에 표시합니다.</li>
+        </ol>
+      </div>
+      <div class="gbox" style="--c:#2f7cf6">
+        <h3>강사 진행법</h3>
+        <ol>
+          <li>강의실 큰 화면(PC)에 이 생성기를 띄웁니다.</li>
+          <li>수업 시작 때 수강생에게 생성기 주소를 카카오톡으로 보냅니다.</li>
+          <li>'1. 따라하기 수업'의 순서 버튼을 슬라이드처럼 넘깁니다. 키보드 ← → 키도 됩니다.</li>
+          <li>순서마다 '강사 멘트'를 읽고, '실습 미션'을 함께 합니다.</li>
+          <li>막히는 수강생은 '6. 막힐 때 보는 곳'으로 안내합니다.</li>
+          <li>수업이 끝나면 맨 위·맨 아래 '전체 초기화'로 처음 상태로 돌립니다.</li>
+        </ol>
+      </div>
+      <div class="gbox" style="--c:#0f9d8f">
+        <h3>준비물과 알아둘 점</h3>
+        <ul>
+          <li><b>준비물</b>: 스마트폰(또는 PC), 구글 계정(지메일), 인터넷(와이파이)</li>
+          <li><b>비용</b>: 이 생성기와 제미나이 이미지 만들기 모두 무료입니다.</li>
+          <li><b>하루 제한</b>: 무료는 하루에 만들 수 있는 그림 장수에 제한이 있습니다.</li>
+          <li><b>저장</b>: 체크 표시와 조립기 선택은 내 휴대폰에만 저장됩니다.</li>
+          <li><b>화면 변경</b>: 제미나이 메뉴 이름·위치는 업데이트로 바뀔 수 있습니다. 버튼이 안 보이면 "그림 그려줘"라고 쓰면 됩니다.</li>
+          <li><b>어디서나</b>: 휴대폰·태블릿·PC 모두 같은 화면으로 쓸 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#compare{background:#fff4c2;padding:30px 0;color:#1b1e2b}
+#compare .sec-h p{color:#5a5030}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vcard{background:#fff;border-radius:20px;padding:18px;border-top:10px solid var(--c)}
+.vcard h3{font-size:28px;color:var(--c)}
+.vcard .how{margin:4px 0 12px;color:#4a5068}
+.vcard ul{margin:0;padding:0;list-style:none}
+.vcard li{padding:7px 0 7px 34px;position:relative;border-bottom:1px dashed #e3e5ee}
+.vcard li:last-child{border:0}
+.vcard li::before{position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px}
+.vcard li.g::before{content:"+";background:#12a150}
+.vcard li.b::before{content:"−";background:#e8292f}
+.vcard h4{margin:12px 0 4px;font-size:17px}
+.sc{background:#fff;border-radius:20px;padding:18px;margin-top:14px}
+.sc h3{font-size:26px;margin-bottom:4px}
+.sc .leg{display:flex;gap:16px;font-size:15px;margin-bottom:10px;flex-wrap:wrap}
+.sc .leg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-2px}
+.srow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid #eef0f5}
+@media(max-width:520px){.srow{grid-template-columns:minmax(0,1fr)}}
+.srow b{font-size:16px}
+.bars div{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.bars i{display:block;flex:none;height:16px;border-radius:999px;background:var(--c)}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:14px;margin-top:14px}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.verdict .con{grid-column:1/-1}}
+.big{border-radius:20px;padding:16px;color:#fff;text-align:center}
+.big strong{display:block;font-family:Jua,sans-serif;font-size:56px;line-height:1}
+.big span{font-weight:700}
+.con{background:#1b1e2b;color:#fff;border-radius:20px;padding:18px}
+.con h3{font-size:26px;color:var(--sun);margin-bottom:6px}
+.con ol{margin:0;padding-left:22px}
+.note{font-size:14px;color:#5a5030;margin:10px 0 0}
+</style>
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>PPT 슬라이드 vs 생성기, 무엇이 나을까?</h2><p>같은 2시간 AI 이미지 수업을 두 가지 방법으로 할 때를 비교했습니다.</p></div></div>
+    <div class="vs">
+      <div class="vcard" style="--c:#2f7cf6">
+        <h3>PPT 슬라이드 강의</h3>
+        <p class="how">강사가 큰 화면에 슬라이드를 넘기고, 수강생은 보고 따라 합니다.</p>
+        <h4>좋은 점</h4>
+        <ul><li class="g">큰 화면에 그림·화살표를 크게 보여 주기 좋음</li><li class="g">강사가 순서를 잡고 끌고 가기 쉬움</li><li class="g">인터넷이 끊겨도 슬라이드는 보여 줄 수 있음</li><li class="g">수강생은 보기만 하면 되어 처음엔 부담이 적음</li></ul>
+        <h4>아쉬운 점</h4>
+        <ul><li class="b">긴 프롬프트를 화면 보고 한 글자씩 쳐야 함 (오타·시간 낭비)</li><li class="b">한 장 넘기면 앞 내용을 다시 보기 어려움</li><li class="b">수업이 끝나면 수강생 손에 남는 것이 적음</li><li class="b">고칠 때마다 파일을 다시 만들어 나눠 줘야 함</li></ul>
+      </div>
+      <div class="vcard" style="--c:#0f9d8f">
+        <h3>생성기 강의 (이 앱)</h3>
+        <p class="how">수강생이 각자 휴대폰으로 이 앱을 열고, 누르고 복사하며 따라 합니다.</p>
+        <h4>좋은 점</h4>
+        <ul><li class="g">복사 버튼 한 번이면 프롬프트 입력 끝 (오타 없음)</li><li class="g">자기 속도로 앞뒤 순서를 다시 볼 수 있음</li><li class="g">주소 하나로 집에서도 계속 복습·연습</li><li class="g">강사가 한 번 고치면 모든 수강생 화면에 바로 반영</li></ul>
+        <h4>아쉬운 점</h4>
+        <ul><li class="b">인터넷이 꼭 있어야 함</li><li class="b">앱 ↔ 제미나이 화면을 오가는 것을 처음엔 어려워함</li><li class="b">수강생마다 진도가 달라져 강사가 챙길 일이 늘어남</li><li class="b">큰 화면 설명용으로는 슬라이드보다 글씨가 작음</li></ul>
+      </div>
+    </div>
+
+    <div class="sc">
+      <h3>항목별 점수 (10점 만점)</h3>
+      <div class="leg"><span style="--c:#2f7cf6">PPT 슬라이드</span><span style="--c:#0f9d8f">생성기</span></div>
+      <div id="scoreRows"></div>
+    </div>
+
+    <div class="verdict">
+      <div class="big" style="background:#2f7cf6"><span>PPT 슬라이드</span><strong id="sumP"></strong><span>/ 100점</span></div>
+      <div class="big" style="background:#0f9d8f"><span>생성기</span><strong id="sumG"></strong><span>/ 100점</span></div>
+      <div class="con">
+        <h3>결론: 실습 수업은 생성기, 큰 화면은 함께</h3>
+        <ol><li>오늘처럼 <b>실습이 많은 수업</b>은 생성기가 더 맞습니다.</li><li>강사는 <b>큰 화면에 이 생성기를 띄우고</b> '따라하기 수업' 순서대로 넘기면 슬라이드 역할도 합니다.</li><li>인터넷이 불안한 강의실이면 첫 화면 몇 장만 PPT로 준비해 두면 안심입니다.</li></ol>
+      </div>
+    </div>
+    <p class="note">점수는 2시간 실습 위주 AI 이미지 수업을 기준으로 매긴 강의 진행용 비교이며, 강의실 환경과 수강생에 따라 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="바로가기"><div class="scroll">
+  <a href="#guide">생성기 안내</a>
+  <a href="#compare">0. PPT vs 생성기</a>
+  <a href="#lesson">1. 따라하기 수업</a><a href="#builder">2. 프롬프트 조립기</a><a href="#library">3. 주제별 프롬프트</a><a href="#fix">4. 그림 고치는 말</a><a href="#check">5. 실습 체크</a><a href="#help">6. 막힐 때</a>
+</div></nav>
+
+<style>
+#lesson{background:#e9f1ff;padding:34px 0}
+:root[data-theme=dark] #lesson{background:#16203a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #lesson{background:#16203a}}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.sec-h h2{font-size:clamp(30px,4.5vw,44px)}
+.sec-h p{margin:4px 0 0;color:var(--soft)}
+.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.steps button{flex:none;background:var(--card);color:var(--ink);border:2px solid transparent;box-shadow:0 2px 0 rgba(0,0,0,.08);font-size:15px;text-align:left;line-height:1.25}
+.steps button small{display:block;font-weight:400;color:var(--soft)}
+.steps button[aria-selected=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.steps button[aria-selected=true] small{color:#dfe9ff}
+.stage{margin-top:14px;border-radius:24px;padding:clamp(18px,3vw,32px);color:#1b1e2b}
+.stage .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.pill{background:rgba(255,255,255,.75);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.stage h3{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.stage .goal{font-size:18px;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:rgba(255,255,255,.9);border-radius:18px;padding:16px 18px}
+.box h4{margin:0 0 8px;font-size:18px}
+ol.do{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.do li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed #d6d9e4}
+ol.do li:last-child{border:0}
+ol.do li::before{content:counter(s);position:absolute;left:0;top:7px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center}
+.where{display:inline-block;margin-top:4px;font-size:15px;background:#fff1f1;border:2px solid var(--red);border-radius:12px;padding:3px 10px;color:#a3141a}
+.say{background:#fff8e1;border-left:6px solid var(--sun)}
+.say p{margin:0}
+.mission{background:#1b1e2b;color:#fff}
+.mission h4{color:var(--sun)}
+.pr{background:#f4f6ff;color:#1b1e2b;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.mission .pr{background:#2b3047;color:#fff}
+.pr span{flex:1}
+@media(max-width:600px){.pr{flex-direction:column;align-items:stretch}.btns{justify-content:flex-start}.stage{padding:16px 12px}.box{padding:14px 12px}ol.do li{padding-left:42px}}
+.btns{flex:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.card .btns{justify-content:flex-start}
+.gm{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;font-size:14px;font-weight:700;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}
+.cp{flex:none;min-height:40px;padding:6px 12px;font-size:14px;background:var(--teal);color:#fff;border-radius:10px}
+.stage-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.stage-nav button{background:#fff;color:#1b1e2b}
+</style>
+<section id="lesson">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><h2>1. 따라하기 수업</h2><p>순서 버튼을 누르면 그 시간에 할 일이 나옵니다. 빨간 숫자 순서대로 따라 하세요.</p></div>
+    </div>
+    <div class="steps" role="tablist" id="steps"></div>
+    <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+#builder{background:#e6fbf4;padding:34px 0}
+:root[data-theme=dark] #builder{background:#12302a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #builder{background:#12302a}}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--card);border-radius:20px;padding:18px}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+.fields label.full{grid-column:1/-1}
+.fields select,.fields input{min-height:46px;border-radius:12px;border:2px solid light-dark(#cfe9e1,#2c4a43);background:light-dark(#fbfffd,#18211f);color:var(--ink);padding:6px 10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.presets button{background:var(--card);color:var(--ink);border:2px solid var(--teal);font-size:15px;min-height:42px}
+.out{background:#0f6b62;color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.out h3{font-size:26px}
+.out textarea{width:100%;min-height:190px;border-radius:14px;border:0;padding:14px;font-size:18px;line-height:1.6;background:#fff;color:#1b1e2b;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .go{background:var(--sun);color:#1b1e2b}
+.row .alt{background:#fff;color:#0f6b62}
+.row a.go{display:inline-flex;align-items:center;text-decoration:none;border-radius:14px;min-height:46px;padding:8px 18px;font-weight:700}
+.tip{font-size:15px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin:0}
+</style>
+<section id="builder">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>2. 프롬프트 조립기</h2><p>칸을 골라 끼우면 그림 주문서(프롬프트)가 저절로 완성됩니다. 복사해서 제미나이에 붙여 넣으세요.</p></div></div>
+    <div class="presets" id="presets"></div>
+    <div class="bgrid">
+      <div class="fields" id="fields"></div>
+      <div class="out">
+        <h3>완성된 그림 주문서</h3>
+        <textarea id="prompt" aria-label="완성된 프롬프트"></textarea>
+        <div class="row">
+          <button class="go" id="copyPrompt">복사하기</button>
+          <a class="go" id="openG" href="https://gemini.google.com/app" target="_blank" rel="noopener">복사하고 제미나이 열기</a>
+          <button class="alt" id="rand">아무거나 섞기</button>
+          <button class="alt" id="clearB">조립기 초기화</button>
+        </div>
+        <p class="tip">"복사하고 제미나이 열기"를 누르면 제미나이가 새 창으로 열립니다. 입력창을 길게 눌러 "붙여넣기"만 하면 됩니다. 글자를 넣을 때는 짧게(10자 안쪽) 쓰면 또렷하게 나옵니다. 결과가 마음에 안 들면 4번 '그림 고치는 말'로 이어서 고치세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#library{background:#fff3e3;padding:34px 0}
+:root[data-theme=dark] #library{background:#33240f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #library{background:#33240f}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.cats button{flex:none;background:var(--card);color:var(--ink);font-size:15px}
+.cats button[aria-pressed=true]{background:#f08a00;color:#fff}
+.search{width:100%;min-height:48px;border-radius:14px;border:2px solid #f6c27a;padding:8px 14px;margin-bottom:12px;background:var(--card);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--c,#f08a00)}
+.card b{font-size:17px}
+.card p{margin:0;font-size:16px;color:var(--soft)}
+.card .cp{align-self:flex-start}
+.count{color:var(--soft);font-size:15px;margin:0 0 8px}
+</style>
+<section id="library">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>3. 주제별 프롬프트</h2><p>바로 복사해서 쓰는 그림 주문서 모음입니다. 낱말 몇 개만 내 것으로 바꿔 보세요.</p></div></div>
+    <div class="cats" id="cats"></div>
+    <input class="search" id="q" type="search" placeholder="찾을 낱말 입력 (예: 벚꽃, 생일, 수채화)" aria-label="프롬프트 검색">
+    <p class="count" id="count"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+#fix{background:#f2ecff;padding:34px 0}
+:root[data-theme=dark] #fix{background:#221a3d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #fix{background:#221a3d}}
+.fixg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.fixc{background:var(--card);border-radius:18px;padding:16px}
+.fixc h3{font-size:22px;color:var(--violet);margin-bottom:6px}
+.fixc .pr{background:light-dark(#f5f1ff,#2c2450);color:var(--ink)}
+</style>
+<section id="fix">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>4. 그림 고치는 말</h2><p>그림이 나온 뒤 같은 대화창에 이어서 쓰면 그 그림을 고쳐 줍니다. 처음부터 다시 그릴 필요가 없습니다.</p></div></div>
+    <div class="fixg" id="fixg"></div>
+  </div>
+</section>
+
+<style>
+#check{background:#ffeaf1;padding:34px 0}
+:root[data-theme=dark] #check{background:#3a1726}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #check{background:#3a1726}}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.chk label{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;font-weight:700;cursor:pointer}
+.chk input{width:26px;height:26px;accent-color:var(--pink);flex:none}
+.meter{height:22px;background:var(--card);border-radius:999px;overflow:hidden;margin:6px 0 14px}
+.meter div{height:100%;background:linear-gradient(90deg,var(--pink),var(--sun));width:0;transition:width .3s}
+</style>
+<section id="check">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>5. 오늘 실습 체크</h2><p id="score">완성한 실습에 표시하세요.</p></div></div>
+    <div class="meter"><div id="meter"></div></div>
+    <div class="chk" id="chk"></div>
+  </div>
+</section>
+
+<style>
+#help{background:#e8f7ff;padding:34px 0 20px}
+:root[data-theme=dark] #help{background:#11283a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #help{background:#11283a}}
+details{background:var(--card);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:18px}
+.rules div{background:#fff;color:#1b1e2b;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px}
+.bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:24px;padding:18px 0;border-top:2px dashed #9cc9e6}
+.bottom .reset{background:var(--pink);color:#fff}
+.small{font-size:14px;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b1e2b;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+#toTop{position:fixed;right:16px;bottom:20px;z-index:8;width:64px;height:64px;padding:0;border-radius:50%;background:var(--red);color:#fff;font-size:15px;line-height:1.15;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.on{opacity:1;pointer-events:auto}
+</style>
+<section id="help">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>6. 막힐 때 보는 곳</h2><p>수업 중 자주 나오는 질문입니다.</p></div></div>
+    <div id="faq"></div>
+    <h3 style="font-size:26px;margin-top:22px">꼭 지켜요</h3>
+    <div class="rules" id="rules"></div>
+    <div class="bottom">
+      <p class="small">강사 이한경 · AI 디지털 강사 | 2026년 12월 기준 제미나이 무료 이미지 생성(나노 바나나 2)으로 실습합니다. 메뉴 이름과 하루 생성 횟수는 구글 사정에 따라 바뀔 수 있습니다.</p>
+      <div class="row"><button class="reset" style="background:#2f7cf6" data-top>맨 위로 가기</button><button class="reset" data-reset>전체 초기화</button></div>
+    </div>
+  </div>
+</section>
+<button id="toTop" aria-label="맨 위로 가기">▲<br>위로</button>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast('복사했어요! 제미나이에 붙여 넣으세요')}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요!')}catch(_){toast('길게 눌러 직접 복사해 주세요')}a.remove()}};
+
+/* ---------- 시간표 ---------- */
+const TL=[['여는 시간',10,'#7a5cff'],['첫 그림',15,'#12b5a6'],['주문서 공식',20,'#12b5a6'],['쉬기',10,'#8a94a6'],['말로 고치기',20,'#12b5a6'],['내 사진 변신',15,'#12b5a6'],['생활 작품',15,'#12b5a6'],['저장·공유',10,'#12b5a6'],['발표',5,'#7a5cff']];
+$('#tl').innerHTML=TL.map(([n,m,c])=>`<div style="width:${m/1.2}%;background:${c}" title="${n} ${m}분">${m>=10?n:''}<span class="mo">${m<10?n:''}</span> <em>${m}분</em></div>`).join('');
+
+/* ---------- 안내 ---------- */
+const PARTS=[['0','PPT vs 생성기','두 강의 방법 비교와 점수','#f08a00','#compare'],['1','따라하기 수업','2시간 9개 순서, 단계·미션·강사 멘트','#2f7cf6','#lesson'],['2','프롬프트 조립기','칸만 고르면 그림 주문서 완성','#0f9d8f','#builder'],['3','주제별 프롬프트','9개 분야 72개, 낱말 검색','#e07b00','#library'],['4','그림 고치는 말','배경·색·글자 고치기 24개','#7a5cff','#fix'],['5','오늘 실습 체크','12개 실습 완성 표시','#ff5c8a','#check'],['6','막힐 때 보는 곳','자주 묻는 질문과 지킬 점','#1b8fd0','#help']];
+$('#parts').innerHTML=PARTS.map(([n,t,d,c,href])=>`<a href="${href}" style="--c:${c}"><span class="no">${n}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></a>`).join('');
+
+/* ---------- 비교 점수 ---------- */
+const SC=[['큰 화면으로 보여 주기',9,7],['실습 따라 하기 쉬움',6,9],['프롬프트 입력 (오타·시간)',4,10],['집에서 복습',5,9],['내용 고치기·새로 반영',6,9],['인터넷 없을 때',10,3],['처음 온 수강생 부담',8,6],['강사의 진행 흐름 잡기',9,7],['실습 시간 확보',5,9],['수업 뒤 남는 자료',4,9]];
+$('#scoreRows').innerHTML=SC.map(([n,p,g])=>`<div class="srow"><b>${esc(n)}</b><div class="bars"><div><i style="width:${p*8}%;--c:#2f7cf6"></i>${p}</div><div><i style="width:${g*8}%;--c:#0f9d8f"></i>${g}</div></div></div>`).join('');
+$('#sumP').textContent=SC.reduce((a,x)=>a+x[1],0);
+$('#sumG').textContent=SC.reduce((a,x)=>a+x[2],0);
+
+/* ---------- 따라하기 수업 ---------- */
+const L=[
+{n:'여는 시간',t:'0~10분',bg:'#c9b8ff',title:'제미나이 열고 그림 버튼 찾기',goal:'오늘 쓸 도구를 열고, 그림을 만드는 자리를 확인합니다.',
+do:[['스마트폰에서 Play 스토어(삼성·안드로이드) 또는 App Store(아이폰)를 엽니다.','홈 화면의 알록달록한 세모 아이콘(Play 스토어)'],['검색창에 "제미나이" 또는 "Gemini"를 쓰고, 구글이 만든 앱을 설치합니다. PC는 인터넷 주소창에 gemini.google.com 을 씁니다.','검색 결과 맨 위, 파랑·보라색 반짝이 별 모양 아이콘'],['앱을 열고 평소 쓰는 구글 계정(지메일)으로 로그인합니다.','첫 화면 가운데 "계속" 또는 계정 선택 버튼'],['화면 아래 대화 입력창을 찾습니다. 여기에 그림 주문을 씁니다.','화면 맨 아래 "Gemini에게 물어보기" 라고 적힌 긴 칸'],['입력창 근처의 "도구" 또는 "+" 를 눌러 "이미지 만들기"(바나나 그림)가 있는지 봅니다. 없으면 문장 끝에 "그림 그려줘"라고 쓰면 됩니다.','입력창 왼쪽 아래 작은 버튼']],
+say:'수강생 여러분, 오늘은 붓도 물감도 없이 말 한마디로 그림을 그립니다. 오늘 쓰는 제미나이는 구글 계정만 있으면 무료로 쓸 수 있습니다. 하루에 만들 수 있는 장수에는 제한이 있으니, 한 장 한 장 정성껏 주문해 봅시다.',
+mission:'입력창에 아래 문장을 그대로 붙여 넣고 보내 보세요. 그림이 나오면 성공!',
+p:['활짝 핀 해바라기 한 송이를 밝은 수채화로 그려줘']},
+{n:'첫 그림',t:'10~25분',bg:'#9fe7dc',title:'실습 1. 짧은 말 vs 자세한 말',goal:'같은 그림도 설명을 자세히 할수록 내 생각과 가까워진다는 것을 직접 비교합니다.',
+do:[['아래 "짧은 주문"을 복사해 보내고, 나온 그림을 봅니다.','미션 카드의 초록색 "복사" 버튼'],['새 대화를 엽니다. 앞 그림의 영향을 받지 않기 위해서입니다.','화면 왼쪽 위 줄 세 개(메뉴) → "새 채팅" 또는 연필 모양'],['"자세한 주문"을 복사해 보내고 두 그림을 비교합니다.',''],['마음에 드는 그림을 손가락으로 눌러 크게 열어 봅니다.','나온 그림 위를 한 번 누르기'],['옆 사람과 두 그림을 보여 주며 무엇이 달라졌는지 한마디씩 나눕니다.','']],
+say:'AI는 우리가 말한 만큼만 압니다. "고양이"라고만 하면 AI가 마음대로 정하고, "창가에서 낮잠 자는 노란 고양이"라고 하면 우리가 원하는 그림에 가까워집니다.',
+mission:'두 주문을 차례로 보내 결과를 비교해 보세요.',
+p:['고양이 그려줘','따뜻한 오후 햇살이 드는 한옥 창가에서 낮잠 자는 노란 줄무늬 고양이, 부드러운 수채화, 평화로운 분위기, 정사각형']},
+{n:'주문서 공식',t:'25~45분',bg:'#a9d4ff',title:'실습 2. 그림 주문서 6칸 공식',goal:'누가 · 무엇을 · 어디서 · 언제 · 어떤 그림체 · 어떤 분위기, 6칸만 채우면 원하는 그림이 나옵니다.',
+do:[['아래 공식을 소리 내어 읽어 봅니다: 누가 + 무엇을 하는지 + 어디서 + 언제(계절·시간) + 그림체 + 분위기','이 화면 아래 "2. 프롬프트 조립기"'],['위쪽 바로가기에서 "2. 프롬프트 조립기"를 누릅니다.','화면 위 둥근 버튼 줄의 두 번째'],['칸마다 하나씩 골라 봅니다. 고르는 대로 오른쪽 주문서가 바뀝니다.','초록 배경의 선택 칸 8개'],['"복사하기"를 누르고 "제미나이 열기"로 넘어가 붙여 넣습니다.','진한 초록 상자 안 노란 버튼 2개'],['그림체만 바꿔 한 번 더 만들어 봅니다. (수채화 → 동화책 그림 → 실사 사진)','']],
+say:'오늘 수업에서 가장 중요한 시간입니다. 6칸 공식만 기억하시면 집에 가서도 어떤 그림이든 만드실 수 있습니다. 비율도 정해 주세요. 카카오톡 프로필은 정사각형, 휴대폰 배경과 쇼츠는 세로, 유튜브는 가로입니다.',
+mission:'조립기로 나만의 그림 2장을 만들어 보세요. 그림체만 다르게!',
+p:['벚꽃이 흩날리는 강변 산책길을 걷는 50대 부부, 봄 아침, 동화책 그림체, 따뜻하고 설레는 분위기, 세로 9:16 비율']},
+{n:'쉬기',t:'45~55분',bg:'#d7dce6',title:'쉬는 시간 10분',goal:'눈과 손을 쉬고, 앞에서 만든 그림을 옆 사람과 구경합니다.',
+do:[['휴대폰 화면을 잠시 끄고 먼 곳을 바라봅니다.',''],['만든 그림 중 가장 마음에 드는 한 장을 골라 둡니다. 뒤에서 고치기 실습에 씁니다.',''],['막힌 곳이 있으면 이 화면 맨 아래 "6. 막힐 때 보는 곳"을 봅니다.','바로가기 줄 맨 끝 버튼']],
+say:'잘 안 나온 그림도 괜찮습니다. 다음 시간에 그 그림을 말로 고치는 법을 배웁니다.',
+mission:'오늘 만든 그림 중 최고의 한 장을 골라 두세요.',p:[]},
+{n:'말로 고치기',t:'55~75분',bg:'#ffc4d6',title:'실습 3. 다시 그리지 말고 말로 고치기',goal:'나온 그림을 같은 대화창에서 "배경만 바꿔줘"처럼 말로 고칩니다.',
+do:[['앞에서 골라 둔 그림이 있는 대화를 엽니다.','왼쪽 위 메뉴(줄 세 개) → 최근 대화 목록'],['그림 바로 아래 입력창에 고칠 말을 씁니다. 한 번에 한 가지만 고치는 것이 요령입니다.','화면 맨 아래 입력창'],['"4. 그림 고치는 말"에서 배경 바꾸기 → 색 바꾸기 → 글자 넣기 순서로 3번 고쳐 봅니다.','바로가기 줄 네 번째 버튼'],['마음에 안 들면 "바로 전 그림으로 돌아가서 다시 해줘"라고 씁니다.',''],['고치기 전과 후를 비교해 봅니다.','']],
+say:'한꺼번에 다섯 가지를 고쳐 달라고 하면 AI도 헷갈립니다. 한 번에 하나씩, 천천히 고쳐 보세요. 이것이 오늘의 두 번째 비법입니다.',
+mission:'내 그림을 3번 고쳐 보세요: 배경 → 색 → 글자',
+p:['배경만 눈 내리는 겨울 마을로 바꿔줘. 나머지는 그대로 둬','전체 색을 더 밝고 화사하게 바꿔줘','그림 위쪽에 "행복한 하루" 라는 한글 글자를 또렷하게 넣어줘']},
+{n:'내 사진 변신',t:'75~90분',bg:'#ffe08a',title:'실습 4. 내 사진을 그림으로 바꾸기',goal:'휴대폰 갤러리의 사진을 올려 수채화·동화책 그림 등으로 바꿉니다.',
+do:[['입력창 왼쪽의 "+" 버튼을 누릅니다.','입력창 왼쪽 끝 동그란 + 모양'],['"갤러리" 또는 "사진"을 눌러 꽃·풍경·음식 사진 한 장을 고릅니다.','올라온 메뉴의 사진(산 모양) 아이콘'],['사진이 입력창 위에 작게 붙은 것을 확인하고, 아래 주문을 붙여 넣어 보냅니다.','입력창 바로 위 작은 사진 미리보기'],['다른 그림체로도 바꿔 봅니다.',''],['사람 얼굴 사진은 본인 사진만 씁니다. 다른 사람 사진은 허락을 받고 씁니다.','']],
+say:'내가 찍은 사진이 그림 작품이 됩니다. 처음에는 꽃이나 풍경 사진으로 연습하시고, 익숙해지면 본인 사진으로 해 보세요.',
+mission:'내 사진 한 장을 두 가지 그림체로 바꿔 보세요.',
+p:['이 사진을 부드러운 수채화 그림으로 바꿔줘. 구도와 색은 그대로 살려줘','이 사진을 따뜻한 동화책 그림체로 바꿔줘','이 사진의 배경을 깨끗한 흰색으로 바꿔줘']},
+{n:'생활 작품',t:'90~105분',bg:'#b8f0a8',title:'실습 5. 생활에 쓰는 작품 만들기',goal:'생일 카드, 명절 인사, 모임 안내문처럼 바로 쓸 수 있는 그림을 만듭니다.',
+do:[['아래 4가지 중 하나를 고릅니다.','미션 카드 안 주문 4개'],['[ ] 안의 낱말을 내 것으로 바꿔 씁니다. (이름, 날짜, 장소)',''],['보내고, 글자가 틀렸으면 "글자를 ○○○로 정확히 고쳐줘"라고 씁니다.',''],['완성되면 다음 시간에 저장하고 보냅니다.','']],
+say:'오늘 배운 것을 내 생활에 바로 써 봅니다. 카드 한 장 만들어서 오늘 저녁 가족에게 보내 보세요.',
+mission:'하나를 골라 [ ] 안을 내 것으로 바꿔 만들어 보세요.',
+p:['[민지]의 생일 축하 카드를 그려줘. 케이크와 풍선, 파스텔 수채화, 가운데에 "생일 축하해" 한글 글자, 정사각형','새해 인사 카드를 그려줘. 해가 떠오르는 바다와 소나무, 한국 민화 그림체, 위쪽에 "새해 복 많이 받으세요" 한글 글자, 세로','[등산 모임] 안내 포스터 배경 그림을 그려줘. 가을 단풍 산길, 밝은 일러스트, 아래쪽은 글을 쓸 수 있게 비워줘, 세로','우리 가족이 좋아하는 [김치찌개]가 놓인 따뜻한 식탁 그림, 수채화, 정겨운 분위기, 가로 16:9']},
+{n:'저장·공유',t:'105~115분',bg:'#9be3f0',title:'실습 6. 저장하고 카카오톡으로 보내기',goal:'만든 그림을 갤러리에 저장하고 가족·친구에게 보냅니다.',
+do:[['저장할 그림을 눌러 크게 엽니다.','그림 위를 한 번 누르기'],['다운로드(아래 화살표) 아이콘을 누릅니다. PC는 그림 위에 마우스를 올리면 나옵니다.','크게 열린 그림의 오른쪽 위'],['휴대폰 갤러리 앱을 열어 그림이 저장됐는지 확인합니다.','홈 화면의 갤러리(꽃 모양) 앱'],['카카오톡 대화방에서 "+" → 앨범 → 저장한 그림 → 전송을 누릅니다.','대화방 입력창 왼쪽 +'],['카카오톡 프로필 사진으로도 바꿔 봅니다.','']],
+say:'저장까지 해야 내 작품입니다. 제미나이로 만든 그림에는 눈에 보이지 않는 AI 표시(SynthID)가 들어가 있습니다. 다른 사람에게 보낼 때 "AI로 만든 그림"이라고 한마디 덧붙이면 더 좋습니다.',
+mission:'최고의 작품 1장을 저장하고 가족 단톡방에 보내 보세요.',p:[]},
+{n:'발표',t:'115~120분',bg:'#c9b8ff',title:'발표와 마무리',goal:'오늘 만든 작품을 나누고, 집에서 이어서 연습할 방법을 확인합니다.',
+do:[['오늘 최고의 작품을 옆 사람에게 보여 주며 어떤 주문을 했는지 말해 봅니다.',''],['"5. 오늘 실습 체크"에서 몇 개를 완성했는지 확인합니다.','바로가기 줄 다섯 번째 버튼'],['이 생성기 주소를 즐겨찾기에 넣어 두고 집에서 주제별 프롬프트로 연습합니다.','인터넷 앱 오른쪽 위 별 모양 또는 점 세 개']],
+say:'수강생 여러분, 오늘 기억하실 것은 두 가지입니다. 첫째, 6칸 공식으로 자세히 주문하기. 둘째, 한 번에 하나씩 말로 고치기. 이 두 가지면 충분합니다. 수고 많으셨습니다!',
+mission:'집에서 "3. 주제별 프롬프트" 중 3개를 더 만들어 보세요.',p:[]}
+];
+let cur=store.get('img_step',0);
+const renderStage=()=>{
+  $('#steps').innerHTML=L.map((s,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${i+1}. ${esc(s.n)}<small>${esc(s.t)}</small></button>`).join('');
+  const s=L[cur];
+  $('#stage').style.background=s.bg;
+  $('#stage').innerHTML=`<div class="meta"><span class="pill">${esc(s.t)}</span><span class="pill">${cur+1} / ${L.length}</span></div>
+  <h3>${esc(s.title)}</h3><p class="goal">${esc(s.goal)}</p>
+  <div class="grid2">
+    <div class="box"><h4>따라 하기</h4><ol class="do">${s.do.map(([a,w])=>`<li>${esc(a)}${w?`<br><span class="where">찾을 곳: ${esc(w)}</span>`:''}</li>`).join('')}</ol></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="box mission"><h4>실습 미션</h4><p style="margin:0">${esc(s.mission)}</p>${s.p.map(x=>`<div class="pr"><span>${esc(x)}</span><span class="btns"><button class="cp" data-copy="${esc(x)}">복사</button><a class="gm" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy="${esc(x)}">복사+제미나이</a></span></div>`).join('')}</div>
+      <div class="box say"><h4>강사 멘트</h4><p>${esc(s.say)}</p></div>
+    </div>
+  </div>
+  <div class="stage-nav"><button data-mv="-1" ${cur===0?'disabled':''}>이전 순서</button><button data-mv="1" ${cur===L.length-1?'disabled':''}>다음 순서</button></div>`;
+  store.set('img_step',cur);
+};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;renderStage();b.scrollIntoView({block:'nearest',inline:'center'})}});
+$('#stage').addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(m){cur=Math.max(0,Math.min(L.length-1,cur+ +m.dataset.mv));renderStage();$('#lesson').scrollIntoView()}});
+
+/* ---------- 조립기 ---------- */
+const F=[
+['who','누가 (주인공)',['노란 줄무늬 고양이','하얀 강아지','50대 부부','60대 여성 등산객','웃고 있는 아이','한복 입은 여성','빨간 자전거','김이 나는 커피잔','작은 시골 기차','하얀 등대','꽃다발','나비 한 마리','소나무 한 그루','작은 초가집']],
+['act','무엇을 하는지',['산책하고 있는','활짝 웃고 있는','춤추고 있는','책을 읽고 있는','차를 마시고 있는','하늘을 날고 있는','곤히 잠든','자전거를 타는','손을 흔드는','(그냥 놓여 있는)']],
+['place','어디서',['벚꽃 흩날리는 강변길','파도치는 바닷가','한옥 마당','시골 기차역','단풍 든 산길','눈 내린 작은 마을','카페 창가','해바라기 밭','정겨운 전통시장','별이 쏟아지는 밤하늘 아래','유채꽃 핀 제주 들판','아늑한 거실']],
+['when','언제 (계절·시간)',['봄날 아침','여름 한낮','가을 해질녘','겨울 밤','비 오는 날','눈 오는 날','(정하지 않음)']],
+['style','그림체',['부드러운 수채화','실사 사진처럼','유화','동화책 그림','3D 애니메이션 느낌','연필 스케치','먹으로 그린 수묵화','색연필 그림','파스텔화','한국 민화','점토 인형 느낌','빈티지 엽서','귀여운 스티커','팝아트','종이를 오려 붙인 느낌']],
+['mood','분위기',['따뜻하고 포근한','평화롭고 고요한','밝고 신나는','그리운 옛날 느낌의','신비롭고 몽환적인','귀엽고 사랑스러운','웅장하고 멋진']],
+['ratio','비율 (쓰는 곳)',['정사각형 1:1 (카톡 프로필)','세로 9:16 (휴대폰 배경·쇼츠)','가로 16:9 (유튜브·TV)']],
+['text','넣을 글자 (선택)',null,'예: 행복한 하루'],
+['extra','더 원하는 것 (선택)',null,'예: 하늘에 무지개도 넣어줘']
+];
+const PRE=[['봄 산책',{who:'50대 부부',act:'산책하고 있는',place:'벚꽃 흩날리는 강변길',when:'봄날 아침',style:'동화책 그림',mood:'따뜻하고 포근한',ratio:'세로 9:16 (휴대폰 배경·쇼츠)'}],
+['고양이 낮잠',{who:'노란 줄무늬 고양이',act:'곤히 잠든',place:'한옥 마당',when:'여름 한낮',style:'부드러운 수채화',mood:'평화롭고 고요한',ratio:'정사각형 1:1 (카톡 프로필)'}],
+['추억의 기차역',{who:'작은 시골 기차',act:'(그냥 놓여 있는)',place:'시골 기차역',when:'가을 해질녘',style:'빈티지 엽서',mood:'그리운 옛날 느낌의',ratio:'가로 16:9 (유튜브·TV)'}],
+['겨울 인사',{who:'작은 초가집',act:'(그냥 놓여 있는)',place:'눈 내린 작은 마을',when:'겨울 밤',style:'한국 민화',mood:'따뜻하고 포근한',ratio:'정사각형 1:1 (카톡 프로필)',text:'따뜻한 겨울 되세요'}],
+['제주 여행',{who:'60대 여성 등산객',act:'손을 흔드는',place:'유채꽃 핀 제주 들판',when:'봄날 아침',style:'실사 사진처럼',mood:'밝고 신나는',ratio:'세로 9:16 (휴대폰 배경·쇼츠)'}]];
+$('#presets').innerHTML='<b style="align-self:center">빠른 예시:</b>'+PRE.map((p,i)=>`<button data-pre="${i}">${esc(p[0])}</button>`).join('');
+$('#fields').innerHTML=F.map(([k,lab,opts,ph])=>opts?`<label>${esc(lab)}<select id="f_${k}">${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:`<label class="full">${esc(lab)}<input id="f_${k}" type="text" placeholder="${esc(ph)}"></label>`).join('');
+const val=k=>$('#f_'+k).value.trim();
+const build=()=>{
+  const act=val('act').startsWith('(')?'':val('act')+' ';
+  const when=val('when').startsWith('(')?'':val('when')+', ';
+  const ratio=val('ratio').split(' (')[0];
+  let s=`${when}${val('place')}에서 ${act}${val('who')}을(를) 그려줘.\n그림체: ${val('style')}\n분위기: ${val('mood')} 느낌\n비율: ${ratio}`;
+  if(val('text'))s+=`\n글자: 그림 위쪽에 "${val('text')}" 라는 한글 글자를 또렷하고 정확하게 넣어줘`;
+  if(val('extra'))s+=`\n추가: ${val('extra')}`;
+  s+='\n밝고 선명하게, 사람이 있다면 얼굴과 손가락이 자연스럽게 그려줘.';
+  $('#prompt').value=s;
+  store.set('img_builder',Object.fromEntries(F.map(([k])=>[k,$('#f_'+k).value])));
+};
+const setB=o=>{F.forEach(([k,,opts])=>{const el=$('#f_'+k);el.value=o[k]??(opts?opts[0]:'')});build()};
+setB(store.get('img_builder',{}));
+$('#fields').addEventListener('input',build);
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(b){setB(PRE[+b.dataset.pre][1]);toast('예시를 채웠어요')}});
+$('#rand').addEventListener('click',()=>{const o={};F.forEach(([k,,opts])=>{if(opts)o[k]=opts[Math.floor(Math.random()*opts.length)]});setB(o);toast('새로 섞었어요')});
+$('#clearB').addEventListener('click',()=>{setB({});toast('조립기를 비웠어요')});
+$('#copyPrompt').addEventListener('click',()=>copy($('#prompt').value));
+$('#openG').addEventListener('click',()=>copy($('#prompt').value));
+
+/* ---------- 주제별 프롬프트 ---------- */
+const LIB=[
+['풍경','#2f7cf6',[['벚꽃 강변','벚꽃이 흩날리는 강변 산책길, 봄 아침 햇살, 부드러운 수채화, 정사각형'],['여름 바다','하얀 파도가 치는 푸른 바닷가와 작은 등대, 여름 한낮, 맑은 실사 사진 느낌, 가로 16:9'],['단풍 산사','붉은 단풍에 둘러싸인 산속 작은 절, 가을 해질녘, 유화 그림체, 고요한 분위기'],['눈 내린 마을','눈 내리는 밤, 노란 불빛이 새어 나오는 작은 시골 마을, 동화책 그림, 포근한 분위기'],['유채꽃 제주','노란 유채꽃 들판 너머 푸른 바다와 오름, 봄날, 실사 사진처럼, 세로 9:16'],['비 오는 골목','비 오는 저녁 우산이 놓인 옛날 골목길, 가로등 불빛, 수채화, 그리운 분위기'],['별밤 호수','별이 쏟아지는 밤하늘이 비친 잔잔한 호수, 신비롭고 몽환적인 분위기, 가로 16:9'],['논두렁 노을','황금빛 벼가 익은 논과 해 지는 하늘, 가을, 따뜻한 파스텔화']]],
+['꽃·식물','#ff5c8a',[['해바라기','활짝 핀 해바라기 세 송이가 파란 하늘을 향한 모습, 밝은 수채화, 정사각형'],['장미 다발','분홍 장미 꽃다발이 유리 화병에 꽂힌 모습, 창가 햇살, 유화'],['연꽃 연못','연분홍 연꽃이 핀 연못과 초록 잎, 이른 아침 물안개, 수묵 담채화'],['코스모스 길','바람에 흔들리는 코스모스 길, 가을 하늘, 색연필 그림'],['매화','눈 속에 핀 하얀 매화 가지, 먹으로 그린 수묵화, 여백 많이'],['작은 화분','창가에 놓인 작은 다육이 화분들, 귀여운 스티커 그림체'],['꽃 테두리','가운데는 비워두고 둘레를 봄꽃으로 꾸민 카드 테두리, 파스텔 수채화, 세로'],['소나무','바위 위에 우뚝 선 멋진 소나무, 한국 민화 그림체']]],
+['동물','#f08a00',[['고양이 낮잠','햇살 드는 창가에서 낮잠 자는 노란 고양이, 수채화, 평화로운 분위기'],['강아지 산책','공원 잔디밭을 뛰어노는 하얀 강아지, 3D 애니메이션 느낌, 밝고 신나는'],['참새 가족','눈 쌓인 나뭇가지에 나란히 앉은 참새 세 마리, 동화책 그림'],['학과 소나무','소나무 아래 서 있는 두루미 한 쌍, 한국 민화, 길한 분위기'],['토끼 친구','꽃밭에서 당근을 든 귀여운 토끼, 귀여운 스티커 그림체, 정사각형'],['나비','노란 나비가 꽃 위에 앉은 모습, 가까이서 찍은 실사 사진처럼'],['금붕어','연못에서 헤엄치는 빨간 금붕어들, 위에서 본 모습, 수채화'],['호랑이','웃고 있는 친근한 호랑이와 까치, 한국 민화, 밝은 색']]],
+['음식','#e8292f',[['김치찌개 식탁','김이 모락모락 나는 김치찌개와 밥상, 따뜻한 수채화, 정겨운 분위기'],['떡 한 상','알록달록한 송편과 꿀떡이 담긴 접시, 위에서 본 실사 사진'],['빵집','갓 구운 빵이 가득한 작은 동네 빵집 진열대, 아침 햇살, 유화'],['커피 한 잔','카페 창가의 김 나는 커피잔과 책 한 권, 비 오는 날, 파스텔화'],['과일 바구니','사과·배·감이 담긴 대나무 바구니, 정물화 유화 그림체'],['팥빙수','팥과 떡이 올라간 시원한 팥빙수, 여름, 귀여운 일러스트'],['가게 메뉴판 배경','분식집 메뉴판 배경, 떡볶이와 김밥 그림, 가운데는 글을 쓰게 비워줘, 세로'],['김장 날','배추와 고춧가루, 김장 재료가 놓인 마당 풍경, 정겨운 동화책 그림']]],
+['카드·인사','#7a5cff',[['생일 카드','케이크와 풍선이 있는 생일 카드, 파스텔 수채화, "생일 축하해" 한글 글자, 정사각형'],['새해 인사','해 뜨는 바다와 소나무, 민화 그림체, "새해 복 많이 받으세요" 한글 글자, 세로'],['추석 인사','보름달 아래 송편과 감나무, 따뜻한 수채화, "풍성한 한가위" 한글 글자'],['감사 카드','꽃다발 그림과 "감사합니다" 한글 글자, 부드러운 파스텔, 정사각형'],['아침 인사','이슬 맺힌 꽃과 아침 햇살, "좋은 아침입니다" 한글 글자, 세로 9:16'],['응원 카드','하늘로 날아오르는 열기구, 밝은 일러스트, "힘내세요" 한글 글자'],['결혼 축하','하얀 꽃 장식과 두 개의 반지, 우아한 수채화, "결혼 축하합니다" 한글 글자'],['어버이날','빨간 카네이션 꽃다발, 따뜻한 수채화, "사랑합니다" 한글 글자, 정사각형']]],
+['추억·옛날','#8a5a2b',[['옛날 교실','나무 책상과 난로가 있는 1970년대 시골 교실, 빈티지 엽서 그림체, 그리운 분위기'],['골목 놀이','골목에서 고무줄놀이 하는 아이들, 1970년대, 따뜻한 수채화'],['연탄 골목','연탄이 쌓인 겨울 골목과 불 켜진 창문, 연필 스케치에 살짝 색'],['옛날 다방','레코드판과 빨간 소파가 있는 옛날 다방, 그리운 분위기, 유화'],['시골 장터','북적이는 오일장 풍경, 상인들과 뻥튀기 기계, 동화책 그림'],['기찻길','완행열차가 지나는 시골 기찻길과 코스모스, 가을, 수채화'],['흑백 가족사진 느낌','마루에 모인 가족 그림, 옛날 흑백 사진 느낌, 따뜻한 분위기'],['원두막','수박밭 옆 원두막, 여름 한낮, 정겨운 파스텔화']]],
+['동화·캐릭터','#12b5a6',[['숲속 동물 친구','숲속 오두막 앞에 모인 토끼·다람쥐·곰, 동화책 그림, 귀엽고 사랑스러운'],['나만의 캐릭터','둥근 얼굴에 큰 눈을 가진 귀여운 감 캐릭터, 웃는 표정, 귀여운 스티커, 흰 배경'],['달나라 여행','달 위에서 별을 줍는 아이, 신비로운 밤, 파스텔 동화 그림'],['구름 기차','구름 위를 달리는 무지개색 기차, 3D 애니메이션 느낌'],['같은 캐릭터 4컷','같은 아기 곰 캐릭터가 아침·점심·저녁·밤을 보내는 4칸 그림, 동화책 그림체'],['꼬마 요리사','요리사 모자를 쓴 꼬마 고양이가 빵을 굽는 모습, 점토 인형 느낌'],['우산 쓴 개구리','연잎 우산을 쓴 아기 개구리, 비 오는 날, 수채화'],['꿈꾸는 고래','하늘을 나는 고래와 작은 마을, 몽환적인 분위기, 가로 16:9']]],
+['포스터·안내','#0f6b62',[['모임 안내 배경','단풍 산길 그림, 아래쪽 절반은 글을 쓸 수 있게 깨끗이 비워둬, 세로'],['동호회 홍보','스마트폰을 들고 웃는 50~60대 한국인 남녀 수강생들, 밝은 일러스트, 위쪽에 "AI 배움 교실" 한글 글자'],['바자회 포스터','알록달록한 물건과 풍선이 있는 바자회 포스터, 팝아트, "나눔 바자회" 한글 글자'],['가게 간판 그림','작은 꽃집 간판 디자인, 귀여운 일러스트, "봄날 꽃집" 한글 글자, 가로'],['유튜브 썸네일 배경','밝은 노란 배경에 놀란 표정의 50대 한국인 남성, 큼직한 여백, 가로 16:9'],['건강 걷기 대회','공원을 걷는 다양한 한국인 남녀, 밝은 일러스트, "함께 걸어요" 한글 글자, 세로'],['교회·성당 행사 배경','따뜻한 촛불과 꽃 장식, 부드러운 수채화, 글자 없이, 가로'],['휴대폰 배경화면','잔잔한 호수와 산 풍경, 위쪽은 시계가 들어가게 하늘을 넓게, 세로 9:16']]],
+['시화 삽화','#c2185b',[['봄 시 삽화','흰 바탕 여기저기에 작은 벚꽃잎과 새싹을 아주 작게 흩뿌린 수채화 삽화, 가운데는 비워둬, 세로'],['가을 시 삽화','흰 바탕 모서리마다 작은 단풍잎과 도토리를 작게 그린 수채화 삽화, 가운데 비워둬'],['바다 시 삽화','흰 바탕에 작은 조개·갈매기·물결을 여러 곳에 작게 그린 수채화, 가운데 비워둬'],['그리움 시 삽화','흰 바탕에 작은 편지봉투·들꽃·달을 여러 곳에 작게 그린 수채화, 여백 많이'],['겨울 시 삽화','흰 바탕에 작은 눈송이·털장갑·동백꽃을 흩어 그린 수채화, 가운데 비워둬'],['디카시 사진 느낌','이슬 맺힌 거미줄과 아침 햇살, 가까이서 찍은 실사 사진, 세로'],['어머니 시 삽화','흰 바탕에 작은 호미·장독대·봉숭아꽃을 여러 곳에 작게 그린 수채화, 여백 많이'],['길 시 삽화','흰 바탕에 작은 오솔길·민들레·나비를 여러 곳에 작게 그린 수채화, 가운데 비워둬']]]
+];
+let cat=-1;
+$('#cats').innerHTML=`<button aria-pressed="true" data-c="-1">전체</button>`+LIB.map((c,i)=>`<button aria-pressed="false" data-c="${i}">${esc(c[0])}</button>`).join('');
+const renderLib=()=>{
+  const q=$('#q').value.trim();
+  const items=LIB.flatMap((c,i)=>(cat===-1||cat===i)?c[2].map(x=>[c[0],c[1],...x]):[]).filter(x=>!q||(x[2]+x[3]+x[0]).includes(q));
+  $('#count').textContent=`${items.length}개 주문서`;
+  $('#cards').innerHTML=items.map(([c,col,t,p])=>`<div class="card" style="--c:${col}"><b>${esc(t)}</b><p>${esc(p)}</p><span class="btns"><button class="cp" data-copy="${esc(p)}">복사</button><a class="gm" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy="${esc(p)}">복사+제미나이</a></span></div>`).join('')||'<p>찾는 낱말이 없어요. 다른 낱말로 찾아보세요.</p>';
+  document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cat));
+};
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=+b.dataset.c;renderLib()}});
+$('#q').addEventListener('input',renderLib);
+renderLib();
+
+/* ---------- 고치는 말 ---------- */
+const FIX=[['배경 바꾸기',['배경만 눈 내리는 겨울 풍경으로 바꿔줘. 나머지는 그대로','배경을 깨끗한 흰색으로 바꿔줘','배경을 해 질 녘 바닷가로 바꿔줘']],
+['색 바꾸기',['전체를 더 밝고 화사하게 바꿔줘','옷 색깔만 하늘색으로 바꿔줘','흑백 사진처럼 바꿔줘']],
+['더하기·빼기',['하늘에 무지개를 넣어줘','오른쪽에 강아지 한 마리를 더 그려줘','뒤에 있는 사람들은 지워줘']],
+['글자 넣기·고치기',['위쪽에 "행복한 하루" 한글 글자를 크게 넣어줘','글자를 "생일 축하해"로 정확히 고쳐줘','글자를 모두 빼줘']],
+['그림체 바꾸기',['같은 장면을 수채화로 다시 그려줘','같은 장면을 동화책 그림으로 바꿔줘','같은 장면을 한국 민화 느낌으로 바꿔줘']],
+['비율·크기',['세로 9:16 비율로 다시 만들어줘','가로 16:9 비율로 넓게 다시 만들어줘','주인공을 더 크게, 가운데에 놓아줘']],
+['되돌리기·다시',['바로 전 그림으로 돌아가서 다시 해줘','같은 주문으로 다른 느낌으로 한 장 더 그려줘','처음 그림이 더 좋아. 처음 그림에서 배경만 바꿔줘']],
+['사람 표정·모습',['얼굴을 더 환하게 웃는 표정으로 바꿔줘','손가락이 자연스럽게 다섯 개가 되게 고쳐줘','50~60대 한국인처럼 보이게 바꿔줘']]];
+$('#fixg').innerHTML=FIX.map(([h,ps])=>`<div class="fixc"><h3>${esc(h)}</h3>${ps.map(p=>`<div class="pr"><span>${esc(p)}</span><span class="btns"><button class="cp" data-copy="${esc(p)}">복사</button><a class="gm" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy="${esc(p)}">복사+제미나이</a></span></div>`).join('')}</div>`).join('');
+
+/* ---------- 체크리스트 ---------- */
+const CK=['제미나이 앱 열고 로그인','첫 그림(해바라기) 만들기','짧은 주문 vs 자세한 주문 비교','조립기로 그림 2장 만들기','배경 바꿔 고치기','색 바꿔 고치기','글자 넣어 고치기','내 사진을 그림으로 바꾸기','생활 작품(카드·포스터) 만들기','갤러리에 저장하기','카카오톡으로 보내기','옆 사람과 작품 나누기'];
+let ck=store.get('img_ck',[]);
+const renderCk=()=>{
+  $('#chk').innerHTML=CK.map((c,i)=>`<label><input type="checkbox" data-k="${i}" ${ck.includes(i)?'checked':''}>${i+1}. ${esc(c)}</label>`).join('');
+  const n=ck.length;$('#meter').style.width=(n/CK.length*100)+'%';
+  $('#score').textContent=n===CK.length?`${CK.length}개 모두 완성! 오늘의 AI 화가입니다.`:`${CK.length}개 중 ${n}개 완성했어요.`;
+};
+$('#chk').addEventListener('change',e=>{const k=+e.target.dataset.k;ck=e.target.checked?[...new Set([...ck,k])]:ck.filter(x=>x!==k);store.set('img_ck',ck);renderCk()});
+renderCk();
+
+/* ---------- 막힐 때 ---------- */
+const FAQ=[['"이미지 만들기" 버튼이 안 보여요','앱 화면은 업데이트마다 조금씩 바뀝니다. 버튼을 못 찾으면 주문 끝에 "그림 그려줘"라고만 써도 그림이 나옵니다. 앱이 오래됐다면 Play 스토어·App Store에서 "업데이트"를 눌러 주세요.'],
+['그림 대신 글로만 대답해요','주문 맨 끝에 "이미지로 그려줘"를 붙여 다시 보내 보세요.'],
+['"오늘은 더 만들 수 없다"는 말이 나와요','무료 사용은 하루에 만들 수 있는 장수에 제한이 있습니다. 내일 다시 하거나, 그동안은 조립기로 주문서를 미리 만들어 두세요.'],
+['한글 글자가 틀리게 나와요','글자는 짧게(10자 안쪽), 큰따옴표 안에 넣어 주세요. 틀리면 "글자를 ○○○로 정확히 고쳐줘"라고 한 번 더 말합니다.'],
+['손가락이나 얼굴이 이상해요','"손가락이 자연스럽게 고쳐줘", "얼굴을 자연스럽게 고쳐줘"라고 말하거나 손이 안 보이는 장면으로 주문해 보세요.'],
+['유명인이나 만화 캐릭터를 그려 달라니 안 된대요','실제 유명인과 저작권이 있는 캐릭터는 만들 수 없습니다. "둥근 얼굴의 귀여운 감 캐릭터"처럼 나만의 캐릭터를 만들어 보세요.'],
+['사진 올리는 + 버튼이 안 눌려요','앱에 사진 접근 허락이 필요합니다. 처음 물어볼 때 "허용"을 누르고, 이미 거절했다면 휴대폰 설정 → 애플리케이션 → Gemini → 권한 → 사진에서 허용합니다.'],
+['저장한 그림이 어디 있는지 모르겠어요','갤러리 앱의 "다운로드" 또는 "Gemini" 앨범을 열어 보세요. PC는 "다운로드" 폴더에 있습니다.']];
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const RULES=['다른 사람 얼굴 사진은 허락받고 씁니다','실존 유명인·만화 캐릭터는 그리지 않습니다','주민번호·주소 등 개인정보는 입력하지 않습니다','남에게 보낼 때 "AI로 만든 그림"이라고 알려 줍니다'];
+$('#rules').innerHTML=RULES.map(r=>`<div>${esc(r)}</div>`).join('');
+
+/* ---------- 공통 ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const r=e.target.closest('[data-reset]');if(r){ck=[];store.set('img_ck',[]);renderCk();setB({});cur=0;renderStage();cat=-1;$('#q').value='';renderLib();window.scrollTo({top:0});toast('처음 상태로 돌렸어요')}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'&&cur<L.length-1){cur++;renderStage()}if(e.key==='ArrowLeft'&&cur>0){cur--;renderStage()}});
+renderStage();
+const tt=$('#toTop');const onS=()=>tt.classList.toggle('on',window.scrollY>500);window.addEventListener('scroll',onS,{passive:true});onS();
+const up=()=>window.scrollTo({top:0,behavior:'smooth'});tt.addEventListener('click',up);document.querySelector('[data-top]').addEventListener('click',up);
+}
+</script>
+</body>
+</html>
