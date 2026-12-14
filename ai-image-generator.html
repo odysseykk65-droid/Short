@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 이미지 만들기 생성기</title>
+<title>이미지 생성기</title>
+<meta name="application-name" content="이미지 생성기">
+<meta name="apple-mobile-web-app-title" content="이미지 생성기">
+<meta name="theme-color" content="#ff6f91">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6f91'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%23ffd75f'/%3E%3Cpath d='M8 52 26 30l10 12 8-8 12 18z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:search" content="2시간 AI 이미지 만들기 강의를 슬라이드 대신 진행하는 강의용 생성기 앱입니다. 강의 순서별 따라하기 단계와 강사 멘트, 프롬프트 조립기, 주제별 프롬프트 모음, 그림 고치기 명령어, 실습 체크리스트가 들어 있습니다. 제미나이 무료 이미지 생성으로 실습하며, 밝고 컬러풀한 카드형 화면으로 스마트폰과 PC에서 모두 쓸 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이미지 생성기">
+<meta property="og:description" content="말 한마디로 그림 만들기 · 2시간 실습 수업용 AI 이미지 만들기 생성기 (제미나이 무료)">
+<meta name="description" content="말 한마디로 그림 만들기 · 2시간 실습 수업용 AI 이미지 만들기 생성기 (제미나이 무료)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -261,12 +269,32 @@ ol.do li::before{content:counter(s);position:absolute;left:0;top:7px;width:34px;
 #builder{background:#e6fbf4;padding:34px 0}
 :root[data-theme=dark] #builder{background:#12302a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #builder{background:#12302a}}
+.stybox{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px}
+.stybox h3{font-size:24px;margin-bottom:8px}.stybox small{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--soft)}
+.stytabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.stytabs button{flex:none;font-size:15px;background:light-dark(#eef1f6,#2a3046);color:var(--ink)}
+.stytabs button[aria-pressed=true]{background:var(--c);color:#fff}
+.stygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+@media(max-width:420px){.stygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stygrid button{text-align:left;background:light-dark(#f7f9fc,#232a3f);color:var(--ink);border:3px solid transparent;border-left:8px solid var(--c);line-height:1.3;font-size:15px;padding:10px 12px}
+.stygrid button small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:3px}
+.stygrid button[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff1f1,#3a1c22)}
+.stygrid button[aria-pressed=true]::after{content:" ✔";color:var(--red)}
+.ratgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+@media(max-width:420px){.ratgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ratgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;background:light-dark(#f7f9fc,#232a3f);color:var(--ink);border:3px solid transparent;padding:10px 6px;font-size:15px;line-height:1.25}
+.ratgrid .shape{height:64px;display:flex;align-items:center;justify-content:center;width:100%}
+.ratgrid .shape i{display:block;max-width:100%;max-height:64px;background:linear-gradient(135deg,#ffb020,#ff5c8a);border-radius:4px;border:2px solid #1b1e2b}
+.ratgrid small{display:block;font-weight:400;color:var(--soft);font-size:13px;text-align:center}
+.ratgrid button[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff1f1,#3a1c22)}
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media(max-width:820px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--card);border-radius:20px;padding:18px}
 @media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
 .fields label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
 .fields label.full{grid-column:1/-1}
+.fields input.own{min-height:42px;font-weight:400;border-style:dashed;background:light-dark(#fff,#141a19)}
+.fields input.own.on{border-style:solid;border-color:var(--red);background:light-dark(#fff1f1,#3a1c22)}
 .fields select,.fields input{min-height:46px;border-radius:12px;border:2px solid light-dark(#cfe9e1,#2c4a43);background:light-dark(#fbfffd,#18211f);color:var(--ink);padding:6px 10px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .presets button{background:var(--card);color:var(--ink);border:2px solid var(--teal);font-size:15px;min-height:42px}
@@ -283,6 +311,16 @@ ol.do li::before{content:counter(s);position:absolute;left:0;top:7px;width:34px;
   <div class="wrap">
     <div class="sec-h"><div><h2>2. 프롬프트 조립기</h2><p>칸을 골라 끼우면 그림 주문서(프롬프트)가 저절로 완성됩니다. 복사해서 제미나이에 붙여 넣으세요.</p></div></div>
     <div class="presets" id="presets"></div>
+    <div class="stybox">
+      <h3>그림 스타일 고르기 <small id="styN"></small></h3>
+      <div class="stytabs" id="stytabs"></div>
+      <div class="stygrid" id="stygrid"></div>
+    </div>
+    <div class="stybox">
+      <h3>그림 크기 고르기 <small id="ratN"></small></h3>
+      <div class="ratgrid" id="ratgrid"></div>
+      <p class="small" style="margin:10px 0 0">크기가 다르게 나오면 같은 대화창에 "비율을 9:16으로 바꿔서 다시 그려줘"라고 쓰세요.</p>
+    </div>
     <div class="bgrid">
       <div class="fields" id="fields"></div>
       <div class="out">
@@ -294,7 +332,7 @@ ol.do li::before{content:counter(s);position:absolute;left:0;top:7px;width:34px;
           <button class="alt" id="rand">아무거나 섞기</button>
           <button class="alt" id="clearB">조립기 초기화</button>
         </div>
-        <p class="tip">"복사하고 제미나이 열기"를 누르면 제미나이가 새 창으로 열립니다. 입력창을 길게 눌러 "붙여넣기"만 하면 됩니다. 글자를 넣을 때는 짧게(10자 안쪽) 쓰면 또렷하게 나옵니다. 결과가 마음에 안 들면 4번 '그림 고치는 말'로 이어서 고치세요.</p>
+        <p class="tip">각 칸 아래 점선 칸에 직접 쓰면 위에서 고른 것 대신 내가 쓴 말이 들어갑니다(빨간 테두리로 표시). 지우면 다시 고른 것이 들어갑니다. "복사하고 제미나이 열기"를 누르면 제미나이가 새 창으로 열립니다. 입력창을 길게 눌러 "붙여넣기"만 하면 됩니다. 글자를 넣을 때는 짧게(10자 안쪽) 쓰면 또렷하게 나옵니다. 결과가 마음에 안 들면 4번 '그림 고치는 말'로 이어서 고치세요.</p>
       </div>
     </div>
   </div>
@@ -404,7 +442,7 @@ const TL=[['여는 시간',10,'#7a5cff'],['첫 그림',15,'#12b5a6'],['주문서
 $('#tl').innerHTML=TL.map(([n,m,c])=>`<div style="width:${m/1.2}%;background:${c}" title="${n} ${m}분">${m>=10?n:''}<span class="mo">${m<10?n:''}</span> <em>${m}분</em></div>`).join('');
 
 /* ---------- 안내 ---------- */
-const PARTS=[['0','PPT vs 생성기','두 강의 방법 비교와 점수','#f08a00','#compare'],['1','따라하기 수업','2시간 9개 순서, 단계·미션·강사 멘트','#2f7cf6','#lesson'],['2','프롬프트 조립기','칸만 고르면 그림 주문서 완성','#0f9d8f','#builder'],['3','주제별 프롬프트','9개 분야 72개, 낱말 검색','#e07b00','#library'],['4','그림 고치는 말','배경·색·글자 고치기 24개','#7a5cff','#fix'],['5','오늘 실습 체크','12개 실습 완성 표시','#ff5c8a','#check'],['6','막힐 때 보는 곳','자주 묻는 질문과 지킬 점','#1b8fd0','#help']];
+const PARTS=[['0','PPT vs 생성기','두 강의 방법 비교와 점수','#f08a00','#compare'],['1','따라하기 수업','2시간 9개 순서, 단계·미션·강사 멘트','#2f7cf6','#lesson'],['2','프롬프트 조립기','스타일 45가지·크기 10가지 고르기 + 주문서 완성','#0f9d8f','#builder'],['3','주제별 프롬프트','9개 분야 72개, 낱말 검색','#e07b00','#library'],['4','그림 고치는 말','배경·색·글자 고치기 24개','#7a5cff','#fix'],['5','오늘 실습 체크','12개 실습 완성 표시','#ff5c8a','#check'],['6','막힐 때 보는 곳','자주 묻는 질문과 지킬 점','#1b8fd0','#help']];
 $('#parts').innerHTML=PARTS.map(([n,t,d,c,href])=>`<a href="${href}" style="--c:${c}"><span class="no">${n}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></a>`).join('');
 
 /* ---------- 비교 점수 ---------- */
@@ -479,37 +517,65 @@ $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if
 $('#stage').addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(m){cur=Math.max(0,Math.min(L.length-1,cur+ +m.dataset.mv));renderStage();$('#lesson').scrollIntoView()}});
 
 /* ---------- 조립기 ---------- */
+const STY=[
+['물감·그림','#2f7cf6',[['부드러운 수채화','물이 번진 듯 맑고 연한 색'],['진한 수채화','번짐이 크고 색이 선명한 수채화'],['유화','두꺼운 붓 자국이 보이는 유화'],['아크릴화','밝고 또렷한 아크릴 물감 그림'],['파스텔화','분필 같은 부드러운 파스텔'],['색연필 그림','사각사각 색연필 결이 보이는 그림'],['연필 스케치','연필로 그린 흑백 스케치'],['펜 드로잉','가는 잉크 펜 선으로 그린 그림'],['크레파스 그림','아이가 그린 듯 정겨운 크레파스'],['과슈 그림','불투명하고 포근한 과슈 물감']]],
+['한국 전통','#c2185b',[['먹으로 그린 수묵화','먹의 농담과 여백이 있는 동양화'],['수묵 담채화','먹 그림에 연하게 색을 입힌 그림'],['한국 민화','까치·호랑이·모란 같은 민화 화풍'],['조선 풍속화 느낌','옛 사람들 생활을 그린 풍속화 화풍'],['단청 무늬 장식','궁궐 단청 색과 무늬로 꾸민 그림'],['자개 공예 느낌','검은 바탕에 반짝이는 자개 무늬']]],
+['사진','#0f9d8f',[['실사 사진처럼','진짜 사진처럼 선명하게'],['필름 카메라 사진','따뜻한 색감의 옛날 필름 사진'],['흑백 사진','깊이 있는 흑백 사진'],['하늘에서 찍은 사진','드론으로 위에서 내려다본 사진'],['가까이 찍은 접사 사진','작은 것을 크게 확대한 사진'],['영화 한 장면 같은 사진','극장 화면 같은 넓고 극적인 사진']]],
+['귀여운·캐릭터','#ff5c8a',[['동화책 그림','어린이 그림책 같은 따뜻한 그림'],['3D 애니메이션 느낌','입체 만화영화 같은 그림'],['귀여운 스티커','흰 테두리가 있는 스티커 그림'],['이모티콘 캐릭터','표정이 큼직한 이모티콘 그림'],['손그림 애니메이션 느낌','따뜻한 손으로 그린 만화영화 배경'],['플랫 일러스트','그림자 없이 깔끔한 단색 그림'],['웹툰 그림체','깔끔한 선과 색의 웹툰 그림']]],
+['만들기·공예','#e07b00',[['점토 인형 느낌','찰흙으로 빚은 인형 같은 그림'],['종이를 오려 붙인 느낌','색종이를 겹겹이 오려 붙인 그림'],['뜨개 인형 느낌','털실로 뜬 포근한 인형'],['나무 조각 느낌','나무를 깎아 만든 조각'],['미니어처 모형','작은 장난감 마을 같은 모형'],['스테인드글라스','성당 유리창 같은 색유리 그림'],['모자이크 타일','작은 타일 조각을 붙인 그림'],['펠트 공예','부드러운 펠트 천으로 만든 그림']]],
+['옛날·특별','#7a5cff',[['빈티지 엽서','색 바랜 옛날 그림엽서'],['1970년대 레트로 포스터','옛날 극장 포스터 같은 색감'],['팝아트','굵은 선과 강한 원색의 팝아트'],['인상파 화풍','빛과 붓 터치가 살아 있는 화풍'],['점묘화','작은 점을 찍어 그린 그림'],['픽셀 게임 그림','옛날 오락실 게임 같은 네모 점 그림'],['네온사인','밤에 빛나는 네온 불빛 그림'],['컬러링북 선 그림','색칠용 검은 선만 있는 그림']]]];
+const RAT=[['1:1','정사각형','카톡 프로필·인스타'],['9:16','세로','쇼츠·휴대폰 배경·릴스'],['16:9','가로','유튜브·TV·PC 배경'],['3:4','세로','세로 사진·카드'],['4:3','가로','가로 사진·태블릿'],['2:3','세로','포스터·엽서'],['3:2','가로','풍경 사진·엽서'],['4:5','세로','인스타 피드'],['5:4','가로','액자 사진'],['21:9','와이드 가로','배너·영화 화면']];
+const RL=r=>`${r[0]} ${r[1]} (${r[2]})`;
+const STYD=Object.fromEntries(STY.flatMap(g=>g[2]));
+
 const F=[
 ['who','누가 (주인공)',['노란 줄무늬 고양이','하얀 강아지','50대 부부','60대 여성 등산객','웃고 있는 아이','한복 입은 여성','빨간 자전거','김이 나는 커피잔','작은 시골 기차','하얀 등대','꽃다발','나비 한 마리','소나무 한 그루','작은 초가집']],
 ['act','무엇을 하는지',['산책하고 있는','활짝 웃고 있는','춤추고 있는','책을 읽고 있는','차를 마시고 있는','하늘을 날고 있는','곤히 잠든','자전거를 타는','손을 흔드는','(그냥 놓여 있는)']],
 ['place','어디서',['벚꽃 흩날리는 강변길','파도치는 바닷가','한옥 마당','시골 기차역','단풍 든 산길','눈 내린 작은 마을','카페 창가','해바라기 밭','정겨운 전통시장','별이 쏟아지는 밤하늘 아래','유채꽃 핀 제주 들판','아늑한 거실']],
 ['when','언제 (계절·시간)',['봄날 아침','여름 한낮','가을 해질녘','겨울 밤','비 오는 날','눈 오는 날','(정하지 않음)']],
-['style','그림체',['부드러운 수채화','실사 사진처럼','유화','동화책 그림','3D 애니메이션 느낌','연필 스케치','먹으로 그린 수묵화','색연필 그림','파스텔화','한국 민화','점토 인형 느낌','빈티지 엽서','귀여운 스티커','팝아트','종이를 오려 붙인 느낌']],
+['style','그림체 (위 스타일 고르기와 같음)',STY.flatMap(g=>g[2].map(x=>x[0]))],
 ['mood','분위기',['따뜻하고 포근한','평화롭고 고요한','밝고 신나는','그리운 옛날 느낌의','신비롭고 몽환적인','귀엽고 사랑스러운','웅장하고 멋진']],
-['ratio','비율 (쓰는 곳)',['정사각형 1:1 (카톡 프로필)','세로 9:16 (휴대폰 배경·쇼츠)','가로 16:9 (유튜브·TV)']],
+['ratio','크기·비율 (위 크기 고르기와 같음)',RAT.map(RL)],
 ['text','넣을 글자 (선택)',null,'예: 행복한 하루'],
 ['extra','더 원하는 것 (선택)',null,'예: 하늘에 무지개도 넣어줘']
 ];
-const PRE=[['봄 산책',{who:'50대 부부',act:'산책하고 있는',place:'벚꽃 흩날리는 강변길',when:'봄날 아침',style:'동화책 그림',mood:'따뜻하고 포근한',ratio:'세로 9:16 (휴대폰 배경·쇼츠)'}],
-['고양이 낮잠',{who:'노란 줄무늬 고양이',act:'곤히 잠든',place:'한옥 마당',when:'여름 한낮',style:'부드러운 수채화',mood:'평화롭고 고요한',ratio:'정사각형 1:1 (카톡 프로필)'}],
-['추억의 기차역',{who:'작은 시골 기차',act:'(그냥 놓여 있는)',place:'시골 기차역',when:'가을 해질녘',style:'빈티지 엽서',mood:'그리운 옛날 느낌의',ratio:'가로 16:9 (유튜브·TV)'}],
-['겨울 인사',{who:'작은 초가집',act:'(그냥 놓여 있는)',place:'눈 내린 작은 마을',when:'겨울 밤',style:'한국 민화',mood:'따뜻하고 포근한',ratio:'정사각형 1:1 (카톡 프로필)',text:'따뜻한 겨울 되세요'}],
-['제주 여행',{who:'60대 여성 등산객',act:'손을 흔드는',place:'유채꽃 핀 제주 들판',when:'봄날 아침',style:'실사 사진처럼',mood:'밝고 신나는',ratio:'세로 9:16 (휴대폰 배경·쇼츠)'}]];
+const PRE=[['봄 산책',{who:'50대 부부',act:'산책하고 있는',place:'벚꽃 흩날리는 강변길',when:'봄날 아침',style:'동화책 그림',mood:'따뜻하고 포근한',ratio:'9:16 세로 (쇼츠·휴대폰 배경·릴스)'}],
+['고양이 낮잠',{who:'노란 줄무늬 고양이',act:'곤히 잠든',place:'한옥 마당',when:'여름 한낮',style:'부드러운 수채화',mood:'평화롭고 고요한',ratio:'1:1 정사각형 (카톡 프로필·인스타)'}],
+['추억의 기차역',{who:'작은 시골 기차',act:'(그냥 놓여 있는)',place:'시골 기차역',when:'가을 해질녘',style:'빈티지 엽서',mood:'그리운 옛날 느낌의',ratio:'16:9 가로 (유튜브·TV·PC 배경)'}],
+['겨울 인사',{who:'작은 초가집',act:'(그냥 놓여 있는)',place:'눈 내린 작은 마을',when:'겨울 밤',style:'한국 민화',mood:'따뜻하고 포근한',ratio:'1:1 정사각형 (카톡 프로필·인스타)',text:'따뜻한 겨울 되세요'}],
+['제주 여행',{who:'60대 여성 등산객',act:'손을 흔드는',place:'유채꽃 핀 제주 들판',when:'봄날 아침',style:'실사 사진처럼',mood:'밝고 신나는',ratio:'9:16 세로 (쇼츠·휴대폰 배경·릴스)'}]];
 $('#presets').innerHTML='<b style="align-self:center">빠른 예시:</b>'+PRE.map((p,i)=>`<button data-pre="${i}">${esc(p[0])}</button>`).join('');
-$('#fields').innerHTML=F.map(([k,lab,opts,ph])=>opts?`<label>${esc(lab)}<select id="f_${k}">${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:`<label class="full">${esc(lab)}<input id="f_${k}" type="text" placeholder="${esc(ph)}"></label>`).join('');
-const val=k=>$('#f_'+k).value.trim();
+const CPH={"who": "예: 우리 집 강아지 초코", "act": "예: 공을 물고 뛰는", "place": "예: 우리 동네 공원", "when": "예: 첫눈 오는 아침", "style": "예: 고흐 느낌 붓 터치", "mood": "예: 설레고 행복한", "ratio": "예: 9:16 세로"};
+$('#fields').innerHTML=F.map(([k,lab,opts,ph])=>opts?`<label>${esc(lab)}<select id="f_${k}">${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select><input class="own" id="c_${k}" type="text" placeholder="직접 입력 · ${esc(CPH[k]||'')}" aria-label="${esc(lab)} 직접 입력"></label>`:`<label class="full">${esc(lab)}<input id="f_${k}" type="text" placeholder="${esc(ph)}"></label>`).join('');
+const own=k=>{const c=$('#c_'+k);return c?c.value.trim():''};
+const val=k=>own(k)||$('#f_'+k).value.trim();
 const build=()=>{
   const act=val('act').startsWith('(')?'':val('act')+' ';
   const when=val('when').startsWith('(')?'':val('when')+', ';
   const ratio=val('ratio').split(' (')[0];
-  let s=`${when}${val('place')}에서 ${act}${val('who')}을(를) 그려줘.\n그림체: ${val('style')}\n분위기: ${val('mood')} 느낌\n비율: ${ratio}`;
+  let s=`${when}${val('place')}에서 ${act}${val('who')}을(를) 그려줘.\n그림체: ${val('style')}${STYD[val('style')]?` (${STYD[val('style')]})`:''}\n분위기: ${val('mood')} 느낌\n비율: ${ratio}`;
   if(val('text'))s+=`\n글자: 그림 위쪽에 "${val('text')}" 라는 한글 글자를 또렷하고 정확하게 넣어줘`;
   if(val('extra'))s+=`\n추가: ${val('extra')}`;
   s+='\n밝고 선명하게, 사람이 있다면 얼굴과 손가락이 자연스럽게 그려줘.';
   $('#prompt').value=s;
-  store.set('img_builder',Object.fromEntries(F.map(([k])=>[k,$('#f_'+k).value])));
+  store.set('img_builder',Object.fromEntries(F.flatMap(([k,,opts])=>opts?[[k,$('#f_'+k).value],['c_'+k,own(k)]]:[[k,$('#f_'+k).value]])));
+  document.querySelectorAll('.own').forEach(i=>i.classList.toggle('on',!!i.value.trim()));
 };
-const setB=o=>{F.forEach(([k,,opts])=>{const el=$('#f_'+k);el.value=o[k]??(opts?opts[0]:'')});build()};
+let sg=-1;
+const renderSty=()=>{const cur=val('style');
+  $('#stytabs').innerHTML=`<button data-sg="-1" aria-pressed="${sg===-1}" style="--c:#1b1e2b">전체 ${STY.reduce((a,g)=>a+g[2].length,0)}개</button>`+STY.map((g,i)=>`<button data-sg="${i}" aria-pressed="${sg===i}" style="--c:${g[1]}">${esc(g[0])} ${g[2].length}</button>`).join('');
+  $('#stygrid').innerHTML=STY.flatMap((g,i)=>(sg===-1||sg===i)?g[2].map(([n,d])=>`<button data-sty="${esc(n)}" aria-pressed="${n===cur}" style="--c:${g[1]}">${esc(n)}<small>${esc(d)}</small></button>`):[]).join('');
+  $('#styN').textContent=(own('style')?'직접 입력한 스타일: ':'지금 고른 스타일: ')+cur;};
+$('#stytabs').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){sg=+b.dataset.sg;renderSty()}});
+$('#stygrid').addEventListener('click',e=>{const b=e.target.closest('[data-sty]');if(b){$('#f_style').value=b.dataset.sty;$('#c_style').value='';build();renderSty();toast(b.dataset.sty+' 스타일을 골랐어요')}});
+const setB=o=>{F.forEach(([k,,opts])=>{const el=$('#f_'+k);el.value=o[k]??(opts?opts[0]:'');if(opts)$('#c_'+k).value=o['c_'+k]||''});if(!$('#f_style').value)$('#f_style').value=STY[0][2][0][0];if(!$('#f_ratio').value)$('#f_ratio').value=RL(RAT[0]);build();renderSty();if(typeof renderRat==='function')renderRat()};
+$('#fields').addEventListener('change',e=>{const id=e.target.id;if(id.startsWith('f_')&&$('#c_'+id.slice(2))){$('#c_'+id.slice(2)).value='';build()}if(id.endsWith('_style'))renderSty();if(id.endsWith('_ratio'))renderRat()});
+$('#fields').addEventListener('input',e=>{const id=e.target.id;if(id==='c_style')renderSty();if(id==='c_ratio')renderRat()});
+const renderRat=()=>{const cur=val('ratio');
+  $('#ratgrid').innerHTML=RAT.map(r=>{const [a,b]=r[0].split(':').map(Number);const w=a>=b?64*Math.min(a/b,1.9):64*a/b,hh=a>=b?w*b/a:64;return `<button data-rat="${esc(RL(r))}" aria-pressed="${RL(r)===cur}"><span class="shape"><i style="width:${w.toFixed(0)}px;height:${hh.toFixed(0)}px"></i></span><b>${r[0]} ${esc(r[1])}</b><small>${esc(r[2])}</small></button>`}).join('');
+  $('#ratN').textContent=(own('ratio')?'직접 입력한 크기: ':'지금 고른 크기: ')+cur.split(' (')[0];};
+$('#ratgrid').addEventListener('click',e=>{const b=e.target.closest('[data-rat]');if(b){$('#f_ratio').value=b.dataset.rat;$('#c_ratio').value='';build();renderRat();toast(b.dataset.rat.split(' (')[0]+' 크기를 골랐어요')}});
+renderRat();
 setB(store.get('img_builder',{}));
 $('#fields').addEventListener('input',build);
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(b){setB(PRE[+b.dataset.pre][1]);toast('예시를 채웠어요')}});
