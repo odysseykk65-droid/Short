@@ -25,7 +25,7 @@ h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1
 button,select,input,textarea{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:8px 18px;font-weight:700}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-pre,.scroll{overflow-x:auto}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:70px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -39,7 +39,9 @@ pre,.scroll{overflow-x:auto}
 .reset{background:#fff;color:#e2335f;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .scroll{display:flex;gap:8px;padding:10px 18px;max-width:1240px;margin:0 auto}
-.nav a{flex:none;text-decoration:none;color:var(--ink);background:light-dark(#f1f3fa,#262c42);padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px}
+.nav a.on{background:var(--red);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);transform:translateY(-1px)}
+.nav a.on::before{content:"● ";font-size:11px;vertical-align:2px}
+.nav a{flex:none;transition:background .15s;text-decoration:none;color:var(--ink);background:light-dark(#f1f3fa,#262c42);padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px}
 .time{margin-top:18px;background:rgba(255,255,255,.22);border-radius:18px;padding:14px}
 .time b{display:block;margin-bottom:8px}
 .tl{display:flex;height:52px;border-radius:12px;overflow:hidden}
@@ -66,6 +68,11 @@ pre,.scroll{overflow-x:auto}
     </div>
   </div>
 </header>
+<nav class="nav" aria-label="바로가기"><div class="scroll">
+  <a href="#guide">생성기 안내</a>
+  <a href="#compare">0. PPT vs 생성기</a>
+  <a href="#lesson">1. 따라하기 수업</a><a href="#builder">2. 프롬프트 조립기</a><a href="#library">3. 주제별 프롬프트</a><a href="#fix">4. 그림 고치는 말</a><a href="#check">5. 실습 체크</a><a href="#help">6. 막힐 때</a>
+</div></nav>
 
 <style>
 #guide{background:#d8f1ff;padding:30px 0;color:#1b1e2b}
@@ -209,11 +216,6 @@ pre,.scroll{overflow-x:auto}
   </div>
 </section>
 
-<nav class="nav" aria-label="바로가기"><div class="scroll">
-  <a href="#guide">생성기 안내</a>
-  <a href="#compare">0. PPT vs 생성기</a>
-  <a href="#lesson">1. 따라하기 수업</a><a href="#builder">2. 프롬프트 조립기</a><a href="#library">3. 주제별 프롬프트</a><a href="#fix">4. 그림 고치는 말</a><a href="#check">5. 실습 체크</a><a href="#help">6. 막힐 때</a>
-</div></nav>
 
 <style>
 #lesson{background:#e9f1ff;padding:34px 0}
@@ -325,7 +327,7 @@ ol.do li::before{content:counter(s);position:absolute;left:0;top:7px;width:34px;
       <div class="fields" id="fields"></div>
       <div class="out">
         <h3>완성된 그림 주문서</h3>
-        <textarea id="prompt" aria-label="완성된 프롬프트"></textarea>
+        <textarea id="prompt" aria-label="완성된 프롬프트" placeholder="위에서 스타일·크기·칸을 고르거나 직접 쓰면 여기에 그림 주문서가 만들어집니다."></textarea>
         <div class="row">
           <button class="go" id="copyPrompt">복사하기</button>
           <a class="go" id="openG" href="https://gemini.google.com/app" target="_blank" rel="noopener">복사하고 제미나이 열기</a>
@@ -546,18 +548,26 @@ const PRE=[['봄 산책',{who:'50대 부부',act:'산책하고 있는',place:'�
 ['제주 여행',{who:'60대 여성 등산객',act:'손을 흔드는',place:'유채꽃 핀 제주 들판',when:'봄날 아침',style:'실사 사진처럼',mood:'밝고 신나는',ratio:'9:16 세로 (쇼츠·휴대폰 배경·릴스)'}]];
 $('#presets').innerHTML='<b style="align-self:center">빠른 예시:</b>'+PRE.map((p,i)=>`<button data-pre="${i}">${esc(p[0])}</button>`).join('');
 const CPH={"who": "예: 우리 집 강아지 초코", "act": "예: 공을 물고 뛰는", "place": "예: 우리 동네 공원", "when": "예: 첫눈 오는 아침", "style": "예: 고흐 느낌 붓 터치", "mood": "예: 설레고 행복한", "ratio": "예: 9:16 세로"};
-$('#fields').innerHTML=F.map(([k,lab,opts,ph])=>opts?`<label>${esc(lab)}<select id="f_${k}">${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select><input class="own" id="c_${k}" type="text" placeholder="직접 입력 · ${esc(CPH[k]||'')}" aria-label="${esc(lab)} 직접 입력"></label>`:`<label class="full">${esc(lab)}<input id="f_${k}" type="text" placeholder="${esc(ph)}"></label>`).join('');
+$('#fields').innerHTML=F.map(([k,lab,opts,ph])=>opts?`<label>${esc(lab)}<select id="f_${k}"><option value="">선택하세요</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select><input class="own" id="c_${k}" type="text" placeholder="직접 입력 · ${esc(CPH[k]||'')}" aria-label="${esc(lab)} 직접 입력"></label>`:`<label class="full">${esc(lab)}<input id="f_${k}" type="text" placeholder="${esc(ph)}"></label>`).join('');
 const own=k=>{const c=$('#c_'+k);return c?c.value.trim():''};
 const val=k=>own(k)||$('#f_'+k).value.trim();
 const build=()=>{
-  const act=val('act').startsWith('(')?'':val('act')+' ';
-  const when=val('when').startsWith('(')?'':val('when')+', ';
+  const used=F.some(([k])=>val(k));
+  if(!used){$('#prompt').value='';}else{
+  const jo=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172?(c%28?'을':'를'):'을(를)'};
+  const act=val('act').startsWith('(')?'':val('act');
+  const when=val('when').startsWith('(')?'':val('when');
   const ratio=val('ratio').split(' (')[0];
-  let s=`${when}${val('place')}에서 ${act}${val('who')}을(를) 그려줘.\n그림체: ${val('style')}${STYD[val('style')]?` (${STYD[val('style')]})`:''}\n분위기: ${val('mood')} 느낌\n비율: ${ratio}`;
+  const who=val('who');
+  const head=[when&&when+',',val('place')&&val('place')+'에서',act].filter(Boolean).join(' ');
+  let s=`${head?head+' ':''}${who?who+jo(who):'그림을'} 그려줘.`;
+  if(val('style'))s+=`\n그림체: ${val('style')}${STYD[val('style')]?` (${STYD[val('style')]})`:''}`;
+  if(val('mood'))s+=`\n분위기: ${val('mood')} 느낌`;
+  if(ratio)s+=`\n비율: ${ratio}`;
   if(val('text'))s+=`\n글자: 그림 위쪽에 "${val('text')}" 라는 한글 글자를 또렷하고 정확하게 넣어줘`;
   if(val('extra'))s+=`\n추가: ${val('extra')}`;
   s+='\n밝고 선명하게, 사람이 있다면 얼굴과 손가락이 자연스럽게 그려줘.';
-  $('#prompt').value=s;
+  $('#prompt').value=s;}
   store.set('img_builder',Object.fromEntries(F.flatMap(([k,,opts])=>opts?[[k,$('#f_'+k).value],['c_'+k,own(k)]]:[[k,$('#f_'+k).value]])));
   document.querySelectorAll('.own').forEach(i=>i.classList.toggle('on',!!i.value.trim()));
 };
@@ -565,15 +575,15 @@ let sg=-1;
 const renderSty=()=>{const cur=val('style');
   $('#stytabs').innerHTML=`<button data-sg="-1" aria-pressed="${sg===-1}" style="--c:#1b1e2b">전체 ${STY.reduce((a,g)=>a+g[2].length,0)}개</button>`+STY.map((g,i)=>`<button data-sg="${i}" aria-pressed="${sg===i}" style="--c:${g[1]}">${esc(g[0])} ${g[2].length}</button>`).join('');
   $('#stygrid').innerHTML=STY.flatMap((g,i)=>(sg===-1||sg===i)?g[2].map(([n,d])=>`<button data-sty="${esc(n)}" aria-pressed="${n===cur}" style="--c:${g[1]}">${esc(n)}<small>${esc(d)}</small></button>`):[]).join('');
-  $('#styN').textContent=(own('style')?'직접 입력한 스타일: ':'지금 고른 스타일: ')+cur;};
+  $('#styN').textContent=cur?(own('style')?'직접 입력한 스타일: ':'지금 고른 스타일: ')+cur:'아직 고르지 않았어요';};
 $('#stytabs').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){sg=+b.dataset.sg;renderSty()}});
 $('#stygrid').addEventListener('click',e=>{const b=e.target.closest('[data-sty]');if(b){$('#f_style').value=b.dataset.sty;$('#c_style').value='';build();renderSty();toast(b.dataset.sty+' 스타일을 골랐어요')}});
-const setB=o=>{F.forEach(([k,,opts])=>{const el=$('#f_'+k);el.value=o[k]??(opts?opts[0]:'');if(opts)$('#c_'+k).value=o['c_'+k]||''});if(!$('#f_style').value)$('#f_style').value=STY[0][2][0][0];if(!$('#f_ratio').value)$('#f_ratio').value=RL(RAT[0]);build();renderSty();if(typeof renderRat==='function')renderRat()};
+const setB=o=>{F.forEach(([k,,opts])=>{const el=$('#f_'+k);el.value=o[k]??'';if(opts)$('#c_'+k).value=o['c_'+k]||''});build();renderSty();if(typeof renderRat==='function')renderRat()};
 $('#fields').addEventListener('change',e=>{const id=e.target.id;if(id.startsWith('f_')&&$('#c_'+id.slice(2))){$('#c_'+id.slice(2)).value='';build()}if(id.endsWith('_style'))renderSty();if(id.endsWith('_ratio'))renderRat()});
 $('#fields').addEventListener('input',e=>{const id=e.target.id;if(id==='c_style')renderSty();if(id==='c_ratio')renderRat()});
 const renderRat=()=>{const cur=val('ratio');
   $('#ratgrid').innerHTML=RAT.map(r=>{const [a,b]=r[0].split(':').map(Number);const w=a>=b?64*Math.min(a/b,1.9):64*a/b,hh=a>=b?w*b/a:64;return `<button data-rat="${esc(RL(r))}" aria-pressed="${RL(r)===cur}"><span class="shape"><i style="width:${w.toFixed(0)}px;height:${hh.toFixed(0)}px"></i></span><b>${r[0]} ${esc(r[1])}</b><small>${esc(r[2])}</small></button>`}).join('');
-  $('#ratN').textContent=(own('ratio')?'직접 입력한 크기: ':'지금 고른 크기: ')+cur.split(' (')[0];};
+  $('#ratN').textContent=cur?(own('ratio')?'직접 입력한 크기: ':'지금 고른 크기: ')+cur.split(' (')[0]:'아직 고르지 않았어요';};
 $('#ratgrid').addEventListener('click',e=>{const b=e.target.closest('[data-rat]');if(b){$('#f_ratio').value=b.dataset.rat;$('#c_ratio').value='';build();renderRat();toast(b.dataset.rat.split(' (')[0]+' 크기를 골랐어요')}});
 renderRat();
 setB(store.get('img_builder',{}));
@@ -581,8 +591,8 @@ $('#fields').addEventListener('input',build);
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(b){setB(PRE[+b.dataset.pre][1]);toast('예시를 채웠어요')}});
 $('#rand').addEventListener('click',()=>{const o={};F.forEach(([k,,opts])=>{if(opts)o[k]=opts[Math.floor(Math.random()*opts.length)]});setB(o);toast('새로 섞었어요')});
 $('#clearB').addEventListener('click',()=>{setB({});toast('조립기를 비웠어요')});
-$('#copyPrompt').addEventListener('click',()=>copy($('#prompt').value));
-$('#openG').addEventListener('click',()=>copy($('#prompt').value));
+$('#copyPrompt').addEventListener('click',()=>{const v=$('#prompt').value.trim();v?copy(v):toast('먼저 칸을 고르거나 직접 써 주세요')});
+$('#openG').addEventListener('click',()=>{const v=$('#prompt').value.trim();if(v)copy(v)});
 
 /* ---------- 주제별 프롬프트 ---------- */
 const LIB=[
@@ -648,6 +658,14 @@ $('#rules').innerHTML=RULES.map(r=>`<div>${esc(r)}</div>`).join('');
 document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const r=e.target.closest('[data-reset]');if(r){ck=[];store.set('img_ck',[]);renderCk();setB({});cur=0;renderStage();cat=-1;$('#q').value='';renderLib();window.scrollTo({top:0});toast('처음 상태로 돌렸어요')}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'&&cur<L.length-1){cur++;renderStage()}if(e.key==='ArrowLeft'&&cur>0){cur--;renderStage()}});
 renderStage();
+const navA=[...document.querySelectorAll('.nav a')];
+let lock=false,idle;
+const setNav=id=>{navA.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const sc=a.parentElement;sc.scrollLeft=a.offsetLeft-(sc.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});try{sessionStorage.setItem('img_nav',id)}catch(e){}};
+const secs=navA.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy=()=>{if(lock)return;let cur='';for(const s of secs){if(s.getBoundingClientRect().top<=130)cur=s.id}if(cur)setNav(cur)};
+navA.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);lock=true;setNav(id);const s=document.getElementById(id);if(s)s.scrollIntoView({block:'start'});clearTimeout(idle);idle=setTimeout(()=>lock=false,1500)}));
+window.addEventListener('scroll',()=>{if(lock){clearTimeout(idle);idle=setTimeout(()=>lock=false,400);return}requestAnimationFrame(spy)},{passive:true});
+setNav('guide');spy();
 const tt=$('#toTop');const onS=()=>tt.classList.toggle('on',window.scrollY>500);window.addEventListener('scroll',onS,{passive:true});onS();
 const up=()=>window.scrollTo({top:0,behavior:'smooth'});tt.addEventListener('click',up);document.querySelector('[data-top]').addEventListener('click',up);
 }
