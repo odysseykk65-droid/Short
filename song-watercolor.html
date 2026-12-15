@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추억 노래 수채화 영상 생성기</title>
+<meta name="claude:search" content="추억의 노래 한 곡을 골라 수채화 그림 슬라이드 영상을 만드는 강의용 생성기입니다. 노래와 장수, 그림 스타일을 고르면 제미나이와 제미나이 노트북에 붙여 넣을 프롬프트가 자동으로 만들어지고, 휴대폰(키네마스터)과 PC(파워포인트) 두 가지 방법으로 단계별 따라하기 안내를 보여줍니다. 큰 글씨와 밝은 색 카드로 된 시니어 친화 실습 도구입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ef,#17152b);--ink:light-dark(#22203a,#f3efff);--soft:light-dark(#5b5775,#c9c3e6);--card:light-dark(#ffffff,#25223f);--line:light-dark(#ecdccd,#3b3760);--ind:#2e2a6b;--peach:#ff8a5c;--rose:#e0336f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ycb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.ycb span{background:linear-gradient(135deg,#fff3c4,#ffd6e8);border:2px solid #f0a0c0;border-radius:14px;padding:10px 6px;text-align:center;font-size:15px;line-height:1.4}.ycm{background:#eef6ff;border-left:5px solid #4a7bd0;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.65}@media(max-width:560px){.ycb{grid-template-columns:1fr}}
+.ycf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.ycf span{background:#fff;border:2px solid #c9b6ff;border-radius:12px;padding:8px 4px;text-align:center;font-weight:700;font-size:14px;color:#4b2c8f}.ycf small{display:block;font-weight:500;color:#c2255c;font-size:12.5px}@media(max-width:560px){.ycf{grid-template-columns:repeat(2,1fr)}}
+.ycp{background:linear-gradient(135deg,#fff0f6,#e7f5ff);border:2px dashed #e64980;border-radius:14px;padding:10px;margin:10px 0;text-align:center}.ycp>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ycpb{border:2px solid #b197fc;background:#fff;border-radius:12px;padding:10px 4px;font-size:15px;font-weight:800;color:#4b2c8f;cursor:pointer}.ycpb small{display:block;font-weight:500;font-size:12.5px;color:#666}.ycpb.on{background:linear-gradient(135deg,#7048e8,#e64980);color:#fff;border-color:#7048e8}.ycpb.on small{color:#ffe}
+.golink{display:block;margin:8px 0 2px;padding:12px 10px;border-radius:14px;background:linear-gradient(135deg,#e03131,#f76707);color:#fff!important;text-decoration:none;font-weight:800;font-size:17px;text-align:center;box-shadow:0 4px 12px rgba(224,49,49,.35)}.golink small{display:block;font-weight:500;font-size:13px;opacity:.95}.golink:active{transform:scale(.97)}
+.fs[data-fa]{cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.3);transition:transform .12s}.fs[data-fa]:active{transform:scale(.96)}.fs[data-fa]::after{content:"👆 눌러 보세요";display:block;margin-top:6px;font-size:13px;font-weight:700;opacity:.9}.fs.tapd{animation:tapd .5s}@keyframes tapd{0%{box-shadow:0 0 0 0 rgba(255,215,0,.9)}100%{box-shadow:0 0 0 14px rgba(255,215,0,0)}}.flashc{animation:flashc 1.4s}@keyframes flashc{0%,60%{box-shadow:0 0 0 5px #ffd43b,0 0 24px #ff4f8b}100%{box-shadow:none}}.go.pulse{animation:tapd .7s 2}
+.f-p{background:linear-gradient(135deg,#e03131,#f76707)}.pdfgo{position:fixed;left:14px;bottom:18px;z-index:60;width:92px;height:92px;border-radius:50%;border:4px solid #ffe066;background:linear-gradient(135deg,#e03131,#f76707);color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(224,49,49,.45);cursor:pointer;line-height:1.15}.pdfgo .ta{font-size:26px}.pdfgo .tt{font-size:11.5px;text-align:center}.pdfgo:active{transform:scale(.93)}.pdfgo.pgo{animation:tapd .6s}@media print{.pdfgo{display:none}}
+.warn0{margin:8px 0;padding:12px 14px;border-radius:12px;background:#fff0f0;border:3px solid #e03131;color:#a51111;font-size:15.5px;line-height:1.6}.warn0 b{color:#c92a2a}
+.ntool{margin:10px 0;padding:12px;border:3px solid #7048e8;border-radius:16px;background:linear-gradient(135deg,#f3f0ff,#fff0f6)}.nth{font-weight:900;font-size:18px;color:#5f3dc4;text-align:center;margin-bottom:8px}.ntpick,.ntsave{display:block;width:100%;text-align:center;padding:14px 8px;border-radius:14px;font-weight:900;font-size:17px;color:#fff;border:0;cursor:pointer;background:linear-gradient(135deg,#7048e8,#e64980);box-shadow:0 4px 12px #7048e855}.ntsave{margin-top:10px;background:linear-gradient(135deg,#2b8a3e,#40c057)}.ntsave:disabled{opacity:.45}.ntmsg{margin:8px 0;font-size:15px;line-height:1.55;color:#333}.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:700px){.ngrid{grid-template-columns:repeat(4,1fr)}}.ncell{position:relative;background:#fff;border:2px solid #d0bfff;border-radius:12px;overflow:hidden}.ncell img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.nbadge{position:absolute;left:6px;top:6px;background:#e03131;color:#fff;font-weight:900;font-size:18px;padding:2px 10px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 6px #0005}.nbtns{display:grid;grid-template-columns:1fr 1fr}.nbtns button{border:0;border-top:1px solid #e5dbff;background:#f8f5ff;font-size:18px;padding:6px 0;color:#5f3dc4}.nbtns button:disabled{opacity:.3}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ind);color:#fff;padding:34px 0 30px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 85% 20%,#7b5cd6aa,transparent 70%),radial-gradient(35% 50% at 70% 90%,#ff8a5c88,transparent 70%),radial-gradient(30% 40% at 10% 100%,#3fb6d855,transparent 70%)}
+.hd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+header .both{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:4px 14px;font-size:16px;font-weight:700;margin-bottom:12px}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:12px 0 0;font-size:19px;color:#e6e1ff}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.f0{background:linear-gradient(135deg,#1b1450,#a0287a)}
+.fr{aspect-ratio:16/9;border-radius:10px;position:relative;overflow:hidden;box-shadow:0 6px 18px #0005;display:flex;align-items:flex-end;justify-content:center;padding:6px;font-size:12px;font-weight:700;color:#fff;text-align:center;line-height:1.25}
+.f1{background:radial-gradient(60% 70% at 30% 40%,#f6c58f,#7a4b2a)}
+.f2{background:linear-gradient(#1c1a3a,#3c2f6e)}
+.f2::after{content:"";position:absolute;left:12%;right:12%;top:18%;height:50%;background:repeating-linear-gradient(#ffffff22 0 6px,transparent 6px 12px);border:1px solid #fff5;border-radius:4px}
+.f3{background:radial-gradient(50% 60% at 40% 40%,#c9a8ff,#3a2d7a 70%),#3a2d7a}
+.f4{background:#f6c3a1;color:#7a3b1f}
+.fr span{position:relative;z-index:1;text-shadow:0 1px 3px #0008}
+.f4 span{text-shadow:none}
+.lab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px;font-size:14px;color:#d8d2ff;text-align:center}
+@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="wrap hd">
+    <div>
+      <span class="both">💻 PC · 📱 스마트폰 겸용 · 2026년 12월 최신</span>
+      <h1>추억 노래<br>수채화 영상 생성기</h1>
+      <button class="rbtn rtop" data-r type="button"><span class="ri">🔄</span> 처음부터 다시 (초기화)</button>
+      <p>노래 한 곡을 고르면 필요한 프롬프트가 자동으로 만들어져요. 아래 단계를 하나씩 따라 하면 그림이 바뀌며 음악이 흐르는 추억 영상이 완성됩니다.</p>
+    </div>
+    <div>
+      <div class="strip">
+        <div class="sit"><div class="fr f0"><span>📢 공유<br>안내</span></div><div class="lb">⓪ 안내</div></div>
+        <div class="sit"><div class="fr f1"><span>표지<br>노래 제목</span></div><div class="lb">① 표지</div></div>
+        <div class="sit"><div class="fr f2"><span>노래 정보</span></div><div class="lb">② 정보표</div></div>
+        <div class="sit"><div class="fr f3"><span>수채화 장면<br>+ 두 줄 문구</span></div><div class="lb">③ 장면들</div></div>
+        <div class="sit"><div class="fr f4"><span>엔딩 카드<br>이름·날짜</span></div><div class="lb">④ 마무리</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.notice{padding:22px 0 0}
+.nb{position:relative;border-radius:22px;padding:20px 22px;background:linear-gradient(light-dark(#fffaf0,#231d38),light-dark(#fffaf0,#231d38)) padding-box,linear-gradient(135deg,#f7e08a,#e8336f,#b44cff,#f7e08a) border-box;border:3px solid transparent;box-shadow:0 14px 30px #e8336f22;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px}
+.nb .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#ff4f8b,#b44cff);box-shadow:0 6px 14px #b44cff55}
+.nb h2{font-size:clamp(24px,3.6vw,30px);color:light-dark(#b0124f,#ff9ac1);margin-bottom:8px}
+.nb ul{margin:0;padding-left:1.2em;font-size:18px}
+.nb li{margin:4px 0}
+.nb li b{color:light-dark(#b0124f,#ff9ac1)}
+.nmsg{margin-top:12px;background:light-dark(#fff0f6,#2e2446);border-radius:14px;padding:12px 14px;font-size:17px;white-space:pre-wrap}
+.nfix{margin:12px 0 0;font-weight:700;color:light-dark(#5a2d91,#d7b8ff)}
+.nb .copy2{margin-top:10px;min-height:50px;padding:8px 20px;border:0;border-radius:12px;background:var(--gold,#f2c94c);color:#4a2c00;font-weight:900;font-size:17px;box-shadow:0 6px 14px #c8901c55}
+@media(max-width:520px){.nb{grid-template-columns:minmax(0,1fr)}.nb .copy2{width:100%}}
+</style>
+<section class="notice">
+  <div class="wrap">
+    <div class="nb">
+      <div class="ic">📢</div>
+      <div>
+        <h2>꼭 읽어 주세요 · 영상 공유 안내</h2>
+        <ul>
+          <li>이 영상은 <b>수업 이해를 돕기 위한 제작 과정 참고용</b>입니다.</li>
+          <li>노래와 그림에 저작권 문제가 생길 수 있으니 <b>우리 수업 단톡방 안에서만</b> 봐 주세요.</li>
+          <li><b>유튜브, 블로그, 다른 단톡방 등 외부로 올리거나 보내지 마세요.</b></li>
+        </ul>
+        <p class="nmsg" id="nmsg">📢 [영상 공유 안내]
+이 영상은 수업 이해를 돕기 위한 제작 과정 참고용입니다.
+저작권에 위배될 수 있으니 우리 단톡방 안에서만 봐 주세요.
+유튜브나 다른 곳으로 올리거나 보내지(유출하지) 마세요.
+감사합니다. 🙏</p>
+        <button class="copy2" id="ncopy" type="button">단톡방 안내 문구 복사하기</button>
+        <p class="nfix">🎬 같은 안내가 <b>영상 첫 장면</b>에도 고정으로 들어가요. 프롬프트를 만들면 안내 화면 그림이 함께 나옵니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:34px 0}
+.sec h2{font-size:clamp(28px,4.4vw,38px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 18px}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rose);color:#fff;font-family:Jua;font-size:24px;margin-right:10px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:48px;font-size:17px;text-align:left}
+.chip small{color:var(--soft);font-size:14px;margin-left:4px}
+.chip.on{border-color:var(--rose);background:#ffe1ea;color:#22203a}
+.chip.on small{color:#6b4a58}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.form label{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
+.form input,.form select{width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink);font-size:18px}
+.form .wide{grid-column:1/-1}
+.lyrbox textarea{width:100%;min-height:170px;resize:vertical;border:2px solid light-dark(#e3d5ff,#4a4380);border-radius:12px;padding:12px;background:light-dark(#fffaff,#1d1a36);color:var(--ink);font:17px/1.6 "Noto Sans KR",sans-serif}
+.lyrbox textarea:focus{outline:0;border-color:#b44cff;box-shadow:0 0 0 4px #b44cff33}
+.sll{margin-top:14px}
+.lyhelp{margin:0 0 8px;font-size:15px;color:var(--soft)}
+.lystat{margin-top:8px;display:inline-block;border-radius:10px;padding:6px 12px;font-weight:700;font-size:16px;background:light-dark(#f3edff,#2b2750);color:light-dark(#5a2d91,#d7b8ff)}
+.lystat.on{background:linear-gradient(135deg,#ff4f8b,#b44cff);color:#fff}
+.dim{opacity:.45;pointer-events:none}
+.form h3{grid-column:1/-1;font-size:22px;margin-top:4px}
+.rec{font-family:"Noto Sans KR";font-size:15px;color:var(--soft);margin-left:6px}
+.hint{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--soft)}
+.combo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:16px}
+.combo button{min-height:46px;border:2px solid var(--rose);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 14px;font-size:16px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.big{min-height:60px;padding:12px 26px;border:0;border-radius:14px;background:var(--rose);color:#fff;font-size:21px;font-weight:900}
+.ghost{min-height:60px;padding:12px 22px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:18px;font-weight:700}
+@media(max-width:820px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}.acts{display:grid}.big,.ghost{width:100%}}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2><span class="num">1</span>노래와 영상 모양 고르기</h2>
+    <p class="sub">아래 노래 중 하나를 누르거나, 노래 제목을 직접 써 주세요.</p>
+    <div class="chips" id="chips"></div>
+    <form class="form" id="f">
+      <div><label for="title">🎵 노래 제목</label><input id="title" placeholder="예: Unchained Melody"></div>
+      <div><label for="singer">🎤 가수</label><input id="singer" placeholder="예: The Righteous Brothers"></div>
+      <div><label for="memo">🎬 관련 영화·추억 (없으면 비워두기)</label><input id="memo" placeholder="예: 영화 사랑과 영혼"></div>
+      <div class="wide lyrbox"><label for="lyr">📝 가사 넣기 (선택)</label>
+        <p class="lyhelp">가사를 한 줄씩 붙여 넣으면 <b>장 수가 자동으로</b> 정해지고, 장면마다 나뉘어 영상 하단 자막으로 자동으로 들어가요. 외국곡 가사도 돼요. 비워 두면 지금처럼 노래 분위기에 맞는 새 문구가 들어가요.</p>
+        <textarea id="lyr" rows="7" placeholder="예)&#10;첫째 줄 가사&#10;둘째 줄 가사&#10;셋째 줄 가사&#10;넷째 줄 가사"></textarea>
+        <div class="lystat" id="lystat">가사가 비어 있어요 · 새 문구로 만들어요</div>
+        <div id="slwrap" hidden><label for="sublang" class="sll">🌏 외국곡 가사 자막은 어떻게 넣을까요?</label>
+          <select id="sublang"><option value="orig">원어 가사 그대로</option><option value="both">원어 가사 + 한국어 뜻</option><option value="ko">한국어 뜻만</option></select></div>
+      </div>
+      <div class="wide"><label for="count">🎞️ 장면 수</label><p class="lyhelp" id="cnthelp" hidden>가사를 넣었어요. <b>🤖 자동</b>을 고르면 가사의 절(빈 줄로 나뉜 단락)과 줄 수를 분석해 <b>두 줄씩 한 장면</b>으로 장 수를 알아서 정해요(최대 장면 21개). 숫자를 고르면 그 장 수에 맞춰 고르게 나눠요.</p>
+        <select id="count"><option value="auto">자동 (가사 분석해서 장 수 정하기)</option><option value="8">8장 (수업 실습용, 약 1분)</option><option value="10" selected>10장 (약 1분 20초)</option><option value="15">15장 (약 2분)</option><option value="22">22장 (완성 예시용, 약 2분 40초)</option></select></div>
+      <h3>그림 모양 고르기 <span class="rec">⭐ = 이런 노래 영상에 잘 어울리는 추천</span></h3>
+      <div class="combo wide"><span>한 번에 고르기:</span><span id="combos"></span></div>
+      <div class="wide"><label for="style">🎨 배경 그림 스타일</label><select id="style"></select><p class="hint" id="h_style"></p></div>
+      <div class="wide"><label for="pal">🌈 색감</label><select id="pal"></select><p class="hint" id="h_pal"></p></div>
+      <div class="wide"><label for="chr">👥 등장인물 스타일</label><select id="chr"></select><p class="hint" id="h_chr"></p></div>
+      <div class="wide"><label for="who">🧑‍🤝‍🧑 등장인물 나이·모습</label>
+        <select id="who"><option value="song">노래 분위기에 맞게</option><option value="kr">50~60대로 보이는 한국인 남녀</option><option value="young">젊은 시절 연인 (20~30대)</option><option value="both">젊은 시절과 지금(50~60대)이 함께</option></select></div>
+      <div class="wide"><label for="mood">💌 문구 분위기</label>
+        <select id="mood"><option>애틋하고 그리운</option><option>따뜻하고 감사한</option><option>밝고 희망찬</option><option>잔잔하고 평온한</option></select></div>
+      <h3>마지막 엔딩 카드</h3>
+      <div><label for="name">만든 사람 이름</label><input id="name" placeholder="예: 홍길동"></div>
+      <div><label for="date">날짜</label><input id="date" placeholder="예: 2026. 12. 13"></div>
+      <div><label for="msg">한마디</label><input id="msg" placeholder="예: 어느 멋진 겨울날에~"></div>
+    </form>
+    <div class="acts">
+      <button class="big" id="make" type="button">프롬프트 만들기</button>
+      <button class="ghost rbtn" id="reset" data-r type="button"><span class="ri">🔄</span> 처음부터 다시 (초기화)</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#out{background:light-dark(#f3ecff,#1f1c3a);border-block:2px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pc .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:Jua;font-size:20px;background:var(--ind);color:#fff;border-radius:10px;padding:4px 12px}
+.where{font-size:15px;color:var(--soft)}
+.pc pre{white-space:pre-wrap;margin:0;background:var(--bg);border-radius:12px;padding:14px;font:16px/1.6 "Noto Sans KR",sans-serif;max-height:260px;overflow:auto;border:1px solid var(--line)}
+.copy{align-self:flex-start;min-height:50px;padding:8px 22px;border:0;border-radius:12px;background:var(--peach);color:#2b1408;font-size:18px;font-weight:900}
+.copy.ok{background:#2f9e44;color:#fff}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--soft)}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="out">
+  <div class="wrap">
+    <h2><span class="num">2</span>만들어진 프롬프트</h2>
+    <p class="rn">ℹ️ <b>2026년 12월 기준 안내</b> · 노트북LM은 2026년 7월 16일부터 이름이 <b>제미나이 노트북(Gemini Notebook)</b>으로 바뀌었어요. 같은 서비스이고, 주소는 <b>notebook.google.com</b>이에요(옛 주소도 자동으로 넘어가요).<br>📱 <b>스마트폰에서도</b> 크롬 앱에서 <b>노트북LM</b>을 검색해 들어간 뒤, 크롬 <b>오른쪽 위 점 3개(⋮) → 데스크톱 사이트</b>에 체크하면 <b>PC와 똑같이</b> 쓸 수 있어요. 슬라이드도 <b>표지 포함 15장을 한 번에</b> 만들 수 있어요.</p>
+    <p class="sub">각 상자의 <b>복사하기</b>를 누른 뒤, 적힌 앱에 붙여 넣으면 됩니다. 순서는 아래 따라하기 단계에 나와 있어요.</p>
+    <div id="prompts"><div class="empty">위에서 노래를 고르고 <b>프롬프트 만들기</b>를 눌러 주세요.</div></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{min-height:58px;padding:10px 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;font-weight:900}
+.tab small{font-size:15px;font-weight:700;opacity:.85}
+.mtabs .tab{flex:1;min-height:68px;font-size:20px}
+.stabs{margin:0 0 18px;padding:14px;border-radius:18px;background:light-dark(#f3edff,#221f3f);border:2px dashed #b197fc}
+.stabs[hidden]{display:none}
+.stl{margin:0 0 10px;font-weight:900;font-size:17px;color:light-dark(#5a2d91,#d7b8ff)}
+.sgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sgr .tab{min-height:64px;font-size:18px}
+.sgr .tab small{display:block;margin-top:2px}
+.tab.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.auto{margin:-8px 0 14px;font-weight:700;color:var(--rose)}
+.prog{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;width:0;background:var(--rose);transition:width .3s}
+.ptxt{font-weight:700;margin-bottom:18px}
+.steps{display:grid;gap:16px}
+.st{border-radius:18px;padding:20px 22px;color:#22203a;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px}
+.st .n{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:Jua;font-size:30px;color:var(--rose);box-shadow:0 3px 8px #0002}
+.st h3{font-size:25px;margin:4px 0 8px}
+.st ol{margin:0;padding-left:1.3em}
+.st li{margin:4px 0}
+.st .tip{margin-top:10px;background:#ffffffaa;border-radius:12px;padding:10px 14px;font-size:16px}
+.st .tip b{color:#c2255c}
+.st .use{display:inline-block;margin-top:10px;background:#fff;border-radius:10px;padding:4px 12px;font-weight:700;font-size:16px}
+.tap{margin-top:10px;background:#fff;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.9;box-shadow:0 2px 8px #0001}
+.tl{display:inline-block;background:#e03131;color:#fff;border-radius:8px;padding:0 10px;font-weight:900;margin-right:6px}
+.rc{font-style:normal;display:inline-block;border:3px solid #e03131;border-radius:999px;padding:0 10px;margin:0 2px;font-weight:900;color:#c92a2a;background:#fff5f5;line-height:1.5;box-shadow:0 0 0 3px #e0313122}
+.feat{margin-top:22px;border-radius:20px;padding:18px;background:linear-gradient(light-dark(#fff,#221f3f),light-dark(#fff,#221f3f)) padding-box,linear-gradient(135deg,#38d9a9,#4dabf7,#b197fc,#ff8fab) border-box;border:3px solid transparent;box-shadow:0 12px 26px #1a73e81f}
+.feat h3{font-size:26px;color:light-dark(#0c4a8f,#a8d4ff);margin:0 0 6px}
+.fsub{margin:0 0 14px;font-size:17px}
+.fc{border-radius:16px;margin-bottom:10px;background:light-dark(#f4fbff,#1b1936);border:2px solid light-dark(#d0ebff,#3a3870);overflow:hidden}
+.fc[open]{border-color:#4dabf7;box-shadow:0 6px 16px #4dabf733}
+.fc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px}
+.fc summary::-webkit-details-marker{display:none}
+.fc summary::after{content:"열기 ▾";margin-left:auto;flex:none;font-weight:900;font-size:15px;color:#1c7ed6;background:light-dark(#e7f5ff,#1c2a44);border-radius:99px;padding:4px 12px}
+.fc[open] summary::after{content:"닫기 ▴"}
+.fi{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffe066,#ffa94d);box-shadow:0 3px 8px #0002}
+.ft{font-weight:900;font-size:19px;line-height:1.3}
+.ft small{display:block;font-weight:700;font-size:15px;color:var(--soft)}
+.fc ol{margin:0 16px 10px;padding-left:1.3em;font-size:17px}
+.fc li{margin:4px 0}
+.fc .tap{margin:0 14px 14px}
+.fg{margin:16px 0 8px;font-family:Jua;font-size:21px;color:light-dark(#5a2d91,#d7b8ff);border-left:6px solid #b197fc;padding-left:10px}
+.fd{margin:0 16px 10px;padding:10px 12px;border-radius:12px;background:light-dark(#fff9db,#2a2440);font-size:16px}
+.fwarn{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:light-dark(#fff4e6,#2a2440);border:2px solid #ffc078;font-size:16px}
+.fres{margin:0 16px 14px;padding:10px 12px;border-radius:12px;background:light-dark(#e6fcf5,#16302a);border:2px solid #63e6be;font-size:16px}
+.ftap{margin:0 14px 10px!important}
+.fnote{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.s15{border-radius:20px;background:linear-gradient(light-dark(#fff,#221f3f),light-dark(#fff,#221f3f)) padding-box,linear-gradient(135deg,#0ca678,#1c7ed6,#7b2ff7) border-box;border:3px solid transparent;box-shadow:0 12px 26px #1c7ed622;overflow:hidden}
+.s15 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#0ca678,#1c7ed6);color:#fff}
+.s15 summary::-webkit-details-marker{display:none}
+.s15 summary::after{content:"접기 ▴";margin-left:auto;flex:none;font-weight:900;font-size:15px;background:#ffffff33;border-radius:99px;padding:4px 12px}
+.s15:not([open]) summary::after{content:"열기 ▾"}
+.s15 summary b{font-family:Jua;font-weight:400;font-size:24px;display:block}
+.s15 summary small{font-size:15px;opacity:.95}
+.s15i{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px}
+.s15b{padding:14px;display:grid;gap:12px}
+.s15c{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;border-radius:16px;padding:14px;background:light-dark(#f1fbf7,#1a2a33);border:2px solid light-dark(#c3fae8,#2b4a4a)}
+.s15c:nth-child(even){background:light-dark(#eef6ff,#1c2440);border-color:light-dark(#d0ebff,#2f3d6b)}
+.s15n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:Jua;font-size:24px;color:#fff;background:linear-gradient(135deg,#0ca678,#1c7ed6);box-shadow:0 4px 10px #1c7ed644}
+.s15c h4{margin:6px 0 6px;font-family:Jua;font-weight:400;font-size:22px;color:light-dark(#0b4f6c,#a8e6ff)}
+.s15c ol{margin:0 0 8px;padding-left:1.3em;font-size:17px}
+.s15c li{margin:3px 0}
+.s15t{margin:8px 0 0;font-size:16px;background:light-dark(#fff9db,#2a2440);border-radius:10px;padding:8px 10px}
+.s15e{margin:2px 0 0;text-align:center;font-weight:900;font-size:18px;color:light-dark(#0c8f68,#63e6be)}
+@media(max-width:520px){.s15c{grid-template-columns:minmax(0,1fr)}.s15n{width:42px;height:42px;font-size:20px}}
+.kmi{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;border-radius:18px;padding:18px 20px;color:#22203a;background:linear-gradient(135deg,#ffe3ec,#e5dbff 50%,#d0ebff);border:3px solid #f2c94c;box-shadow:0 10px 24px #6b3fa022}
+.kmic{font-size:36px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 12px #0002}
+.kmi h3{font-size:26px;margin:2px 0 6px;color:#2b1d5c}
+.kmi p{margin:0 0 6px;font-size:17px}
+.kms{font-size:15px!important;color:#5a4a7a}
+@media(max-width:520px){.kmi{grid-template-columns:minmax(0,1fr)}}
+.done{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:900;font-size:18px;min-height:44px;cursor:pointer}
+.done input{width:28px;height:28px;accent-color:#c2255c}
+.st.fin{outline:4px solid #2f9e44}
+@media(max-width:520px){.sgr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sgr .tab{font-size:16px;padding:8px 6px}.sgr .tab small{font-size:13px}.mtabs .tab{font-size:16px;padding:8px 6px}.tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tab{font-size:16px;padding:8px}.copy{align-self:stretch}.st{grid-template-columns:minmax(0,1fr)}.st .n{width:52px;height:52px;font-size:24px}}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2><span class="num">3</span>한 단계씩 따라 하기</h2>
+    <p class="sub">휴대폰으로 할지, 컴퓨터로 할지 먼저 고르세요. 한 단계를 끝내면 <b>다 했어요</b>에 체크하세요.</p>
+    <p class="auto" id="auto"></p>
+    <div class="tabs mtabs" id="mtabs">
+      <button class="tab mt" data-m="phone" type="button">📱 스마트폰에서 만들기<br><small>앱을 골라요</small></button>
+      <button class="tab mt" data-m="pc" type="button">💻 PC에서 만들기<br><small>파워포인트</small></button>
+    </div>
+    <div class="stabs" id="stabs">
+      <p class="stl">👇 어떤 앱으로 만들까요? 하나를 고르세요</p>
+      <div class="sgr">
+        <button class="tab sb" data-p="phone" type="button">🎓 스튜디오<br><small>제미나이 노트북 슬라이드 + 키네마스터</small></button>
+        <button class="tab sb" data-p="sc" type="button">🌈 스쿰파<br><small>Scoompa Video · 쉬움</small></button>
+        <button class="tab sb" data-p="sm" type="button">💌 슬라이드메시지<br><small>가장 쉬움 · 워터마크 없음</small></button>
+        <button class="tab sb" data-p="solo" type="button">🎬 키네마스터<br><small>제미나이 그림 + 키네마스터</small></button>
+        <button class="tab sb" data-p="ppt" type="button">📊 파워포인트 앱<br><small>전환·애니메이션 + 화면 녹화</small></button>
+        <button class="tab sb" data-p="pptw" type="button">🌐 파워포인트 PC 버전<br><small>크롬에서 PC처럼 · 앱 설치 없이</small></button>
+        <button class="tab sb" data-p="gs" type="button">🎞 갤럭시 스튜디오<br><small>PDF → 번호 사진 16장 → 갤럭시 편집</small></button>
+        <button class="tab sb" data-p="yc" type="button">▶️ 유튜브 크리에이트<br><small>PDF → 번호 사진 16장 → 동영상</small></button>
+      </div>
+    </div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="ptxt" id="ptxt"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ind);color:#e6e1ff;padding:28px 0;font-size:16px}
+footer b{color:#fff}
+footer ul{margin:8px 0 0;padding-left:1.2em}
+</style>
+<div class="rbar"><div class="wrap"><button type="button" class="rbig upbig" id="upbtn"><span class="ri">⬆</span> 맨 위로 가기</button>
+<p>새 노래로 다시 만들고 싶으신가요?</p><button class="rbtn rbig" data-r type="button"><span class="ri">🔄</span> 처음부터 다시 (초기화)</button></div></div>
+<div class="modal" id="rmodal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mic">🔄</div><h3 id="mt">처음부터 다시 할까요?</h3><p>고른 노래, 가사, 스타일, 만들어진 프롬프트, 따라하기 체크가 <b>모두 지워져요.</b></p><div class="mbtns"><button type="button" class="myes" id="ryes">네, 모두 지울게요</button><button type="button" class="mno" id="rno">아니요, 그대로 둘게요</button></div></div></div>
+<footer>
+  <div class="wrap">
+    <b>알아두면 좋아요</b>
+    <ul>
+      <li>그림 속 글자는 고칠 수 없어요. 문구가 마음에 들지 않으면 제미나이 노트북에서 그 장만 다시 만들어 주세요.</li>
+      <li>가사 입력란을 비워 두면 노래 분위기를 표현한 새 문구가 자막으로 들어가요. 가사를 넣으면 가사가 장면마다 나뉘어 자막으로 들어가요. 가사를 넣은 영상은 특히 수업 단톡방 안에서만 봐 주세요.</li>
+      <li>이 영상은 수업 이해를 돕기 위한 제작 과정 참고용이에요. 저작권 문제가 생길 수 있으니 <b>수업 단톡방 안에서만</b> 봐 주시고, 유튜브나 다른 외부로 유출하지 마세요.</li>
+      <li>외부에 꼭 올리고 싶다면 원곡 대신 Suno로 만든 곡이나 무료 음악으로 다시 만들어 주세요.</li>
+      <li>제미나이 노트북은 메뉴 이름이 조금씩 바뀔 수 있어요. 비슷한 이름의 메뉴를 찾아 누르면 됩니다.</li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+:root{--gold:linear-gradient(135deg,#f7e08a,#d4a72c 45%,#fff3b0 60%,#c8901c);--grad:linear-gradient(135deg,#ff4f8b,#b44cff 55%,#5b6cff)}
+body{background:radial-gradient(60% 40% at 0% 0%,#ffe1f0,transparent 70%),radial-gradient(50% 40% at 100% 30%,#e4dcff,transparent 70%),radial-gradient(60% 40% at 30% 100%,#d7f3ff,transparent 70%),#fff8f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:radial-gradient(60% 40% at 0% 0%,#4a1d5e,transparent 70%),radial-gradient(50% 40% at 100% 30%,#1d2b6b,transparent 70%),#14112a}}
+:root[data-theme=dark] body{background:radial-gradient(60% 40% at 0% 0%,#4a1d5e,transparent 70%),radial-gradient(50% 40% at 100% 30%,#1d2b6b,transparent 70%),#14112a}
+header{background:linear-gradient(120deg,#1b1450,#4b1f8f 45%,#a0287a 80%,#e2506c);padding:44px 0 40px}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,#fff 1px,transparent 2px) 0 0/40px 40px,radial-gradient(circle at 60% 70%,#ffe9a8 1px,transparent 2px) 0 0/56px 56px;opacity:.45;pointer-events:none}
+header h1{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px #0007)}
+header .both{background:var(--gold);color:#3a2300;border:0;box-shadow:0 4px 14px #0005}
+.fr{border:2px solid #f7e08a;box-shadow:0 10px 24px #0007,0 0 0 4px #ffffff18}
+.sec h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{background:var(--gold);color:#4a2c00;box-shadow:0 4px 12px #c8901c66;-webkit-text-fill-color:#4a2c00}
+.chip{border:0;color:#fff;background:var(--g);box-shadow:0 6px 16px #6b3fa033;font-weight:700;transition:transform .15s}
+.chip small{color:#ffffffe0}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--g);color:#fff;outline:4px solid #f2c94c;outline-offset:2px;box-shadow:0 0 0 7px #f2c94c44,0 8px 20px #0003}
+.chip.on small{color:#fff}
+.form{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f7e08a,#ff4f8b,#b44cff,#5b6cff,#f7e08a) border-box;border:3px solid transparent;border-radius:24px;padding:24px;box-shadow:0 18px 40px #6b3fa022}
+.form label{color:light-dark(#6a2bb8,#d7b8ff);font-size:18px}
+.form input{border:2px solid light-dark(#e3d5ff,#4a4380);background:light-dark(#fffaff,#1d1a36)}
+.form input:focus{border-color:#b44cff;box-shadow:0 0 0 4px #b44cff33;outline:0}
+.form h3{background:linear-gradient(90deg,#ffe3f0,#efe6ff,#e0f2ff);color:#3b2a7a;border-radius:14px;padding:10px 16px;font-size:24px}
+.form h3 .rec{color:#6b4a90}
+.form select.hid{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pick.sm{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.pt{position:relative;display:flex;flex-direction:column;gap:8px;padding:8px 8px 12px;border-radius:18px;border:3px solid light-dark(#efe4ff,#3b3760);background:light-dark(#fff,#221f3f);color:var(--ink);text-align:center;box-shadow:0 6px 16px #6b3fa01a;transition:transform .15s,box-shadow .15s}
+.pt:hover{transform:translateY(-3px);box-shadow:0 12px 24px #6b3fa033}
+.pt .sw{display:grid;place-items:center;aspect-ratio:16/10;border-radius:12px;font-size:40px;box-shadow:inset 0 0 0 1px #0001}
+.pt .nm{font-weight:700;font-size:16px;line-height:1.3}
+.pick.sm .pt{flex-direction:row;align-items:center;text-align:left;padding:8px 40px 8px 8px}
+.pick.sm .sw{aspect-ratio:1;width:54px;flex:none;font-size:26px;color:#fff;text-shadow:0 1px 4px #0005;font-family:Jua}
+.star{position:absolute;top:12px;left:12px;background:var(--gold);color:#4a2c00;font-size:13px;font-weight:900;border-radius:99px;padding:2px 9px;box-shadow:0 2px 8px #0004}
+.ck{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:none;place-items:center;font-weight:900;box-shadow:0 2px 8px #0005}
+.pick.sm .ck{top:50%;margin-top:-15px}
+.pt.on{background:linear-gradient(light-dark(#fff,#221f3f),light-dark(#fff,#221f3f)) padding-box,var(--gold) border-box;border-color:transparent;box-shadow:0 0 0 5px #f2c94c40,0 12px 26px #c8901c44}
+.pt.on .ck{display:grid}
+.hint{background:linear-gradient(90deg,#fff0f7,#f3edff);color:#5a3d86;border-radius:12px;padding:8px 12px;margin-top:10px;font-weight:700}
+.combo button{border:0;color:#fff;background:var(--grad);box-shadow:0 6px 14px #b44cff44}
+.combo button.on{outline:4px solid #f2c94c;outline-offset:2px;box-shadow:0 0 0 8px #f2c94c44}
+.combo button.on::after{content:" ✓"}
+button,.pt,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.96)}
+.rtop{margin:0 0 14px;min-height:50px;padding:8px 18px;border-radius:14px;border:2px solid #f7e08a;background:#ffffff22;color:#fff;font-weight:900;font-size:17px;box-shadow:0 4px 14px #0004}
+.rtop:hover{background:#ffffff38}
+.rbar{padding:28px 0;background:linear-gradient(135deg,light-dark(#fff0f6,#2a1830),light-dark(#efe6ff,#1d1838))}
+.rbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.rbar p{margin:0;font-weight:700;font-size:18px}
+.rbig{min-height:64px;padding:12px 30px;border:0;border-radius:16px;background:linear-gradient(135deg,#ff4f8b,#b44cff,#5b6cff);color:#fff;font-size:21px;font-weight:900;box-shadow:0 10px 24px #b44cff55}
+.rbtn .ri{display:inline-block;transition:transform .6s}
+.rbtn:hover .ri{transform:rotate(-180deg)}
+.rbtn.spin .ri{animation:spin .8s linear 2}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.modal{position:fixed;inset:0;z-index:60;background:#1b145099;display:grid;place-items:center;padding:16px;animation:fadein .2s}
+.modal[hidden]{display:none}
+.mbox{max-width:460px;width:100%;border-radius:22px;padding:26px 22px;text-align:center;background:linear-gradient(light-dark(#fff,#221f3f),light-dark(#fff,#221f3f)) padding-box,linear-gradient(135deg,#f7e08a,#ff4f8b,#b44cff) border-box;border:3px solid transparent;box-shadow:0 20px 50px #0006;animation:pop .25s}
+.mic{font-size:46px;line-height:1}
+.mbox h3{font-size:28px;margin:8px 0;color:light-dark(#3b2a7a,#e6dcff)}
+.mbox p{margin:0 0 18px;font-size:17px}
+.mbtns{display:grid;gap:10px}
+.myes{min-height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,#e8336f,#b44cff);color:#fff;font-size:19px;font-weight:900}
+.mno{min-height:52px;border:2px solid #d4a72c;border-radius:14px;background:light-dark(#fffaf0,#2a2440);color:light-dark(#7a5200,#f7e08a);font-size:18px;font-weight:700}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@keyframes fadein{from{opacity:0}}
+.flashall{animation:flashall 1s}
+@keyframes flashall{30%{filter:brightness(1.12) saturate(1.2)}}
+.totop{position:fixed;right:16px;bottom:22px;z-index:55;width:76px;height:76px;border-radius:50%;border:3px solid #f7e08a;background:linear-gradient(135deg,#ff4f8b,#b44cff,#5b6cff);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 10px 24px #6b3fa066;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop .ta{font-size:28px;line-height:1}
+.totop .tt{font-size:13px;font-weight:900;margin-top:2px}
+.totop:hover{filter:brightness(1.1)}
+.totop.go .ta{animation:up .6s ease}
+@keyframes up{40%{transform:translateY(-10px)}}
+.upbig{background:linear-gradient(135deg,#1a73e8,#5b6cff,#b44cff)!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:50;max-width:min(92vw,640px);background:linear-gradient(135deg,#2b1d5c,#7b2ff7);color:#fff;border:2px solid #f2c94c;border-radius:16px;padding:14px 20px;font-size:18px;font-weight:700;box-shadow:0 14px 30px #0006;transition:.25s;pointer-events:none;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.pt.flash{animation:fl 1s 2}
+@keyframes fl{50%{box-shadow:0 0 0 10px #f2c94c88,0 12px 26px #c8901c66}}
+.combo button:nth-child(2){background:linear-gradient(135deg,#ff7a3d,#e8336f)}
+.combo button:nth-child(3){background:linear-gradient(135deg,#b07d3e,#6b3f1a)}
+.combo button:nth-child(4){background:linear-gradient(135deg,#f0548a,#2fb36b)}
+.combo button:nth-child(5){background:linear-gradient(135deg,#d62828,#e07a00)}
+.big{background:linear-gradient(135deg,#ff4f8b,#b44cff,#5b6cff);box-shadow:0 10px 24px #b44cff55,inset 0 1px 0 #fff6;font-size:22px}
+.big:hover{filter:brightness(1.08)}
+.ghost{border:2px solid #d4a72c;color:light-dark(#7a5200,#f7e08a)}
+#out{background:linear-gradient(135deg,light-dark(#f6efff,#1d1838),light-dark(#ffeef6,#2a1830));border:0}
+.pc{border:0;padding:0;overflow:hidden;border-radius:22px;box-shadow:0 14px 30px #6b3fa026;gap:0}
+.pc .top{padding:14px 16px 4px;background:var(--hb)}
+.pc .where{padding:0 16px 12px;background:var(--hb);color:#fff;font-weight:700}
+.pc .tag{background:#ffffff33;border:1px solid #ffffff66;font-size:22px}
+.pc pre{margin:14px 16px 10px;border:0;background:light-dark(#faf7ff,#1a1733)}
+.edhint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 16px 6px;font-size:15px;font-weight:700;color:light-dark(#5a2d91,#d7b8ff)}
+.undo{min-height:36px;padding:4px 12px;border-radius:10px;border:2px solid #d4a72c;background:light-dark(#fffaf0,#2a2440);color:light-dark(#7a5200,#f7e08a);font-weight:700;font-size:14px}
+.pe{display:block;width:calc(100% - 32px);margin:0 16px 10px;min-height:240px;height:280px;resize:vertical;border:2px solid light-dark(#e3d5ff,#4a4380);border-radius:12px;padding:14px;background:light-dark(#faf7ff,#1a1733);color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif}
+.pe:focus{outline:0;border-color:#b44cff;box-shadow:0 0 0 4px #b44cff33;background:light-dark(#fff,#211d3a)}
+.pe.edited{border-color:#f2a516;box-shadow:0 0 0 3px #f2c94c44}
+.rn{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:light-dark(#e7f5ff,#1c2a44);border:2px solid #74c0fc;font-size:16px}
+.next{margin:0 16px 12px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#fff4d6,#ffe3f0);color:#4a2c00;font-size:16px;font-weight:700;border:2px dashed #e0a43a}
+.next span{display:inline-block;background:var(--grad);color:#fff;border-radius:8px;padding:1px 10px;margin-right:6px}
+.flow{border-radius:22px;padding:18px;margin-bottom:18px;background:linear-gradient(light-dark(#fff,#221f3f),light-dark(#fff,#221f3f)) padding-box,linear-gradient(135deg,#f7e08a,#ff4f8b,#b44cff,#1a73e8) border-box;border:3px solid transparent;box-shadow:0 14px 30px #6b3fa022}
+.flow h3{font-size:24px;margin-bottom:12px;color:light-dark(#3b2a7a,#e6dcff)}
+.fl{display:flex;align-items:stretch;gap:8px}
+.fl>i{align-self:center;font-style:normal;font-size:26px;color:#e8336f;flex:none}
+.fs{flex:1;border-radius:16px;padding:12px;color:#fff;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 18px #0002}
+.fs b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#4a2c00;font-family:Jua;font-size:20px}
+.fs em{font-style:normal;font-family:Jua;font-size:22px}
+.fs small{font-size:15px;line-height:1.4;font-weight:700;opacity:.95}
+.f-a{background:linear-gradient(135deg,#7b2ff7,#b44cff)}.f-g{background:linear-gradient(135deg,#1a73e8,#6c8cff)}.f-s{background:linear-gradient(135deg,#0c8f68,#2bb3a3)}.f-b{background:linear-gradient(135deg,#e8336f,#e8653a)}
+.lynote{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#fff4d6,#ffe3f0);color:#4a2c00;font-weight:700;font-size:16px;border:2px dashed #e0a43a}
+.fx{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#f3edff,#2b2750);font-weight:700;font-size:17px}
+@media(max-width:760px){.fl{flex-direction:column}.fl>i{transform:rotate(90deg)}}
+.scn{margin-top:22px;border-radius:22px;padding:18px;background:linear-gradient(light-dark(#fff,#221f3f),light-dark(#fff,#221f3f)) padding-box,linear-gradient(135deg,#1a73e8,#38d9a9,#ffd43b,#ff4f8b) border-box;border:3px solid transparent;box-shadow:0 14px 30px #1a73e822}
+.scn h3{font-size:26px;color:light-dark(#0c4a8f,#a8d4ff);margin-bottom:6px}
+.snote{margin:0 0 14px;font-size:16px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.sc{border-radius:18px;background:light-dark(#f7fbff,#1b1936);border:2px solid light-dark(#d6e8ff,#3a3870);overflow:hidden}
+.sc:nth-child(6n+1) .sh{background:linear-gradient(135deg,#ff6b9d,#c86bff)}.sc:nth-child(6n+2) .sh{background:linear-gradient(135deg,#3a86ff,#00b4d8)}.sc:nth-child(6n+3) .sh{background:linear-gradient(135deg,#f08c00,#e8590c)}.sc:nth-child(6n+4) .sh{background:linear-gradient(135deg,#0ca678,#38d9a9)}.sc:nth-child(6n+5) .sh{background:linear-gradient(135deg,#7b2ff7,#b44cff)}.sc:nth-child(6n) .sh{background:linear-gradient(135deg,#e03131,#f06595)}
+.sh{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;font-family:Jua;font-size:21px}
+.sh b{display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:99px;background:var(--gold);color:#4a2c00;font-weight:400;font-size:18px}
+.sp{margin-top:12px!important;min-height:200px;height:220px}
+@media(max-width:520px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0 16px 16px}
+.go{display:inline-grid;place-items:center;min-height:50px;padding:8px 18px;border-radius:12px;background:linear-gradient(135deg,#1a73e8,#8e44ec 60%,#e8336f);color:#fff;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 6px 14px #5b6cff55}
+@media(max-width:520px){.go{width:100%}}
+.pc .copy{margin:0;background:var(--gold);color:#4a2c00;box-shadow:0 6px 14px #c8901c55}
+.pc.c0{--hb:linear-gradient(135deg,#7b2ff7,#b44cff)}.pc.c1{--hb:linear-gradient(135deg,#e8336f,#e8653a)}.pc.c2{--hb:linear-gradient(135deg,#e07a00,#d9480f)}.pc.c3{--hb:linear-gradient(135deg,#0c8f68,#1c6ed6)}.pc.c4{--hb:linear-gradient(135deg,#c2255c,#9c36b5)}
+.ncard{border-radius:22px;overflow:hidden;margin-bottom:18px;background:light-dark(#fff,#221f3f);box-shadow:0 14px 30px #a0287a33;border:3px solid #f2c94c}
+.ncard .top{padding:14px 16px;background:linear-gradient(120deg,#1b1450,#a0287a)}
+.ncard .tag{background:#ffffff33;border:1px solid #ffffff66;font-size:22px}
+.nwhere{margin:12px 16px 8px;font-weight:700}
+.ncard img{display:block;width:calc(100% - 32px);margin:0 16px;border-radius:12px;aspect-ratio:16/9;background:#2b1d5c}
+.nbtn{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px 18px}
+.dl{border:0;cursor:pointer;display:inline-grid;place-items:center;min-height:52px;padding:8px 24px;border-radius:12px;background:var(--gold);color:#4a2c00;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 6px 14px #c8901c55}
+.nhow{font-size:15px;color:var(--soft)}
+.empty{border:3px dashed #d4a72c88;background:light-dark(#fffdf5,#211d3a)}
+.tab{border:2px solid light-dark(#e3d5ff,#4a4380);box-shadow:0 6px 14px #6b3fa01a}
+.tab.on{background:var(--grad);border-color:transparent;box-shadow:0 10px 22px #b44cff55}
+.prog{height:20px;background:light-dark(#efe6ff,#2b2750)}
+.prog i{background:linear-gradient(90deg,#f7c948,#ff4f8b,#b44cff)}
+.st{box-shadow:0 12px 28px #6b3fa022;border:2px solid #ffffffaa}
+.st .n{background:var(--gold);color:#4a2c00;box-shadow:0 6px 14px #c8901c66}
+.st h3{color:#2b1d5c}
+.st .use{background:var(--grad);color:#fff}
+.st.fin{outline:4px solid #f2c94c;box-shadow:0 0 0 9px #f2c94c44}
+footer{background:linear-gradient(120deg,#1b1450,#4b1f8f 60%,#a0287a)}
+footer b{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:19px}
+@media(max-width:520px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.pick.sm{grid-template-columns:minmax(0,1fr)}}
+.sit{min-width:0}body .sit .lb{margin-top:8px;font-size:14px;color:#d8d2ff;text-align:center;white-space:nowrap}
+@media(max-width:600px){body .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}body .sit .fr{aspect-ratio:auto;min-height:74px;align-items:center;padding:8px 4px;font-size:14.5px;line-height:1.3}body .sit .fr span{word-break:keep-all}body .sit .lb{font-size:15px;font-weight:700;color:#fff;margin-top:6px}}
+.ycb span small{font-size:14px}.pdfgo .tt{font-size:12.5px}body .strip .fr{font-size:13.5px}
+@media(max-width:600px){body .sit .fr{font-size:14.5px}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="pdfgo" id="pdfgo" aria-label="PDF를 받은 뒤 아이러브PDF 바로 가기"><span class="ta">🎁</span><span class="tt">PDF→사진<br>아이러브PDF</span></button>
+<button type="button" class="totop" id="totop" aria-label="맨 위로 가기"><span class="ta">⬆</span><span class="tt">맨 위로</span></button>
+<script>
+{
+const SONGS=[
+ ["Unchained Melody","The Righteous Brothers","영화 사랑과 영혼"],
+ ["My Heart Will Go On","Celine Dion","영화 타이타닉"],
+ ["Moon River","Audrey Hepburn","영화 티파니에서 아침을"],
+ ["The Sound of Silence","Simon & Garfunkel","영화 졸업"],
+ ["Love Me Tender","Elvis Presley",""],
+ ["Yesterday","The Beatles",""],
+ ["Top of the World","Carpenters",""],
+ ["Let It Be","The Beatles",""],
+ ["사랑으로","해바라기",""],
+ ["만남","노사연",""],
+ ["바람이 불어오는 곳","김광석",""],
+ ["개똥벌레","신형원",""],
+ ["칠갑산","주병선","고향 어머니 생각"],
+ ["님과 함께","남진",""],
+ ["동백 아가씨","이미자",""],
+ ["고향의 봄","동요","어린 시절 고향"]
+];
+const STY=[
+ ["⭐ 몽환적인 수채화","물감이 번지고 겹치는 선명하고 생기 있는 몽환적인 수채화, 가장자리가 부드럽게 퍼지는 종이 질감","예시 영상과 같은 스타일. 사랑·그리움 노래에 가장 잘 어울려요."],
+ ["⭐ 따뜻한 파스텔 수채화","밝고 부드러운 파스텔 톤 수채화, 맑은 물감 번짐과 넓은 여백","밝고 포근한 노래, 감사·가족 노래에 좋아요."],
+ ["⭐ 빛바랜 추억 사진 수채화","오래된 사진처럼 빛바랜 세피아 톤 수채화, 낡은 종이 질감과 은은한 얼룩","7080 추억, 옛 노래, 고향 노래에 좋아요."],
+ ["⭐ 노을빛 감성 수채화","해 질 녘 주황·분홍 빛이 번지는 감성 수채화, 역광과 긴 그림자","이별·회상 장면이 많은 노래에 좋아요."],
+ ["⭐ 수묵 담채 (한국화)","먹물 번짐에 옅은 색을 더한 한국 수묵 담채화, 여백이 많은 동양화 구도","트로트, 고향, 산과 강이 나오는 노래에 잘 어울려요."],
+ ["부드러운 유화","붓 터치가 살아 있는 부드러운 유화, 깊고 따뜻한 색","영화 주제가처럼 웅장한 노래에 좋아요."],
+ ["인상파 풍 유화","빛과 색이 점처럼 흩어지는 인상파 화풍 유화, 반짝이는 햇살","정원·바다·봄날 풍경 노래에 좋아요."],
+ ["색연필 그림","부드러운 색연필로 그린 따뜻한 그림, 손그림 질감","잔잔하고 소박한 노래에 좋아요."],
+ ["연필 스케치 + 옅은 채색","연필 스케치 선 위에 옅은 수채 물감을 살짝 칠한 그림","담담하고 차분한 노래에 좋아요."],
+ ["파스텔(분필) 그림","소프트 파스텔로 문지른 듯한 부드러운 그림, 포근한 가루 질감","꿈·추억을 노래하는 곡에 좋아요."],
+ ["동화책 그림","따뜻한 그림책 삽화 스타일, 둥근 선과 밝은 색","동요, 가족 노래, 아이와 함께 보는 영상에 좋아요."],
+ ["애니메이션 영화 배경풍","맑은 하늘과 뭉게구름이 있는 손그림 애니메이션 배경 스타일, 선명한 색","밝고 희망찬 노래에 좋아요."],
+ ["레트로 7080 일러스트","1970~80년대 옛날 영화 포스터 같은 레트로 일러스트, 바랜 색과 굵은 선","7080 가요, 디스코, 청춘 노래에 좋아요."],
+ ["목판화 느낌","나무 판화로 찍은 듯한 굵은 선과 단순한 색면","힘 있고 서정적인 노래에 좋아요."],
+ ["종이 공예 (페이퍼 컷)","여러 겹의 색종이를 오려 붙인 입체 종이 공예 장면","귀엽고 독특한 느낌을 주고 싶을 때 좋아요."],
+ ["별빛 밤하늘 판타지","별과 은하수가 빛나는 환상적인 밤하늘 그림, 반짝이는 빛 입자","영원한 사랑, 하늘나라, 꿈을 노래하는 곡에 좋아요."],
+ ["흑백 + 한 가지 색 포인트","흑백 그림에 빨간색 한 가지만 강조한 영화 같은 장면","강렬하고 인상적인 영상을 만들고 싶을 때 좋아요."]
+];
+const PAL=[
+ ["⭐ 노래 분위기에 맞게","노래 분위기에 어울리는 색","잘 모르겠으면 이것을 고르세요."],
+ ["⭐ 보라·하늘색 몽환","밝은 연보라와 하늘색, 은은한 금빛이 섞인 맑은 색","예시 영상과 같은 색감이에요."],
+ ["⭐ 노을 주황·분홍","주황색과 분홍색 노을빛","따뜻하고 애틋한 느낌."],
+ ["봄 분홍·연두","벚꽃 분홍과 새싹 연두","설렘, 만남, 봄 노래."],
+ ["여름 바다 파랑","맑은 하늘색과 바다 파랑","시원하고 밝은 노래."],
+ ["가을 갈색·주황","단풍 주황과 낙엽 갈색","그리움, 회상 노래."],
+ ["겨울 하늘색·흰색","차가운 하늘색과 눈 같은 흰색","잔잔하고 쓸쓸한 노래."],
+ ["세피아 (빛바랜 갈색)","빛바랜 사진 같은 세피아 갈색","옛 추억, 부모님 생각 노래."]
+];
+const CHR=[
+ ["⭐ 배경과 같은 화풍의 인물","배경과 같은 화풍으로 그린 자연스러운 인물","그림 전체가 하나처럼 어우러져요."],
+ ["⭐ 실루엣 (뒷모습·그림자)","얼굴이 잘 보이지 않는 뒷모습이나 실루엣 인물","얼굴이 어색하게 나올 걱정이 없고 감성이 깊어져요."],
+ ["⭐ 손과 소품 클로즈업","얼굴 대신 맞잡은 손, 편지, 사진첩 같은 소품을 가까이 그림","애틋한 장면을 섬세하게 보여줘요."],
+ ["⭐ 투명하게 빛나는 영혼","빛으로 반짝이며 반투명하게 비치는 인물","하늘나라·영원한 사랑을 노래하는 곡에 잘 맞아요."],
+ ["사실적인 인물화","실제 사람처럼 사실적으로 그린 인물 (실제 배우나 유명인 얼굴은 아님)","진지하고 드라마 같은 느낌."],
+ ["따뜻한 만화 캐릭터","둥근 얼굴의 친근한 만화 캐릭터","밝고 귀여운 느낌. 전 연령에 좋아요."],
+ ["웹툰 스타일","깔끔한 선과 색의 한국 웹툰 스타일 인물","젊은 감각의 영상."],
+ ["동화 속 인물","그림책에 나오는 부드럽고 귀여운 인물","동요·가족 노래에 좋아요."],
+ ["레트로 7080 패션 인물","1970~80년대 옷차림과 머리 모양의 인물","그 시절 추억을 살려줘요."],
+ ["한복 입은 인물","단아한 한복을 입은 인물","트로트·고향·명절 노래에 좋아요."],
+ ["사람 없이 풍경·사물만","사람은 그리지 않고 풍경과 사물만으로 표현","인물 걱정 없이 가장 쉽게 만들 수 있어요."]
+];
+const COMBOS=[["💜 애틋한 사랑 노래",0,1,1],["🌅 그리움·이별 노래",3,2,1],["🏡 고향·옛 추억 노래",2,7,8],["🌸 밝은 봄날 노래",1,3,5],["🎶 트로트·한국 정서",4,0,9]];
+const $=id=>document.getElementById(id);
+let TT;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(TT);TT=setTimeout(()=>e.classList.remove("show"),2600)}
+const fill=(id,arr)=>{$(id).innerHTML=arr.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")};
+fill("style",STY);fill("pal",PAL);fill("chr",CHR);
+const HINT={style:STY,pal:PAL,chr:CHR};
+function hints(){for(const k in HINT){const x=HINT[k][+$(k).value]||HINT[k][0];$("h_"+k).textContent=x[2]}}
+const SW_STY=[
+ "radial-gradient(45% 55% at 30% 35%,#c9b3ff,transparent 70%),radial-gradient(40% 50% at 75% 60%,#ffe39a,transparent 70%),radial-gradient(50% 60% at 60% 20%,#a8ccff,transparent 70%),#e9e2ff",
+ "radial-gradient(45% 55% at 25% 40%,#ffc4dd,transparent 70%),radial-gradient(45% 55% at 75% 55%,#b8f0dc,transparent 70%),radial-gradient(40% 50% at 55% 15%,#d9c8ff,transparent 70%),#fff6fb",
+ "radial-gradient(60% 60% at 40% 40%,#f1dcb4,transparent 75%),radial-gradient(30% 30% at 75% 70%,#b48a5a88,transparent 70%),#c9a676",
+ "linear-gradient(180deg,#6b3fa0 0%,#ff5f8f 45%,#ff9a5a 70%,#ffd27a 100%)",
+ "radial-gradient(35% 45% at 30% 60%,#222c,transparent 70%),radial-gradient(25% 35% at 70% 40%,#4448,transparent 70%),radial-gradient(15% 15% at 80% 80%,#e35d5d,transparent 70%),#f4efe4",
+ "linear-gradient(135deg,#8b3a1e,#e0a43a 45%,#2d5a3d)",
+ "radial-gradient(circle at 20% 30%,#f9d56e 6%,transparent 7%) 0 0/18px 18px,radial-gradient(circle at 60% 70%,#e88fb0 6%,transparent 7%) 0 0/14px 14px,linear-gradient(#7ec8e3,#b5e3c9)",
+ "repeating-linear-gradient(45deg,#ff9ebb 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,#8fd3ff 0 2px,transparent 2px 8px),#fff4d6",
+ "repeating-linear-gradient(30deg,#5559 0 1px,transparent 1px 9px),radial-gradient(50% 50% at 50% 55%,#bfe3ff,transparent 75%),#fbfbf7",
+ "radial-gradient(50% 60% at 30% 40%,#f7c6d9,transparent 75%),radial-gradient(50% 60% at 70% 60%,#c3d9f7,transparent 75%),#fde9d9",
+ "radial-gradient(circle at 25% 70%,#ef476f 18%,transparent 19%),radial-gradient(circle at 70% 35%,#ffd166 20%,transparent 21%),linear-gradient(#8ee3d0,#06d6a0)",
+ "radial-gradient(30% 22% at 35% 40%,#fff,transparent 70%),radial-gradient(25% 18% at 65% 55%,#fff,transparent 70%),linear-gradient(#2f9be0,#bfe9ff)",
+ "repeating-linear-gradient(0deg,#f4a259 0 10px,#bc4b51 10px 20px,#5b8e7d 20px 30px,#f4e285 30px 40px)",
+ "linear-gradient(135deg,#ae2012 0 30%,#e9d8a6 30% 55%,#001219 55% 62%,#e9d8a6 62%)",
+ "radial-gradient(70% 40% at 50% 110%,#ff8fab 98%,transparent),radial-gradient(70% 40% at 50% 85%,#ffb3c6 98%,transparent),radial-gradient(70% 40% at 50% 60%,#ffe5ec 98%,transparent),#cdb4db",
+ "radial-gradient(circle at 20% 30%,#fff 1.5px,transparent 2px) 0 0/22px 22px,radial-gradient(circle at 70% 60%,#ffe9a8 1.5px,transparent 2px) 0 0/30px 30px,radial-gradient(60% 40% at 60% 50%,#7a4cc9aa,transparent),#0b1d51",
+ "radial-gradient(circle at 65% 45%,#e02424 16%,transparent 17%),linear-gradient(135deg,#eee,#555 60%,#111)"];
+const SW_PAL=["conic-gradient(#b79cff,#ff8fab,#ffd166,#7ee0c3,#6fa8ff,#b79cff)","linear-gradient(135deg,#b9a6ff,#cfe3ff,#f0e0ff,#ffe39a)","linear-gradient(135deg,#ff6a3d,#ff8fab,#ffc38a)","linear-gradient(135deg,#ffb3cf,#ffe0ec,#c8f08f)","linear-gradient(135deg,#0077b6,#48cae4,#caf0f8)","linear-gradient(135deg,#7f4f24,#d4793a,#f4b860)","linear-gradient(135deg,#a8dcff,#e8f6ff,#ffffff)","linear-gradient(135deg,#704214,#b08a5b,#ecd9b9)"];
+const IC_CHR=[["🎨","linear-gradient(135deg,#c7a6ff,#ff9ac1)"],["🌑","linear-gradient(135deg,#ff9a5a,#6b3fa0)"],["🤝","linear-gradient(135deg,#ffd27a,#ff8fab)"],["✨","linear-gradient(135deg,#a8e6ff,#d9c8ff)"],["🧑","linear-gradient(135deg,#f6c58f,#d98c5f)"],["😊","linear-gradient(135deg,#ffe066,#ffa94d)"],["🖊️","linear-gradient(135deg,#74c0fc,#b197fc)"],["🧸","linear-gradient(135deg,#ffc9de,#ffe8a3)"],["🕺","linear-gradient(135deg,#f4a259,#bc4b51)"],["🪭","linear-gradient(135deg,#ff8787,#ffd8a8)"],["🏞️","linear-gradient(135deg,#69db7c,#4dabf7)"]];
+const IC_OPT={sublang:[["Aa","#4dabf7,#9775fa"],["A가","#ff8fab,#b197fc"],["가","#ffa94d,#ff6b6b"]],count:[["🤖","#ff4f8b,#b44cff"],["8","#ff8fab,#ffc38a"],["10","#b197fc,#74c0fc"],["15","#38d9a9,#74c0fc"],["22","#ffd43b,#ff922b"]],who:[["🎶","#c7a6ff,#ff9ac1"],["👫","#ffa94d,#ff6b6b"],["💑","#ff8fab,#b197fc"],["⏳","#4dabf7,#63e6be"]],mood:[["💜","#b197fc,#e599f7"],["🧡","#ffa94d,#ffd43b"],["🌞","#ffd43b,#69db7c"],["🌙","#74c0fc,#9775fa"]]};
+function picker(id,items,small){
+ const sel=$(id),box=document.createElement("div");box.className="pick"+(small?" sm":"");box.id="pk_"+id;sel.after(box);sel.classList.add("hid");
+ box.innerHTML=items.map(it=>`<button type="button" class="pt" data-v="${it.v}"><span class="sw" style="background:${it.bg}">${it.ic||""}</span><span class="nm">${it.t}</span>${it.star?'<span class="star">추천</span>':""}<span class="ck">✓</span></button>`).join("");
+ box.addEventListener("click",e=>{const b=e.target.closest(".pt");if(!b)return;sel.value=b.dataset.v;sel.dispatchEvent(new Event("change"));sync();$("combos").querySelectorAll("button").forEach(x=>x.classList.remove("on"));toast("✓ "+b.querySelector(".nm").textContent+" 를 골랐어요")});
+}
+function sync(){document.querySelectorAll(".pick").forEach(b=>{const v=$(b.id.slice(3)).value;b.querySelectorAll(".pt").forEach(x=>x.classList.toggle("on",x.dataset.v===v))})}
+const lab=x=>x.replace("⭐ ","");
+picker("style",STY.map((x,i)=>({v:String(i),t:lab(x[0]),star:x[0].startsWith("⭐"),bg:SW_STY[i]})));
+picker("pal",PAL.map((x,i)=>({v:String(i),t:lab(x[0]),star:x[0].startsWith("⭐"),bg:SW_PAL[i]})));
+picker("chr",CHR.map((x,i)=>({v:String(i),t:lab(x[0]),star:x[0].startsWith("⭐"),bg:IC_CHR[i][1],ic:IC_CHR[i][0]})));
+["sublang","count","who","mood"].forEach(id=>picker(id,[...$(id).options].map((o,i)=>({v:o.value,t:o.textContent,bg:`linear-gradient(135deg,${IC_OPT[id][i][1]})`,ic:IC_OPT[id][i][0]})),true));
+$("combos").innerHTML=COMBOS.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join("");
+$("combos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=COMBOS[b.dataset.i];$("style").value=c[1];$("pal").value=c[2];$("chr").value=c[3];hints();sync();save();
+ $("combos").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("#pk_style .pt.on,#pk_pal .pt.on,#pk_chr .pt.on").forEach(x=>{x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")});
+ toast(`✓ ${lab(STY[c[1]][0])} · ${lab(PAL[c[2]][0])} · ${lab(CHR[c[3]][0])} 로 골랐어요`)});
+const F=["title","singer","memo","lyr","sublang","count","style","pal","chr","who","mood","name","date","msg"];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const chips=$("chips");
+const CC=["#ff6b9d,#c86bff","#ff9a5a,#ff5f8f","#5ab0ff,#8b6bff","#2ec4b6,#3a86ff","#ffb703,#fb5607","#9b5de5,#f15bb5","#00bbf9,#00a896","#f15bb5,#f8961e","#ef476f,#ffb703","#06d6a0,#118ab2","#8338ec,#3a86ff","#ff006e,#fb5607","#43aa8b,#4d908e","#f3722c,#f8961e","#d00000,#ff7b9c","#4cc9f0,#7209b7"];
+chips.innerHTML=SONGS.map((s,i)=>`<button type="button" class="chip" style="--g:linear-gradient(135deg,${CC[i%CC.length]})" data-i="${i}">${s[0]}<small>${s[1]}</small></button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const s=SONGS[b.dataset.i];$("title").value=s[0];$("singer").value=s[1];$("memo").value=s[2];mark();save();toast("🎵 '"+s[0]+"' 노래를 골랐어요. 아래 칸에 자동으로 들어갔어요")});
+function mark(){const t=$("title").value.trim();chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",SONGS[c.dataset.i][0]===t))}
+function isForeign(L){const t=L.join("");const ko=(t.match(/[가-힣]/g)||[]).length,la=(t.match(/[A-Za-z]/g)||[]).length;return la>ko}
+function chunk(L,S){S=Math.max(1,Math.min(S,L.length));const out=[],b=Math.floor(L.length/S),x=L.length%S;let k=0;for(let i=0;i<S;i++){const m=b+(i<x?1:0);out.push(L.slice(k,k+m));k+=m}return out}
+function lyBlocks(){return $("lyr").value.split(/\r?\n\s*\r?\n/).map(b=>b.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)).filter(b=>b.length)}
+function autoChunks(){
+ const B=lyBlocks(),out=[];
+ B.forEach(b=>{for(let i=0;i<b.length;i+=2)out.push(b.slice(i,i+2))});
+ if(out.length>21)return chunk(B.flat(),21);
+ return out}
+function sceneChunks(){const L=lyLines();if(!L.length)return[];return $("count").value==="auto"?autoChunks():chunk(L,+$("count").value-1)}
+function lyLines(){return $("lyr").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)}
+let hadLy=null;
+function lyAuto(){const on=lyLines().length>0;if(hadLy===false&&on&&$("count").value!=="auto"){$("count").value="auto";sync();save();toast("🤖 가사를 넣어서 장 수를 '자동'으로 바꿨어요")}hadLy=on}
+function lyStat(){const L=lyLines(),s=$("lystat"),on=L.length>0,fo=on&&isForeign(L);
+ const au=$("count").value==="auto",C=on?sceneChunks():[],S=C.length,per=on?(L.length/S):0,nb=on?lyBlocks().length:0;
+ s.textContent=on?`${au?`🤖 자동 분석: 절(단락) ${nb}개 · `:""}가사 ${L.length}줄 → 표지 1장 + 장면 ${S}개 = 총 ${S+1}장 (장면당 약 ${per<1.5?1:Math.round(per)}줄)${fo?" · 🌏 외국곡 가사":""}`:(au?"🤖 자동: 가사를 넣으면 장 수가 자동으로 정해져요 (가사가 없으면 10장)":"가사가 비어 있어요 · 새 문구로 만들어요");
+ s.classList.toggle("on",on);$("cnthelp").hidden=!on;$("slwrap").hidden=!fo}
+function save(){const o={};F.forEach(k=>o[k]=$(k).value);store.set("svg_form",o)}
+function load(){const o=store.get("svg_form");if(o)F.forEach(k=>{if(o[k]!=null)$(k).value=o[k];if($(k).tagName==="SELECT"&&$(k).selectedIndex<0)$(k).selectedIndex=0});mark();hints();sync();lyStat();hadLy=lyLines().length>0}
+F.forEach(k=>$(k).addEventListener("input",()=>{if(k==="lyr")lyAuto();save();mark();hints();lyStat()}));
+F.forEach(k=>$(k).addEventListener("change",()=>{save();hints();lyStat()}));
+
+let NURL="";
+$("prompts").addEventListener("click",async e=>{
+ if(!e.target.closest("#ndl")||!NURL)return;const b=$("ndl");
+ const bin=atob(NURL.split(",")[1]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const blob=new Blob([arr],{type:"image/png"});let done=false;
+ try{const d=window.claude&&await window.claude.use("downloads");if(d){await d.save({filename:"00_영상공유안내.png",data:blob});done=true}}catch(err){}
+ if(!done){try{const a=document.createElement("a");a.href=NURL;a.download="00_영상공유안내.png";document.body.appendChild(a);a.click();a.remove();done=true}catch(err){}}
+ b.textContent=done?"저장했어요 ✓":"그림을 길게 눌러 저장하세요";setTimeout(()=>b.textContent="그림 저장하기",3000);
+});
+async function drawNotice(v){
+ try{await Promise.all([document.fonts.load('110px Jua'),document.fonts.load('900 60px "Noto Sans KR"'),document.fonts.load('700 52px "Noto Sans KR"')])}catch(e){}
+ const W=1920,H=1080,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#d9c9ff");g.addColorStop(.5,"#c4e2ff");g.addColorStop(1,"#ffd3e2");x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<160;i++){x.fillStyle=i%3?"rgba(255,255,255,.7)":"rgba(255,215,120,.6)";x.beginPath();x.arc((i*733)%W,(i*397)%H,1+(i%3),0,7);x.fill()}
+ const gold=x.createLinearGradient(0,0,W,0);gold.addColorStop(0,"#d9a521");gold.addColorStop(.45,"#b07d12");gold.addColorStop(.6,"#e6b938");gold.addColorStop(1,"#a8700c");
+ x.strokeStyle=gold;x.lineWidth=10;x.beginPath();x.roundRect(50,50,W-100,H-100,40);x.stroke();
+ x.lineWidth=3;x.beginPath();x.roundRect(72,72,W-144,H-144,30);x.stroke();
+ x.fillStyle="rgba(255,255,255,.62)";x.beginPath();x.roundRect(150,120,W-300,H-220,36);x.fill();
+ x.textAlign="center";x.textBaseline="middle";
+ x.font='90px sans-serif';x.fillText("📢",W/2,190);
+ x.fillStyle="#8a1a5c";x.font='120px Jua, "Noto Sans KR", sans-serif';x.fillText("꼭 읽어 주세요",W/2,330);
+ const L=[["이 영상은 수업 이해를 돕기 위한","#1b1f5e"],["제작 과정 참고용입니다.","#1b1f5e"],["저작권에 위배될 수 있으니","#1b1f5e"],["우리 수업 단톡방 안에서만 봐 주세요.","#c2185b"],["유튜브나 다른 외부로 유출하지 마세요.","#d1340f"]];
+ x.shadowColor="rgba(255,255,255,.9)";x.shadowBlur=6;
+ L.forEach((l,i)=>{x.fillStyle=l[1];x.font=(i>2?'900 66px':'700 60px')+' "Noto Sans KR", sans-serif';x.fillText(l[0],W/2,470+i*92+(i>2?16:0))});
+ x.shadowBlur=0;x.fillStyle="#4a3a7a";x.font='500 40px "Noto Sans KR", sans-serif';
+ x.fillText("감사합니다 🙏"+(v.title?"   ·   "+v.title:""),W/2,945);
+ const url=c.toDataURL("image/png");$("nimg").src=url;NURL=url;
+}
+function today(){const d=new Date();return `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,"0")}. ${String(d.getDate()).padStart(2,"0")}`}
+function who(v,c){
+ const ch=CHR[+c]||CHR[0];
+ if(+c===CHR.length-1)return "사람은 그리지 말고 풍경과 사물만으로 표현해 주세요.";
+ const age=v==="kr"?"50~60대로 보이는 한국인 남녀(너무 나이 들어 보이지 않게)":v==="young"?"20~30대의 젊은 연인":v==="both"?"젊은 시절 모습과 지금의 50~60대 모습이 장면에 따라 함께 나오는 한국인 남녀":"노래 분위기에 어울리는 인물";
+ return `등장인물: ${age}, ${ch[1]}. 실제 배우나 유명인의 얼굴은 그리지 마세요.`}
+
+function build(){
+ const v={};F.forEach(k=>v[k]=$(k).value.trim());
+ const SN=(STY[+v.style]||STY[0])[0].replace("⭐ ","").replace(/\s*\(.*\)/,""), ST=(STY[+v.style]||STY[0])[1], PL=(PAL[+v.pal]||PAL[0])[1];
+ if(!v.title){$("title").focus();$("prompts").innerHTML='<div class="empty">노래 제목을 먼저 써 주세요.</div>';return}
+ const LY=lyLines(), FO=LY.length>0&&isForeign(LY), SL=FO?v.sublang:"orig", LYC=sceneChunks();
+ const n=LY.length?LYC.length+1:(v.count==="auto"?10:+v.count), scenes=n-1, T=n+1;
+ const song=`'${v.title}'${v.singer?` (${v.singer})`:""}${v.memo?`, ${v.memo}`:""}`;
+ const date=v.date||today(), name=v.name||"이름", msg=v.msg||"추억을 담아";
+ const P=[
+ ["가","장면 문구 만들기","<b>제미나이</b>에 붙여 넣기 (제미나이 노트북에 바로 넣지 않아요!)",
+`노래 ${song}의 분위기를 ${scenes}개 장면의 짧은 이야기로 만들어 주세요.
+
+[조건]
+- 노래 가사는 한 줄도 쓰지 말고, 분위기만 새로운 글로 표현해 주세요.
+- 이야기 흐름: 만남 → 행복한 시간 → 이별이나 시련 → 그리움 → 위로와 희망
+- 문구 분위기: ${v.mood}
+- 장면마다 아래 형식으로 번호를 붙여 써 주세요.
+
+장면 1
+그림: (화면에 그릴 모습을 한 줄로)
+문구: (화면 아래에 들어갈 두 줄, 한 줄에 20자 이내)
+배경색: (이 장면의 내용과 감정에 어울리는 선명하고 생기 있는 색 이름 하나, 예: 설레는 만남은 산호빛 분홍, 바다 여행은 선명한 터콰이즈)
+
+맨 위에는 영상 제목 한 줄과 부제목 한 줄도 함께 써 주세요.
+
+[절대 준수 규칙 — 장면 수 누락 금지]
+1. 반드시 '장면 1'부터 '장면 ${scenes}'까지 정확히 ${scenes}개 장면을 모두 써 주세요. 더 적거나 더 많으면 안 됩니다.
+2. 두 장면을 하나로 합치거나, 요약하거나, 중간 장면을 건너뛰지 마세요.
+3. 모든 장면에 '그림:', '문구:', '배경색:'을 빠짐없이 쓰고, 문구는 반드시 두 줄로 써 주세요.
+   배경색은 장면 주제에 맞게 고르되 장면마다 서로 다른 색으로 하고, 선명하고 생기 있는 중간 톤만 쓰세요. 물 빠진 연한 파스텔색도 금지입니다. 미색(아이보리·크림)·회색·베이지·칙칙한 갈색·검은색 같은 탁한 색은 금지입니다.
+4. 다 쓴 뒤 장면 1부터 장면 ${scenes}까지 빠진 번호가 없는지 스스로 한 번 더 확인하고, 맨 끝에 "총 ${scenes}개 장면 확인 완료"라고 적어 주세요.
+
+[답의 맨 마지막에 꼭 붙여 쓸 글]
+"총 ${scenes}개 장면 확인 완료" 다음 줄에, 아래 글을 한 글자도 바꾸지 말고 그대로 붙여 써 주세요.
+
+[슬라이드 제작 지침]
+첫째 장은 아래 '꼭 읽어 주세요' 안내 슬라이드, 둘째 장은 소스의 제목/부제목으로 만든 표지(썸네일) 슬라이드로 하고, 이어서 '장면 1'부터 '장면 ${scenes}'까지 총 ${scenes}장의 장면 슬라이드를 빠짐없이 만들어 주세요(모두 ${T}장). 장면을 합치거나 건너뛰거나 요약하지 말고 각 장면을 1장씩 독립된 슬라이드로 구성하세요. 각 슬라이드는 '그림' 설명에 어울리는 ${SN} 일러스트를 배경으로 채우고(너무 어둡지도 너무 연하지도 않은, 선명하고 생기 있는 수채화 색으로. 슬픈 장면도 검게 덮지 말고, 물 빠진 연한 파스텔로 흐리게 칠하지도 말고, 각 장면의 배경색은 소스의 '배경색:'에 적힌 색으로 장면 주제에 맞게 장마다 다르게, 선명한 중간 톤으로 하고 미색·회색·베이지 같은 탁한 색은 쓰지 않게), 자막은 화면 중앙이 아닌 맨 아래쪽(아래 15% 이내)에, 해당 장면의 '문구' 두 줄을 그대로 아주 굵은 글씨로 넣어 주세요. 자막은 화면 높이의 약 6% 크기의 가장 두꺼운 고딕체로, 순백색 글자(둘째 줄은 밝은 노란색도 좋음)에 검은 두꺼운 테두리와 진한 그림자를 넣고, 뒤에는 그 장면 배경색과 같은 계열의 짙은 색 띠(약 75% 불투명)를 깔아 주세요. 흰색·연한 띠는 쓰지 마세요. 회색·베이지·반투명 글자는 쓰지 마세요. '장면 1', '그림:', '가사:', '문구:', '배경색:' 같은 라벨은 화면에 표시하지 마세요. 자막 글자는 깨지거나 뭉개지지 않게 또렷한 한글로 정확히 쓰고, 자막 외에는 기호·영어·설명 글·번호·로고 등 아무것도 넣지 말고 오직 자막만 보이게 해 주세요.
+
+[1장 '꼭 읽어 주세요' 안내 문구] (바탕은 검은색이 아닌 연보라·하늘색·연분홍의 부드러운 밝은 색, 글자는 진한 자주·남색의 아주 굵은 글씨)
+꼭 읽어 주세요
+이 영상은 수업 이해를 돕기 위한 제작 과정 참고용입니다.
+저작권에 위배될 수 있으니 우리 수업 단톡방 안에서만 봐 주세요.
+유튜브나 다른 외부로 유출하지 마세요.`],
+ ["나","슬라이드 만들기","제미나이 노트북 › 스튜디오 › 슬라이드 자료 › <b>연필(맞춤설정) 칸</b>에 붙여 넣기",
+`모두 ${T}장의 슬라이드를 한국어로 만들어 주세요. (1장 '꼭 읽어 주세요' 안내 + 2장 표지(썸네일) + 장면 ${scenes}장)
+
+[절대 준수 규칙 — 장 수 및 장면 누락 금지]
+1. 소스 텍스트에 있는 '장면 1'부터 '장면 ${scenes}'까지 단 한 장면도 빠뜨리거나 합치거나 생략하지 말고, 반드시 총 ${scenes}장의 장면 슬라이드(안내·표지 포함 시 총 ${T}장)로 만들어 주세요.
+2. 여러 장면을 한 슬라이드에 묶는 요약이나 축약을 절대 하지 마세요. 장면 번호 순서(1 → 2 → 3 → ... → ${scenes})대로 각 장면을 1장씩 독립된 슬라이드로 배치하세요.
+3. 각 슬라이드의 시각 연출은 해당 장면의 '그림' 내용을 충실히 반영하되, 화면 맨 아래 자막 영역(중앙 아님)에는 해당 장면의 '문구' 두 줄을 원문 그대로 빠짐없이, 크고 아주 굵게, 배경과 확실히 대비되는 색으로 넣어 주세요.
+4. '장면 1', '장면 2', '그림:', '문구:', '배경색:' 같은 안내용 꼬리표나 번호 라벨은 화면에 출력하지 말고, 순수 일러스트와 자막만 깔끔하게 구성해 주세요.
+5. 생성을 마친 뒤에는 장면 1부터 장면 ${scenes}까지 누락된 장면이 없는지 스스로 한 번 더 확인하고 출력해 주세요.
+
+[슬라이드 구성]
+- 1장: '꼭 읽어 주세요' 안내 슬라이드. 그림은 넣지 마세요.
+  · 바탕: 검은색·짙은 남색 같은 어두운 색은 절대 쓰지 말고, 연보라·하늘색·연분홍이 부드럽게 섞인 밝고 따뜻한 수채화 바탕으로 하세요. 가운데에 흰색 반투명 둥근 상자를 깔아 주세요.
+  · 글자: 큰 제목 "꼭 읽어 주세요"는 진한 자주색, 아래 세 문장은 진한 남색의 아주 굵은 고딕체로 크게 쓰고, 둘째·셋째 문장은 진한 빨강·진한 자주로 강조해 주세요. 세 문장은 한 글자도 바꾸지 말고 또렷하게 넣어 주세요.
+  · 이 영상은 수업 이해를 돕기 위한 제작 과정 참고용입니다.
+  · 저작권에 위배될 수 있으니 우리 수업 단톡방 안에서만 봐 주세요.
+  · 유튜브나 다른 외부로 유출하지 마세요.
+- 2장: 표지(썸네일) 슬라이드. 이 표지만 예외로 제목 자막을 화면 '상단'에 넣어 주세요. 소스 맨 위의 영상 제목을 화면 위쪽에 아주 크고 굵게 쓰고, 글자색은 배경과 가장 강하게 대비되는 '왕대비' 색(예: 진한 배경엔 노랑·흰색, 밝은 배경엔 진한 남색·자주)으로 하고 굵은 테두리(외곽선)를 둘러 멀리서도 또렷하게 보이게 해 주세요. 부제목은 제목 바로 아래에 조금 작게 넣고, 노래의 대표 장면 그림으로 배경을 채워 유튜브 썸네일처럼 눈에 띄게 만들어 주세요. 표지 자막도 깨지거나 틀린 글자 없이 정확하게 써 주세요.
+- 3장부터 ${T}장까지: 소스의 장면 1부터 순서대로 한 장에 한 장면씩.
+- 그림 스타일: ${ST}
+- 전체 색감 분위기: ${PL} (단, 배경색은 아래 [장면별 배경색]처럼 장마다 다르게)
+- 모든 장면은 그림이 화면 전체를 가득 채우게 해 주세요.
+- 소스의 '문구' 두 줄만 자막으로 넣고, 아래 [자막 규칙]을 꼭 지켜 주세요.
+- 글머리표, 표, 작은 설명 글씨, 페이지 번호는 넣지 마세요.
+- ${who(v.who,v.chr)}
+- 그림 스타일(화풍)은 모든 장을 똑같이 맞추고, 배경색은 장면마다 다르게 해 주세요.
+
+[장면별 배경색 — 주제에 맞게, 장마다 다르게]
+- 각 장면의 배경 주된 색은 소스에 적힌 그 장면의 '배경색:'을 따르세요. 장면의 주제와 감정에 어울리는 색입니다.
+- 소스에 배경색이 없으면 장면 내용에 맞게 직접 고르세요. (예: 설레는 만남 → 산호빛 분홍, 행복한 시간 → 선명한 주황·해바라기 노랑, 바다·여행 → 선명한 하늘색·터콰이즈, 이별·시련 → 보라·자주, 그리움 → 수국 파랑·라일락 보라, 위로·희망 → 에메랄드 민트·초록, 하늘나라·영원 → 금빛과 코발트 하늘색)
+- 장면마다 서로 다른 색이 되게 하세요.
+- 배경색이 한눈에 돋보이게, 선명하고 생기 있는 중간 톤(채도 높게)으로 칠하세요. 너무 어두운 색도, 물 빠진 연한 파스텔색도 아닙니다. 화면을 봤을 때 '이 장면은 분홍', '이 장면은 파랑'이 바로 느껴져야 합니다.
+- 미색(아이보리·크림), 회색, 베이지, 칙칙한 갈색, 탁하거나 흐린 색, 흰색에 가까운 연한 색, 검은색 배경은 절대 쓰지 마세요.
+- 바로 앞 장과 같은 색 배경이 이어지지 않게 하세요.
+
+[자막 규칙 — 위치·굵기·색]
+- 위치: 자막은 반드시 화면 맨 아래쪽(아래에서 15% 이내 높이)에 가운데 정렬로 넣으세요. 화면 중앙이나 위쪽에는 절대 넣지 마세요.
+- 굵기: 가장 두꺼운 고딕체(Black·ExtraBold 굵기)로 쓰세요. 얇은 글씨는 절대 안 됩니다.
+- 크기: 글자 높이가 화면 높이의 약 6%가 되도록 쓰세요. 너무 크지 않게, 그러나 강의실 뒤에서도 읽히게 하세요.
+- 색: 글자는 순수한 흰색(#FFFFFF)으로 하고, 둘째 줄은 밝은 노란색(#FFE14D)으로 강조해도 좋습니다. 모든 글자에 검은색 두꺼운 테두리(외곽선)와 진한 그림자를 넣어 또렷하게 하세요.
+- 띠: 자막 뒤에 띠(약 75% 불투명)를 화면 가로 전체로 깔되, 무조건 검은색으로 하지 말고 그 장면 배경색과 같은 계열의 짙은 색으로 하세요.
+  · 분홍 배경 → 짙은 자주 띠 / 파랑·하늘 배경 → 짙은 남색 띠 / 보라 배경 → 짙은 보라 띠 / 주황·노랑 배경 → 짙은 적갈색 띠 / 초록·민트 배경 → 짙은 초록 띠
+  · 흰색 띠, 연한 띠, 너무 투명한 띠는 쓰지 마세요. 글자가 배경에 묻힙니다.
+  · 회색, 베이지, 남색 얇은 글씨처럼 띠에 묻히는 글자색은 절대 쓰지 마세요.
+- 자막이 그림의 주요 인물이나 사물을 가리지 않도록, 그림의 중심은 화면 위쪽에 배치하세요.
+
+[밝기·선명도 규칙 — 너무 어둡지도, 너무 연하지도 않게]
+- 모든 슬라이드는 선명하고 생기 있는 중간 톤의 수채화로 그려 주세요. 색이 또렷하게 살아 있어야 합니다.
+- 검은색, 짙은 회색으로 화면 전체를 덮지 마세요. 슬픈 장면, 폭풍, 밤, 바다 장면도 어둡게 덮지 말고 그 장면의 배경색이 선명하게 보이게 하세요.
+- 반대로 흰 종이가 다 비칠 만큼 물 빠진 연한 파스텔로 흐리게 칠하지도 마세요.
+- 하늘과 물, 배경 전체에 그 장면의 배경색이 넓고 진하게 번지게 칠해 주세요.
+
+[자막 깨짐 방지 · 오직 자막만]
+- 자막은 소스의 '문구'를 한 글자도 바꾸지 말고 맞춤법 그대로 정확히 쓰세요.
+- 글자가 깨지거나, 뭉개지거나, 이상한 글자·외계어처럼 보이지 않게 또렷한 한글 고딕체로 쓰세요.
+- 장면 슬라이드(3장부터)에는 자막 두 줄 외에 아무것도 넣지 마세요. 따옴표, 별표, 하트, 화살표, 괄호, 번호, 영어, 설명 글, 제목, 로고, 서명, 쪽번호, 장식 글자 모두 금지입니다.
+- 화면에 보이는 글자는 오직 자막 두 줄뿐이어야 합니다.`],
+ ["다","표지 그림 만들기 (선택)","표지는 제미나이 노트북 2장에 자동으로 들어가요. 더 화려한 썸네일이 필요할 때만 제미나이에서 만드세요.",
+`가로 16:9 영상 표지 그림을 만들어 주세요.
+
+- 맨 위(상단)에 아주 크고 굵은 글씨: ${v.title} (배경과 가장 강하게 대비되는 왕대비 색 + 굵은 외곽선)
+- 그 아래 작은 글씨: ${v.memo||"추억의 명곡"}
+- 아래쪽에 굵은 흰 글씨 한 줄: (노래 분위기에 어울리는 10자 정도의 문장)
+- 그림 스타일: ${ST}
+- 색감: ${PL}, ${v.mood} 분위기
+- ${who(v.who,v.chr)}
+- 위에 적은 글자 말고 다른 글자는 넣지 마세요.`],
+ ["라","노래 정보표 만들기","제미나이 앱에 붙여 넣기 (그림 만들기)",
+`가로 16:9 그림으로 노래 정보 카드를 만들어 주세요.
+
+- 어두운 남보라색 배경, 가운데에 둥근 모서리 표
+- 표 맨 위 제목: ${v.title}
+- 표 안의 줄(왼쪽 항목 / 오른쪽 내용):
+  곡 제목 / ${v.title}
+  가수 / ${v.singer||"-"}${v.memo?`\n  관련 추억 / ${v.memo}`:""}
+- 표 오른쪽에 노래 분위기에 맞는 작은 그림 (${ST}, 실제 배우 얼굴은 그리지 마세요)
+- 적은 글자를 정확히 그대로 쓰고, 다른 글자는 넣지 마세요.`],
+ ["마","엔딩 카드 만들기","제미나이 앱에 붙여 넣기 (그림 만들기)",
+`가로 16:9 영상 마지막 카드 그림을 만들어 주세요.
+
+- 배경: 부드러운 살구색 한 가지 색
+- 왼쪽: 동그라미 안에 꽃 한 송이를 든 친근한 만화 캐릭터 (50~60대로 보이는 한국인)
+- 오른쪽에 갈색 둥근 글씨로 세 줄:
+  ${date}
+  ${name}
+  ${msg}
+- 적은 글자를 정확히 그대로 쓰고, 다른 글자는 넣지 마세요.`]
+ ];
+ if(LY.length){
+  const tail=P[0][3].slice(P[0][3].indexOf("[슬라이드 제작 지침]"));
+  const HOW=!FO||SL==="orig"?"":SL==="ko"?"\n[자막 방식]\n각 장면의 '문구'(원어 가사)는 화면에 그대로 쓰지 말고, 그 뜻을 자연스러운 한국어 두 줄로 옮겨서 자막으로 넣어 주세요.\n":"\n[자막 방식]\n각 장면의 '문구'(원어 가사)를 그대로 쓰고, 그 아래에 자연스러운 한국어 뜻을 한 줄 덧붙여 자막으로 넣어 주세요.\n";
+  const list=LYC.map((c,i)=>`장면 ${i+1}\n그림: 이 장면 '문구'의 뜻과 감정에 어울리는 모습을 직접 정해서 그리기\n문구:\n${c.join("\n")}\n배경색: 이 장면의 감정에 맞는 선명하고 생기 있는 중간 톤 (앞 장면과 다른 색)`).join("\n\n");
+  if(HOW)P[1][3]+="\n\n"+HOW.trim()+"\n(이 [자막 방식]은 위의 '원문 그대로' 규칙보다 우선합니다.)";
+  P[0][1]="제미나이 노트북 소스 (가사 모드)";
+  P[0][2]="복사해서 제미나이 노트북 <b>소스 추가 → 복사된 텍스트</b>에 바로 붙여 넣기 (제미나이 채팅 앱은 거치지 않아요)";
+  P[0][3]=`제목: ${v.title}
+부제목: ${v.singer?v.singer+" - ":""}${v.title} 감성 수채화 스토리보드
+${HOW}
+${list}
+
+총 ${scenes}개 장면
+
+`+tail;
+ }
+ const NT=LY.length?["<span>다음 ▶</span> 이 글을 <b>그대로</b> 제미나이 노트북 <b>소스 추가 → 복사된 텍스트</b>에 붙여 넣으세요. 그다음 [나]를 연필 칸에 넣고 생성하세요.",NOTE[1]]:NOTE;
+ GO[0]=LY.length?["제미나이 노트북","https://notebook.google.com/"]:["제미나이","https://gemini.google.com/app"];
+ $("prompts").innerHTML=(LY.length?FLOW_LY:FLOW)+'<div class="pgrid">'+P.map((p,i)=>`<div class="pc c${i}"><div class="top"><span class="tag">${p[0]}. ${p[1]}</span></div><div class="where">👉 ${p[2]}</div>${i===0&&!LY.length?WARN0:""}<div class="edhint">✏️ 상자 안의 글을 눌러 직접 고칠 수 있어요. 고친 글 그대로 복사돼요. <button type="button" class="undo" data-i="${i}">↩ 처음 글로</button></div><textarea id="p${i}" class="pe" spellcheck="false" aria-label="${p[1]} 프롬프트 (편집 가능)"></textarea>${NT[i]?`<div class="next">${NT[i]}</div>`:""}<div class="cbtns"><button class="copy" type="button" data-i="${i}">복사하기</button>${GO[i]?`<a class="go" href="${GO[i][1]}" target="_blank" rel="noopener" data-i="${i}">📋 복사하고 ${GO[i][0]} 열기 ↗</a>`:""}</div></div>`).join("")+"</div>";
+ ORIG=P.map(p=>p[3]);P.forEach((p,i)=>$("p"+i).value=p[3]);
+ $("prompts").insertAdjacentHTML("afterbegin",`<div class="ncard"><div class="top"><span class="tag">📢 꼭 읽어 주세요 · 첫 장면 안내 그림</span></div><p class="nwhere">👉 <b>📱 스마트폰만으로</b> 만들 때는 이 그림을 저장해서 <b>영상 첫 장면</b>으로 쓰세요. 제미나이 노트북으로 만들 때는 1장 글자가 깨졌을 때만 바꿔 넣으면 돼요.</p><img id="nimg" alt="영상 공유 안내 첫 장면 그림"><div class="nbtn"><button type="button" class="dl" id="ndl">그림 저장하기</button><span class="nhow">저장이 안 되면 📱 그림을 <b>길게 눌러 이미지 저장</b> / 💻 그림에서 <b>오른쪽 클릭 → 이미지를 다른 이름으로 저장</b></span></div></div>`);
+ drawNotice(v);
+ {
+  const WHO=who(v.who,v.chr);
+  const SUB=SL==="ko"?"위 가사의 뜻을 자연스러운 한국어 두 줄로 옮겨 자막으로 넣어 주세요. 원어는 넣지 마세요.":SL==="both"?"위 가사를 원어 그대로 쓰고, 그 아래에 자연스러운 한국어 뜻을 한 줄 덧붙여 자막으로 넣어 주세요.":"위 가사를 한 글자도 바꾸지 말고 그대로 자막으로 넣어 주세요.";
+  const SUBR=`- 위치: 화면 맨 아래(아래 15% 이내) 가운데. 화면 중앙에는 넣지 마세요.
+- 글씨: 화면 높이의 약 6% 크기, 가장 두꺼운 고딕체, 순백색 글자 + 검은 두꺼운 테두리 + 진한 그림자
+- 띠: 자막 뒤에 그 장면 배경색 계열의 짙은 색 띠(약 75% 불투명)를 가로 전체로
+- 자막 글자는 깨지지 않게 정확히 쓰고, 자막 외에는 글자·기호·번호·로고를 넣지 마세요.`;
+  const SP=[["표지 (썸네일)",P[2][3]]].concat(!LY.length?Array.from({length:scenes},(_,i)=>[`장면 ${i+1}`,`앞에서 써 준 장면 이야기 중 '장면 ${i+1}'로 가로 16:9 그림을 1장 만들어 주세요. (노래 '${v.title}', 전체 ${scenes}개 장면 중 ${i+1}번째)
+
+[그림]
+- '장면 ${i+1}'의 '그림' 내용대로 그려 주세요.
+- 그림 스타일: ${ST}
+- 배경색: '장면 ${i+1}'의 '배경색'을 선명하고 생기 있는 중간 톤으로 넓게 칠해 주세요. 미색·회색·베이지·검은색·물 빠진 연한 파스텔은 쓰지 마세요.
+- ${WHO}
+- 그림의 중심은 화면 위쪽에 두어 자막이 인물을 가리지 않게 해 주세요.
+
+[자막]
+- '장면 ${i+1}'의 '문구' 두 줄을 한 글자도 바꾸지 말고 그대로 자막으로 넣어 주세요.
+${SUBR}
+
+※ 이 대화창에서 [가] 장면 이야기를 먼저 받은 뒤에 보내세요.`]):LYC.map((c,i)=>[`장면 ${i+1}`,`가로 16:9 영상 장면 그림을 1장 만들어 주세요. (노래 '${v.title}', 전체 ${scenes}개 장면 중 ${i+1}번째)
+
+[이 장면의 가사]
+${c.join("\n")}
+
+[그림]
+- 위 가사의 뜻과 감정을 먼저 분석하고, 그 내용에 어울리는 장면을 그려 주세요.${FO?" 외국어 가사는 뜻을 이해해서 장면으로 표현해 주세요.":""}
+- 그림 스타일: ${ST}
+- 배경색: 가사의 감정에 맞는 선명하고 생기 있는 중간 톤 한 가지를 넓게 칠해 주세요. 앞뒤 장면과 다른 색이면 더 좋아요. 미색·회색·베이지·검은색·물 빠진 연한 파스텔은 쓰지 마세요.
+- ${WHO}
+- 그림의 중심은 화면 위쪽에 두어 자막이 인물을 가리지 않게 해 주세요.
+
+[자막]
+- ${SUB}
+- 위치: 화면 맨 아래(아래 15% 이내) 가운데. 화면 중앙에는 넣지 마세요.
+- 글씨: 화면 높이의 약 6% 크기, 가장 두꺼운 고딕체, 순백색 글자 + 검은 두꺼운 테두리 + 진한 그림자
+- 띠: 자막 뒤에 그 장면 배경색 계열의 짙은 색 띠(약 75% 불투명)를 가로 전체로
+- 자막 글자는 깨지지 않게 정확히 쓰고, 자막 외에는 글자·기호·번호·로고를 넣지 마세요.`]));
+  $("prompts").insertAdjacentHTML("beforeend",`<div class="scn"><h3>🎬 장면별 그림 프롬프트 · 표지 포함 ${SP.length}개</h3><p class="snote">${LY.length?`가사를 장면 ${scenes}개로 자동으로 나눴어요${FO?" (🌏 외국곡 가사)":""}. `:`[가]로 제미나이에게 장면 이야기를 받은 <b>같은 대화창</b>에 장면 카드를 하나씩 보내세요. `}<b>📱 스마트폰만으로</b> 만들 때 쓰는 카드예요. 제미나이에서 <b>한 장씩</b> 그림을 만들어요. 제미나이 노트북 대신 이 방법으로 만들면 장면마다 마음에 들 때까지 다시 만들 수 있어요.${LY.length?"":"<br>💡 장면 카드는 [가] 답을 받은 대화창에서 써야 제미나이가 장면 내용을 기억해요."}<br>⚠️ 제미나이가 가사 자막 넣기를 거절하면, 상자에서 <b>[자막] 부분을 지우고</b> 그림만 만든 뒤 자막은 키네마스터·파워포인트에서 넣으세요.</p><div class="sgrid">${SP.map((s,i)=>`<div class="sc"><div class="sh"><b>${i===0?"표지":i}</b><span>${s[0]}</span></div><textarea id="s${i}" class="pe sp" spellcheck="false" aria-label="${s[0]} 프롬프트 (편집 가능)"></textarea><div class="cbtns"><button type="button" class="copy scopy" data-i="${i}">복사하기</button><a class="go sgo" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-i="${i}">📋 복사하고 제미나이 열기 ↗</a></div></div>`).join("")}</div></div>`);
+  SP.forEach((s,i)=>$("s"+i).value=s[1]);
+ }
+ save();
+ $("out").scrollIntoView({behavior:"smooth"});
+}
+$("make").addEventListener("click",build);
+$("ncopy").addEventListener("click",async()=>{const b=$("ncopy"),t=$("nmsg").textContent;let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($("nmsg"));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch(e2){}}
+ b.textContent=ok?"복사됐어요 ✓ 단톡방에 붙여 넣으세요":"글자를 길게 눌러 복사하세요";setTimeout(()=>b.textContent="단톡방 안내 문구 복사하기",3000)});
+const NOTE=["<span>다음 ▶</span> 제미나이가 써 준 <b>답 전체</b>를 복사해서 제미나이 노트북 <b>소스 추가 → 복사된 텍스트</b>에 붙여 넣으세요. (맨 끝 [슬라이드 제작 지침]까지)","<span>주의 ⚠</span> 이 글은 소스가 아니에요. 소스를 넣은 <b>다음에</b> 스튜디오의 <b>연필(맞춤설정) 칸</b>에 붙여 넣고 <b>생성</b>을 누르세요."];
+const FLOW_LY=`<div class="flow"><h3>가사 모드 · 제미나이 노트북에 무엇을 넣나요?</h3><p class="lynote">🎵 가사를 넣으면 <b>제미나이 채팅 앱을 거치지 않아요.</b> 제미나이 채팅은 저작권 때문에 노래 가사를 옮겨 쓰지 않거든요. 생성기가 만든 [가] 글을 바로 제미나이 노트북 소스로 넣으세요.</p><div class="fl">
+<div class="fs f-a" data-fa="a" role="button" tabindex="0"><b>1</b><em>[가] 복사</em><small>📋 복사하고 제미나이 노트북 열기</small></div><i>▶</i>
+<div class="fs f-s" data-fa="s" role="button" tabindex="0"><b>2</b><em>제미나이 노트북 소스</em><small><u>[가] 글</u>을 복사된 텍스트로 넣기</small></div><i>▶</i>
+<div class="fs f-b" data-fa="b" role="button" tabindex="0"><b>3</b><em>[나] → 연필 칸</em><small>스튜디오 › 슬라이드 자료 › 연필에 붙여 넣고 생성</small></div><i>▶</i>
+<div class="fs f-p" data-fa="p" role="button" tabindex="0"><b>4</b><em>PDF 받고 → 🎁 아이러브PDF</em><small>PDF를 내려받은 뒤 여기를 누르면 PDF JPG 변환이 바로 열려요</small></div>
+</div><p class="fx">✋ 제미나이 노트북 <b>소스</b>에는 <b>[가]</b>를, <b>연필 칸</b>에는 <b>[나]</b>를 넣어요.</p></div>`;
+const FLOW=`<div class="flow"><h3>제미나이 노트북에 무엇을 넣나요? 순서를 따라가세요</h3><div class="fl">
+<div class="fs f-a" data-fa="a" role="button" tabindex="0"><b>1</b><em>[가] 복사</em><small>📋 복사하고 제미나이 열기</small></div><i>▶</i>
+<div class="fs f-g" data-fa="g" role="button" tabindex="0"><b>2</b><em>제미나이</em><small>붙여 넣고 보내기 → 장면 이야기 답 받기</small></div><i>▶</i>
+<div class="fs f-s" data-fa="s" role="button" tabindex="0"><b>3</b><em>제미나이 노트북 소스</em><small><u>제미나이의 답</u>을 복사된 텍스트로 넣기</small></div><i>▶</i>
+<div class="fs f-b" data-fa="b" role="button" tabindex="0"><b>4</b><em>[나] → 연필 칸</em><small>스튜디오 › 슬라이드 자료 › 연필에 붙여 넣고 생성</small></div><i>▶</i>
+<div class="fs f-p" data-fa="p" role="button" tabindex="0"><b>5</b><em>PDF 받고 → 🎁 아이러브PDF</em><small>PDF를 내려받은 뒤 여기를 누르면 PDF JPG 변환이 바로 열려요</small></div>
+</div><p class="fx">✋ 제미나이 노트북 <b>소스</b>에는 <b>제미나이의 답</b>을, <b>연필 칸</b>에는 <b>[나]</b>를 넣어요.</p></div>`;
+let ORIG=[];
+const WARN0=`<div class="warn0"><b>⛔ [가]를 제미나이 노트북(노트북LM)에 바로 넣지 마세요!</b><br>[가]는 제미나이에게 보내는 <b>부탁 글</b>이에요. 노트북LM에 바로 넣으면 노래 장면 대신 <b>"자막 넣는 방법·완료 터치" 같은 엉뚱한 설명 슬라이드</b>가 만들어져요.<br>✅ 순서: <b>① [가] → 제미나이</b>에 붙여넣기·보내기 → <b>② 제미나이의 답</b>을 복사 → <b>③ 새 노트북</b> 소스(복사된 텍스트)에 붙여넣기 → <b>④ [나]</b>를 연필 칸에</div>`;
+function openPdf(){toast("🎁 아이러브PDF를 열어요! [여러 PDF 파일 선택] → 다운로드 폴더의 PDF → [JPG로 변환]");window.open("https://www.ilovepdf.com/ko/pdf_to_jpg","_blank","noopener")}
+function flashCard(i){const t=$("p"+i);if(!t){toast("먼저 위에서 [프롬프트 만들기]를 눌러 주세요");$("make").scrollIntoView({behavior:"smooth",block:"center"});return null}const c=t.closest(".pc")||t.parentElement;c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.remove("flashc");void c.offsetWidth;c.classList.add("flashc");return c}
+$("prompts").addEventListener("click",e=>{const f=e.target.closest(".fs[data-fa]");if(!f)return;const a=f.dataset.fa;
+ f.classList.remove("tapd");void f.offsetWidth;f.classList.add("tapd");
+ if(a==="a"){const c=flashCard(0);if(!c)return;const ok=quickCopy($("p0").value);toast(ok?"✓ [가]를 복사했어요! "+GO[0][0]+" 입력창을 길게 눌러 붙여 넣으세요":"[가] 글자를 길게 눌러 복사하세요");window.open(GO[0][1],"_blank","noopener")}
+ else if(a==="g"){flashCard(0);toast("제미나이 입력창을 길게 눌러 붙여넣기 → 보내기(▶)를 누르세요")}
+ else if(a==="s"){toast("제미나이 노트북: + 새로 만들기 → 복사된 텍스트 → 길게 눌러 붙여넣기 → 삽입");window.open("https://notebook.google.com/","_blank","noopener")}
+ else if(a==="p"){openPdf()}
+ else if(a==="b"){const c=flashCard(1);if(!c)return;const ok=quickCopy($("p1").value);toast(ok?"✓ [나]를 복사했어요! 스튜디오 › 슬라이드 자료 › 연필 칸에 붙여 넣으세요":"[나] 글자를 길게 눌러 복사하세요")}
+});
+$("prompts").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".fs[data-fa]")){e.preventDefault();e.target.click()}});
+$("prompts").addEventListener("click",e=>{const u=e.target.closest(".undo");if(!u)return;const i=+u.dataset.i;if(ORIG[i]!=null){$("p"+i).value=ORIG[i];$("p"+i).classList.remove("edited");toast("↩ 처음 만들어진 글로 되돌렸어요")}});
+$("prompts").addEventListener("input",e=>{if(e.target.classList.contains("pe"))e.target.classList.add("edited")});
+$("prompts").addEventListener("click",e=>{
+ const c=e.target.closest(".scopy,.sgo");if(!c)return;
+ const ok=quickCopy($("s"+c.dataset.i).value);
+ if(c.classList.contains("scopy")){c.textContent=ok?"복사됐어요 ✓":"글자를 길게 눌러 복사하세요";setTimeout(()=>c.textContent="복사하기",2500)}
+ else toast("✓ 복사됐어요! 제미나이 입력창을 길게 눌러(PC는 Ctrl+V) 붙여 넣으세요");
+});
+let GO=[["제미나이","https://gemini.google.com/app"],["제미나이 노트북","https://notebook.google.com/"],["제미나이","https://gemini.google.com/app"],["제미나이","https://gemini.google.com/app"],["제미나이","https://gemini.google.com/app"]];
+function quickCopy(t){let ok=false;const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,t.length)}catch(e){}try{ok=document.execCommand("copy")}catch(e){}ta.remove();
+ try{if(window.isSecureContext&&navigator.clipboard){navigator.clipboard.writeText(t).catch(()=>{});ok=true}}catch(e){}return ok}
+$("prompts").addEventListener("click",e=>{
+ const g=e.target.closest(".go");if(!g||g.classList.contains("sgo"))return;
+ quickCopy($("p"+g.dataset.i).value);
+ const app=GO[g.dataset.i][0];
+ toast(app==="제미나이 노트북"?"✓ 복사됐어요! 제미나이 노트북 스튜디오 › 슬라이드 자료 › 연필 칸에 붙여 넣으세요":"✓ 복사됐어요! "+app+" 입력창을 길게 눌러(PC는 Ctrl+V) 붙여 넣으세요");
+});
+$("prompts").addEventListener("click",async e=>{
+ const b=e.target.closest(".copy");if(!b||b.classList.contains("scopy"))return;
+ const t=$("p"+b.dataset.i).value;let ok=quickCopy(t);
+ b.textContent=ok?"복사됐어요 ✓":"글자를 길게 눌러 복사하세요";b.classList.toggle("ok",ok);
+ setTimeout(()=>{b.textContent="복사하기";b.classList.remove("ok")},2500);
+});
+function doReset(){
+ F.forEach(k=>{const el=$(k);el.value=el.tagName==="SELECT"?el.options[k==="count"?2:0].value:""});
+ store.set("svg_form",null);store.set("svg_done_phone",[]);store.set("svg_done_pc",[]);
+ hadLy=false;mark();hints();sync();lyStat();$("prompts").innerHTML='<div class="empty">위에서 노래를 고르고 <b>프롬프트 만들기</b>를 눌러 주세요.</div>';render();
+ window.scrollTo({top:0,behavior:"smooth"});
+ document.querySelectorAll(".rbtn").forEach(b=>{b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")});
+ document.body.classList.remove("flashall");void document.body.offsetWidth;document.body.classList.add("flashall");
+ toast("🔄 초기화했어요! 처음부터 새로 시작하세요");
+}
+function goTop(btn){if(btn){btn.classList.remove("go");void btn.offsetWidth;btn.classList.add("go")}window.scrollTo({top:0,behavior:"smooth"});toast("⬆ 맨 위로 올라왔어요")}
+$("totop").addEventListener("click",()=>goTop($("totop")));
+$("pdfgo").addEventListener("click",()=>{const b=$("pdfgo");b.classList.remove("pgo");void b.offsetWidth;b.classList.add("pgo");openPdf()});
+$("upbtn").addEventListener("click",()=>goTop(null));
+{const tb=$("totop");const onS=()=>tb.classList.toggle("show",(window.scrollY||document.documentElement.scrollTop)>500);window.addEventListener("scroll",onS,{passive:true});onS();}
+let lastR=null;
+function openR(btn){lastR=btn;$("rmodal").hidden=false;$("rno").focus()}
+function closeR(){$("rmodal").hidden=true;if(lastR)lastR.focus()}
+document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>openR(b)));
+$("ryes").addEventListener("click",()=>{closeR();doReset()});
+$("rno").addEventListener("click",()=>{closeR();toast("👍 그대로 두었어요")});
+$("rmodal").addEventListener("click",e=>{if(e.target.id==="rmodal")closeR()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("rmodal").hidden)closeR()});
+
+const BG=["linear-gradient(135deg,#ffd8a8,#ffb3c6)","linear-gradient(135deg,#a5d8ff,#d0bfff)","linear-gradient(135deg,#ffc9de,#ffe3a3)","linear-gradient(135deg,#d0bfff,#a5f3fc)","linear-gradient(135deg,#99e9f2,#b2f2bb)","linear-gradient(135deg,#ffe066,#ffc078)","linear-gradient(135deg,#ffc078,#ff9ab8)","linear-gradient(135deg,#bac8ff,#e5b3fe)","linear-gradient(135deg,#fcc2d7,#c5b4ff)","linear-gradient(135deg,#96f2d7,#a5d8ff)","linear-gradient(135deg,#ffd43b,#ffa8a8)"];
+const PASTE=d=>d==="pc"?"입력창을 클릭하고 <b>Ctrl + V</b>를 눌러 붙여 넣고":"입력창을 길게 눌러 <b>붙여넣기</b>를 누르고";
+const OPEN=d=>d==="pc"?"크롬에서 <b>notebook.google.com</b>에 들어갑니다.":OPEN(d);
+const DESK=["크롬에서 PC 버전으로 열기",["휴대폰에서 <b>크롬</b> 앱을 엽니다.","검색창에 <b>노트북LM</b>(또는 <b>제미나이 노트북</b>)을 검색하거나 <b>notebook.google.com</b>을 씁니다.","크롬 <b>오른쪽 위 점 3개(⋮)</b>를 누르고 <b>데스크톱 사이트</b>에 체크합니다.","화면이 <b>PC와 똑같은 모양</b>으로 바뀌어요. 구글 계정으로 로그인합니다."],"이렇게 하면 휴대폰에서도 PC와 똑같이 <b>소스 넣기 → 스튜디오 → 슬라이드 15장 한 번에 만들기 → PDF·파워포인트 내려받기</b>까지 모두 할 수 있어요. 글자가 작으면 두 손가락으로 벌려 크게 보세요. 휴대폰을 <b>가로로 돌리면</b> 더 보기 편해요.","","<i class=rc>⋮</i> 크롬 <b>오른쪽 위 점 3개</b> → <i class=rc>☑ 데스크톱 사이트</i>"];
+const COMMON=d=>[
+ ["장면 문구 만들기",["위 2번의 <b>[가] 장면 문구 만들기</b>에서 <b>📋 복사하고 제미나이 열기</b>를 누릅니다. 복사와 동시에 제미나이가 열려요.",PASTE(d)+" 보내기(▶)를 누릅니다.","답이 나오면 답 아래 <b>복사</b> 버튼을 눌러 글 전체를 복사합니다. 맨 끝의 <b>[슬라이드 제작 지침]</b>까지 함께 복사돼야 해요."],"<b>가사를 넣었다면 이 단계는 건너뛰세요.</b> [가] 글을 바로 제미나이 노트북 소스에 넣으면 돼요. / 답 맨 끝에 <b>\"총 ○개 장면 확인 완료\"</b>가 있는지 보세요. 장면 수가 모자라면 \"빠진 장면까지 모두 다시 써 줘\"라고 말하세요.","[가] 프롬프트"],
+ ["제미나이 노트북에 글 넣기",[(d==="pc"?"크롬에서 <b>notebook.google.com</b>(제미나이 노트북, 옛 노트북LM)에 들어갑니다.":"앞 단계에서 PC 버전으로 연 <b>제미나이 노트북</b> 화면을 그대로 씁니다."),"<b>+ 새로 만들기</b>를 누릅니다.","소스 추가 창에서 <b>복사된 텍스트</b>를 고릅니다.",(d==="pc"?"빈칸을 클릭하고 <b>Ctrl + V</b>로":"빈칸을 길게 눌러")+" 1단계에서 복사한 <b>제미나이의 답</b>을 붙여 넣고 <b>삽입</b>을 누릅니다. ([가] 프롬프트가 아니에요!)"],d==="pc"?"구글 계정으로 로그인해야 해요.":"휴대폰 앱에 슬라이드 메뉴가 안 보이면 크롬 브라우저로 notebook.google.com에 들어가세요.",""],
+ ["수채화 슬라이드 만들기",["화면에서 <b>스튜디오</b>를 엽니다.","<b>슬라이드 자료(Slide Deck)</b> 옆의 <b>연필 모양(맞춤설정)</b>을 누릅니다. 형식은 <b>발표용 슬라이드</b>, 길이는 <b>기본</b>으로 둡니다.","<b>[나] 슬라이드 만들기</b>를 복사해 입력칸에 붙여 넣습니다.","<b>생성</b>을 누르고 몇 분 기다립니다. <b>표지 포함 15장도 한 번에</b> 만들어져요. 휴대폰(PC 버전 화면)에서도 PC와 똑같아요.","완성되면 한 장씩 넘겨 보며 그림과 글자를 확인합니다."],"<b>슬라이드 장 수를 꼭 세어 보세요.</b> 장면이 빠졌으면 다시 생성하세요. 글자가 틀린 장도 여기서 확인해야 해요(나중에 고칠 수 없어요).","[나] 프롬프트"]
+];
+const KMS=[
+ ["키네마스터 앱 설치하고 열기",["<b>Play 스토어</b>를 열고 검색창에 <b>키네마스터</b>를 씁니다.","<b>설치</b>를 누르고, 다 되면 <b>열기</b>를 누릅니다.","처음 열면 나오는 안내 화면은 <b>건너뛰기</b>나 <b>X</b>로 닫으면 돼요."],"무료로 쓸 수 있어요. 무료 버전은 영상에 키네마스터 워터마크가 들어가요(없애려면 유료 프리미엄).","","<i class=rc>설치</i> Play 스토어 화면의 <b>초록색 네모 버튼</b>"],
+ ["사진 길이 미리 정하기 (한 번만)",["키네마스터 첫 화면 <b>오른쪽 위 톱니바퀴(설정)</b>를 누릅니다.","<b>편집</b> 항목에서 <b>사진(이미지) 클립 길이</b>를 찾아 <b>7초</b>로 바꿉니다.","뒤로 가기를 눌러 첫 화면으로 돌아옵니다."],"이렇게 해 두면 사진을 넣을 때 모두 7초로 들어가요. 메뉴 이름이 버전에 따라 조금 다를 수 있어요. 못 찾으면 이 단계는 건너뛰고, 뒤의 '사진 한 장 길이 맞추기' 단계에서 하나씩 맞추면 돼요.","","<i class=rc>⚙</i> 첫 화면 <b>오른쪽 위</b>의 <b>톱니바퀴 모양</b>"],
+ ["새 프로젝트 만들기",["첫 화면의 큰 <b>+ 만들기</b> 버튼을 누르고 <b>새로 만들기</b>를 누릅니다.","<b>프로젝트 이름</b>에 노래 제목을 씁니다.","<b>화면 비율</b>은 <b>16:9</b>(가로로 긴 네모)를 고릅니다.","아래 <b>만들기</b>를 누릅니다."],"16:9는 텔레비전·유튜브처럼 가로로 긴 화면이에요. 슬라이드가 가로라서 꼭 16:9로 고르세요.","","<i class=rc>+ 만들기</i> 첫 화면의 <b>가장 큰 버튼</b> (+ 모양)"],
+ ["사진을 순서대로 넣기",["사진 고르는 화면(미디어)이 열리면, 압축을 푼 <b>사진 폴더</b>를 누릅니다.","사진을 이 순서로 <b>한 번씩</b> 누릅니다: <b>1장 꼭 읽어 주세요 → 2장 표지 → 정보표 → 3장부터 끝까지 → 엔딩 카드</b>","누를 때마다 아래 줄(타임라인)에 사진이 하나씩 붙어요.","다 넣었으면 <b>오른쪽 위 X(닫기)</b>나 <b>✓</b>를 누릅니다."],"순서가 바뀌었으면 아래 줄의 사진을 <b>길게 눌러 끌어서</b> 원하는 자리로 옮기면 돼요.","","<i class=rc>📁</i> 사진 폴더 → 사진 하나씩 · 끝나면 <b>오른쪽 위 X 또는 ✓</b>"],
+ ["편집 화면 알아보기",["<b>가운데 큰 화면</b>: 만들어지는 영상이 보이는 곳이에요.","<b>아래쪽 줄(타임라인)</b>: 사진들이 순서대로 놓인 곳이에요. 손가락으로 옆으로 밀면 움직여요.","<b>오른쪽 둥근 메뉴(미디어 휠)</b>: 미디어·레이어·오디오·녹음 버튼이 둥글게 모여 있어요.","<b>▶ 삼각형</b>을 누르면 처음부터 재생돼요."],"화면이 복잡해 보여도 이번에 쓰는 건 <b>아래 줄, 오디오, 내보내기</b> 세 가지뿐이에요.","","<i class=rc>▶</i> 재생 · <i class=rc>♪ 오디오</i> 오른쪽 둥근 메뉴"],
+ ["사진 한 장 길이 맞추기",["아래 줄에서 사진 하나를 누르면 <b>노란 테두리</b>가 생겨요.","노란 테두리 <b>오른쪽 끝 손잡이</b>를 손가락으로 끌어 길이를 바꿉니다. (사진 위에 초가 보여요)","맨 앞 <b>꼭 읽어 주세요</b>는 <b>8초</b>, 나머지는 <b>7초</b>쯤으로 맞춥니다."],"'사진 길이 미리 정하기'에서 기본 길이를 7초로 정했다면 맨 앞 안내 사진만 8초로 늘리면 돼요. 가사를 넣었다면 노래를 틀어 가사가 나오는 때에 맞춰 늘리거나 줄이세요.","","<i class=rc>▮</i> 노란 테두리 <b>오른쪽 끝</b>의 <b>세로 막대 손잡이</b>"],
+ ["장면 바뀜 효과 넣기",["사진과 사진 사이에 있는 <b>작은 + 네모</b>를 누릅니다.","오른쪽에 <b>전환 효과</b> 목록이 열려요. <b>3D 전환 → 큐브</b>, 또는 <b>크로스 페이드(디졸브)</b>처럼 부드러운 효과를 고릅니다.","오른쪽 위 <b>✓</b>를 누르고, 다음 사이의 <b>+ 네모</b>도 같은 방법으로 넣습니다."],"효과 옆에 다운로드 표시가 있으면 한 번 받아야 해요(무료 효과 많아요). 화려한 효과는 2~3가지만 번갈아 쓰면 눈이 편해요.","","<i class=rc>+</i> 사진과 사진 <b>사이</b>의 <b>작은 네모</b>"],
+ ["배경음악 넣기",["아래 줄을 오른쪽으로 밀어 <b>맨 처음</b>으로 갑니다.","오른쪽 둥근 메뉴의 <b>오디오(음표 ♪)</b>를 누릅니다.","휴대폰에 저장한 노래(MP3)를 찾아 누르고, 옆의 <b>+</b>를 누릅니다.","<b>✓</b>를 누르면 사진 아래에 음악 줄이 생겨요. 음악이 영상보다 길면 음악 줄 <b>오른쪽 끝</b>을 끌어 영상 끝에 맞춥니다."],"Suno로 만든 노래나 무료 음악을 쓰세요. 수업 참고용 영상이니 단톡방 안에서만 보고 외부로 올리지 마세요.","","<i class=rc>♪ 오디오</i> 오른쪽 <b>둥근 메뉴</b>의 <b>음표 모양</b>"],
+ ["처음부터 미리 보기",["아래 줄을 맨 처음으로 옮기고 <b>▶ 재생</b>을 누릅니다.","사진 순서, 길이, 효과, 음악이 잘 맞는지 끝까지 봅니다.","고칠 곳이 있으면 그 사진을 눌러 다시 고칩니다."],"작업 내용은 저절로 저장돼요. 키네마스터를 닫았다가 다시 열면 첫 화면 <b>프로젝트</b>에서 이어서 할 수 있어요.","","<i class=rc>▶</i> <b>삼각형 재생</b> 버튼"],
+ ["완성 영상 저장하기 (내보내기)",["화면 <b>오른쪽 위</b>의 <b>내보내기</b>(네모에서 위로 나가는 화살표)를 누릅니다.","해상도 <b>1080p</b>, 프레임 <b>30</b>을 고릅니다.","<b>동영상으로 저장</b>을 누르고 다 될 때까지 기다립니다.","<b>갤러리</b>에서 완성 영상을 틀어 봅니다. 🎉"],"저장하는 동안 화면을 끄거나 다른 앱으로 나가지 마세요. 단톡방에 올릴 때는 맨 위의 <b>단톡방 안내 문구</b>도 함께 보내 주세요.","","<i class=rc>⇪ 내보내기</i> 화면 <b>오른쪽 위</b>, <b>위쪽 화살표</b> 모양"],
+ ["단톡방에 공유하기",["카카오톡 수업 <b>단톡방</b>을 엽니다.","입력창 왼쪽 <b>+</b> → <b>앨범</b>을 누르고 완성 영상을 골라 <b>전송</b>합니다.","생성기 맨 위의 <b>단톡방 안내 문구 복사하기</b>를 눌러 단톡방에 붙여 넣고 보냅니다."],"이 영상은 수업 참고용이에요. 유튜브나 다른 단톡방 등 외부로는 보내지 마세요.","","<i class=rc>+</i> 카카오톡 입력창 <b>왼쪽</b> → <b>앨범</b>"]
+];
+const PHONE=[...(c=>[c[0],DESK,...c.slice(1)])(COMMON("phone")),
+ ["슬라이드를 사진으로 바꾸기",["휴대폰 <b>크롬</b>에서 <b>notebook.google.com</b>에 들어가 내 노트북을 엽니다. (앱에서는 슬라이드 다운로드가 안 될 수 있어요)","스튜디오의 슬라이드 옆 <b>점 3개(⋮)</b> → <b>PDF 문서 다운로드(.pdf)</b>를 누릅니다.","다운로드가 끝나면 생성기로 돌아와 <a class=\"golink\" href=\"https://www.ilovepdf.com/ko/pdf_to_jpg\" target=\"_blank\" rel=\"noopener\">🎁 아이러브PDF로 바로 가기<small>PDF → JPG 사진 변환 화면이 바로 열려요</small></a> 를 누릅니다. (PDF JPG 변환 화면이 바로 열려요)","<b>PDF 파일 선택</b> → 방금 받은 PDF를 고르고 <b>JPG로 변환</b>을 누릅니다.","<b>JPG 이미지 다운로드</b>를 누릅니다. (압축 파일로 받아져요)","<b>내 파일</b> 앱 → <b>다운로드</b> 폴더 → 압축 파일을 누르고 <b>압축 풀기</b>를 누릅니다."],"압축을 풀면 슬라이드가 한 장씩 사진(JPG)으로 갤러리에 생겨요.",""],
+ ["정보표·엔딩 그림 만들기",["슬라이드 <b>1장은 '꼭 읽어 주세요'</b>, <b>2장은 표지(썸네일)</b>로 이미 만들어져 있어요.","제미나이 앱에서 <b>[라] 노래 정보표</b>를 붙여 넣고 보냅니다. 그림이 나오면 길게 눌러 <b>저장</b>합니다.","같은 방법으로 <b>[마] 엔딩 카드</b>도 만들어 저장합니다.","1장 글자가 깨졌다면 위 2번의 <b>📢 예비용 안내 그림</b>을 길게 눌러 저장해 두세요."],"글자가 틀리게 나오면 \"글자를 정확히 다시 써 줘\"라고 말하세요.","[다]·[라]·[마] 프롬프트"]
+,...KMS
+];
+const GEM=[
+ ["제미나이 앱 준비하기",["<b>Play 스토어</b>에서 <b>Gemini(제미나이)</b>를 찾아 설치하고 엽니다.","구글 계정으로 로그인합니다.","이번 영상은 <b>자막이 들어간 그림</b>을 제미나이 채팅 앱에서 한 장씩 만들어요."],"삼성 갤럭시는 제미나이가 이미 깔려 있는 경우가 많아요. 그림 만들기는 만 18세 이상이면 무료예요. 무료로 만들 수 있는 그림 수는 구글이 정확히 공개하지 않고, 몇 시간 뒤 다시 채워지는 방식이에요. 막히면 잠시 쉬었다가 이어서 만드세요.","","<i class=rc>설치</i> Play 스토어의 <b>초록색 네모 버튼</b>"],
+ ["장면 이야기 받기",["위 2번의 <b>[가] 장면 문구 만들기</b>에서 <b>📋 복사하고 제미나이 열기</b>를 누릅니다.","제미나이 입력창을 길게 눌러 <b>붙여넣기</b>를 누르고 보내기(▶)를 누릅니다.","장면 이야기(그림·문구·배경색)가 나오면 <b>이 대화창을 그대로 둡니다.</b> 앞으로 모든 그림을 이 대화창에서 만들어요."],"<b>가사를 넣었다면 이 단계는 건너뛰세요.</b> 가사 모드의 장면 카드에는 가사가 이미 들어 있어요.","[가] 프롬프트","<i class=rc>▶</i> 제미나이 입력창 <b>오른쪽</b>의 <b>보내기 화살표</b>"],
+ ["첫 장면 안내 그림 저장하기",["생성기 위 2번 맨 위의 <b>📢 꼭 읽어 주세요</b> 그림을 찾습니다.","그림을 <b>길게 눌러</b> <b>이미지 저장</b>을 누릅니다. (또는 <b>그림 저장하기</b> 버튼)"],"이 그림은 생성기가 직접 그려서 글자가 깨지지 않아요. 영상 맨 처음에 들어가요.","","<i class=rc>그림 저장하기</i> 안내 그림 <b>아래</b>의 <b>금색 버튼</b>"],
+ ["제미나이 '이미지 만들기' 켜기",["장면 이야기를 받은 <b>같은 대화창</b>으로 돌아옵니다.","입력창 왼쪽 아래 <b>도구</b>(또는 <b>+</b>)를 누릅니다.","목록에서 <b>🍌 이미지 만들기</b>를 누릅니다. 입력창에 이미지 만들기 표시가 생기면 준비 끝이에요."],"이미지 만들기를 켜지 않아도 그림을 그려 주는 경우가 많지만, 켜 두면 더 확실하게 그림으로 나와요. 메뉴 이름은 앱 업데이트로 조금 다를 수 있어요.","","<i class=rc>🍌 이미지 만들기</i> 입력창 <b>왼쪽 아래</b> '도구' 안"],
+ ["표지 그림 만들기",["위 2번 맨 아래 <b>🎬 장면별 그림 프롬프트</b>에서 <b>표지</b> 카드의 <b>📋 복사하고 제미나이 열기</b>를 누릅니다.","제미나이 입력창을 길게 눌러 <b>붙여넣기</b> → <b>보내기(▶)</b>를 누릅니다.","그림이 나올 때까지 <b>10~30초</b> 기다립니다."],"그림이 여러 장 나오면 가장 마음에 드는 한 장만 저장하면 돼요.","장면별 그림 프롬프트 · 표지","<i class=rc>📋 복사하고 제미나이 열기</i> 표지 카드 <b>아래쪽</b> 버튼"],
+ ["자막 글자 확인하기",["그림을 눌러 <b>크게</b> 봅니다.","이 네 가지를 확인합니다: <b>① 자막이 화면 맨 아래에 있나요? ② 글자가 틀리거나 깨지지 않았나요? ③ 글씨가 굵고 잘 보이나요? ④ 배경이 너무 어둡거나 연하지 않나요?</b>","하나라도 아니면 같은 대화창에 아래 <b>고치는 말</b>을 보냅니다."],"<b>고치는 말 예시</b> · \"자막을 화면 맨 아래로 옮겨서 다시 그려 줘\" · \"자막 글자를 '○○○' 그대로 정확히 다시 써 줘\" · \"자막 글씨를 더 굵고 크게 해 줘\" · \"배경색을 더 선명하게 해 줘\" · \"그림은 그대로 두고 자막만 고쳐 줘\"","",""],
+ ["그림 저장하기",["마음에 드는 그림을 <b>길게 누릅니다.</b>","<b>이미지 저장</b>(또는 <b>다운로드 ↓</b>)을 누릅니다.","화면 아래에 '저장됨' 안내가 잠깐 나오면 성공이에요."],"저장한 순서대로 갤러리에 쌓여요. 그래서 <b>표지 → 장면 1 → 장면 2 …</b> 순서대로 만들고 저장하면 나중에 고르기 쉬워요.","","<i class=rc>☝ 길게 누르기</i> → <i class=rc>이미지 저장</i>"],
+ ["장면 그림 한 장씩 만들기",["<b>장면 1</b> 카드의 <b>📋 복사하고 제미나이 열기</b>를 누르고, 같은 대화창에 붙여 넣어 보냅니다.","5~7단계처럼 <b>자막 확인 → 고치기 → 저장</b>을 합니다.","<b>장면 2, 장면 3 …</b> 마지막 장면까지 같은 방법으로 하나씩 만들어 저장합니다."],"한 번에 한 장면씩만 보내세요. 여러 장면을 한꺼번에 보내면 자막이 섞이거나 빠질 수 있어요. 중간에 그림 만들기가 막히면 몇 시간 뒤 이어서 하세요.","장면별 그림 프롬프트 · 장면 1~끝","<i class=rc>📋 복사하고 제미나이 열기</i> 각 장면 카드 <b>아래쪽</b> 버튼"],
+ ["정보표·엔딩 그림 만들기",["<b>[라] 노래 정보표</b>의 <b>복사하고 제미나이 열기</b> → 붙여 넣고 보내기 → 확인 → 저장합니다.","<b>[마] 엔딩 카드</b>도 같은 방법으로 만들어 저장합니다."],"정보표와 엔딩 카드는 없어도 영상은 만들 수 있어요. 시간이 부족하면 건너뛰어도 돼요.","[라]·[마] 프롬프트",""],
+ ["저장한 그림 확인하기",["<b>갤러리</b> 앱을 엽니다.","<b>앨범</b>에서 <b>Download(다운로드)</b>나 <b>Gemini</b> 앨범을 찾습니다.","안내 그림, 표지, 장면 그림이 <b>모두 순서대로</b> 있는지 확인합니다."],"앨범 이름은 휴대폰마다 조금 다를 수 있어요. 못 찾으면 갤러리 <b>최근 항목</b>에서 찾으세요.","","<i class=rc>앨범</i> 갤러리 화면 <b>아래쪽</b> 메뉴"]
+];
+const SOLO=GEM.concat(KMS.map(s=>{const t=x=>x.replace("압축을 푼 <b>사진 폴더</b>","제미나이 그림이 저장된 <b>Download(다운로드)</b> 앨범").replace("<b>1장 꼭 읽어 주세요 → 2장 표지 → 정보표 → 3장부터 끝까지 → 엔딩 카드</b>","<b>꼭 읽어 주세요 안내 → 표지 → 정보표 → 장면 1부터 끝까지 → 엔딩 카드</b>");return [s[0],s[1].map(t),t(s[2]),s[3],s[4]]}));
+const SCS=[
+ ["Scoompa Video 앱 설치하기",["<b>Play 스토어</b>를 열고 검색창에 <b>Scoompa</b>(스쿰파)를 씁니다.","<b>Scoompa Video</b>(슬라이드쇼 만들기 앱)를 찾아 <b>설치</b> → <b>열기</b>를 누릅니다.","처음에 나오는 권한 요청은 <b>허용</b>을 누릅니다. (사진을 불러오려면 필요해요)"],"무료로 쓸 수 있어요(2026년 최신 버전 34.1, 안드로이드 8.0 이상). 무료 버전은 광고가 나오고, 완성 영상에 <b>Created with Scoompa Video</b> 글자(워터마크)가 들어가요. 광고가 나오면 X나 닫기를 찾아 누르세요.","","<i class=rc>설치</i> Play 스토어의 <b>초록색 네모 버튼</b>"],
+ ["새 영상 만들기 시작",["앱 첫 화면에서 <b>+</b> 또는 <b>새로 만들기</b>(새 슬라이드쇼) 버튼을 누릅니다.","사진을 고르는 화면이 열려요."],"버튼 이름은 앱 버전에 따라 조금 다를 수 있어요. 가장 크게 보이는 <b>+</b> 모양을 찾으세요.","","<i class=rc>+</i> 첫 화면의 <b>가장 큰 더하기 버튼</b>"],
+ ["사진을 순서대로 고르기",["<b>갤러리</b>에서 제미나이 그림이 저장된 <b>Download(다운로드)</b> 앨범을 엽니다.","이 순서로 <b>한 장씩</b> 누릅니다: <b>꼭 읽어 주세요 안내 → 표지 → 정보표 → 장면 1부터 끝까지 → 엔딩 카드</b>","다 골랐으면 <b>✓</b>나 <b>완료</b>를 누릅니다."],"고른 순서대로 영상에 들어가요. 순서가 틀렸으면 다음 단계에서 고칠 수 있어요.","","<i class=rc>✓ 완료</i> 사진 고르는 화면 <b>오른쪽 위</b>나 <b>아래</b>"],
+ ["순서 확인하고 고치기",["편집 화면에 사진들이 줄지어 보여요.","순서가 바뀐 사진은 <b>길게 눌러 끌어서</b> 원하는 자리에 놓습니다.","필요 없는 사진은 눌러서 <b>지우기(휴지통)</b>를 누릅니다."],"맨 앞이 '꼭 읽어 주세요', 그다음이 표지인지 꼭 확인하세요.","","<i class=rc>☝ 길게 누르기</i> 옮길 사진을 <b>꾹</b> 누른 채 끌기"],
+ ["화면 모양·속도 정하기",["<b>화면 비율</b> 메뉴가 있으면 <b>가로(16:9)</b>를 고릅니다.","<b>속도</b>(사진 넘어가는 빠르기) 메뉴에서 <b>느리게</b> 쪽으로 맞춥니다. 사진 한 장이 6~7초쯤 보이면 좋아요."],"메뉴 이름이 '비율', '모양', '속도', '길이'처럼 조금씩 다를 수 있어요. 못 찾으면 기본값으로 두어도 괜찮아요.","","<i class=rc>⏱ 속도</i> 편집 화면 <b>아래쪽 메뉴</b> 중 시계·속도 모양"],
+ ["멋진 장면 바뀜(스타일) 고르기",["편집 화면 아래 메뉴에서 <b>스타일</b>이나 <b>전환</b>을 누릅니다.","마음에 드는 효과를 하나 누르면 <b>모든 사진에 한 번에</b> 적용돼요.","미리보기로 보고 마음에 들면 그대로 둡니다."],"스쿰파는 효과를 사진마다 따로 넣지 않아도 돼서 키네마스터보다 쉬워요. 자물쇠가 있는 효과는 유료예요.","","<i class=rc>✨ 스타일</i> 편집 화면 <b>아래쪽 메뉴</b>"],
+ ["배경음악 넣기",["아래 메뉴에서 <b>음악(♪)</b>을 누릅니다.","앱에 있는 음악을 고르거나, <b>내 음악/파일</b>에서 휴대폰에 저장한 노래(MP3)를 고릅니다.","<b>✓</b>를 누르면 음악이 들어가요."],"Suno로 만든 노래나 무료 음악을 쓰세요. 수업 참고용 영상이니 단톡방 안에서만 보고 외부로 올리지 마세요.","","<i class=rc>♪ 음악</i> 편집 화면 <b>아래쪽 메뉴</b>의 <b>음표 모양</b>"],
+ ["처음부터 미리 보기",["<b>▶ 재생</b>을 눌러 처음부터 끝까지 봅니다.","순서, 빠르기, 음악이 잘 맞는지 확인합니다."],"고칠 곳이 있으면 앞 단계로 돌아가 고치면 돼요. 만들던 영상은 앱 첫 화면에 남아 있어서 나중에 이어서 할 수 있어요.","","<i class=rc>▶</i> 가운데 화면의 <b>삼각형 재생</b>"],
+ ["영상으로 저장하기",["오른쪽 위의 <b>저장</b>(또는 <b>✓</b>, <b>동영상 만들기</b>)을 누릅니다.","화질을 고르라고 하면 <b>가장 높은 화질(HD)</b>을 고릅니다.","저장이 끝날 때까지 기다린 뒤 <b>갤러리</b>에서 영상을 틀어 봅니다. 🎉"],"저장하는 동안 화면을 끄거나 다른 앱으로 나가지 마세요. 저장 후 광고가 나오면 닫기를 누르세요.","","<i class=rc>💾 저장</i> 편집 화면 <b>오른쪽 위</b>"],
+ ["단톡방에 공유하기",["카카오톡 수업 <b>단톡방</b>을 엽니다.","입력창 왼쪽 <b>+</b> → <b>앨범</b>을 누르고 완성 영상을 골라 <b>전송</b>합니다.","생성기 맨 위의 <b>단톡방 안내 문구 복사하기</b>를 눌러 단톡방에 붙여 넣고 보냅니다."],"이 영상은 수업 참고용이에요. 유튜브나 다른 단톡방 등 외부로는 보내지 마세요.","","<i class=rc>+</i> 카카오톡 입력창 <b>왼쪽</b> → <b>앨범</b>"]
+];
+const SCO=GEM.concat(SCS);
+const SMS=[
+ ["슬라이드메시지 앱 설치하기",["<b>Play 스토어</b>를 열고 검색창에 <b>슬라이드메시지</b>를 씁니다.","<b>슬라이드메시지 - 슬라이드쇼 영상편지</b>(만든 곳: withwho)를 찾아 <b>설치</b> → <b>열기</b>를 누릅니다.","사진·저장공간 접근을 물으면 <b>허용</b>을 누릅니다."],"무료 앱이에요. 광고는 나오지만 <b>완성 영상에 앱 워터마크가 들어가지 않아요.</b> 무료 배경음악도 있어요. 안드로이드 전용이에요.","","<i class=rc>설치</i> Play 스토어의 <b>초록색 네모 버튼</b>"],
+ ["+ 버튼 누르기",["앱 첫 화면(홈)의 <b>+ (플러스)</b> 버튼을 누릅니다.","사진 고르는 화면이 열려요."],"버튼 위치는 앱 버전에 따라 조금 다를 수 있어요. 가장 눈에 띄는 + 모양을 찾으세요.","","<i class=rc>+</i> 홈 화면의 <b>더하기 버튼</b>"],
+ ["사진을 순서대로 고르기",["위쪽 <b>사진 목록 제목 옆의 작은 화살표</b>를 눌러 <b>Download(다운로드)</b> 앨범을 고릅니다.","이 순서로 <b>한 장씩</b> 누릅니다: <b>꼭 읽어 주세요 안내 → 표지 → 정보표 → 장면 1부터 끝까지 → 엔딩 카드</b>","다 골랐으면 <b>오른쪽 위 체크(✓)</b>를 누릅니다. 바로 영상이 만들어져요."],"사진 수에는 제한이 없어요. 고른 순서대로 영상에 들어가요.","","<i class=rc>✓</i> 사진 고르는 화면 <b>오른쪽 위</b>의 <b>체크 표시</b>"],
+ ["정렬·화면 채우기",["화면 아래 메뉴에서 <b>정렬</b>을 누릅니다.","사진을 더 넣거나 빼고, 순서가 맞는지 확인합니다.","<b>화면 채우기</b>를 골라 그림이 화면을 꽉 채우게 합니다."],"'사진 맞춤'을 고르면 그림 둘레에 빈칸이 생길 수 있어요. 우리 그림은 가로 그림이라 '화면 채우기'가 잘 맞아요.","","<i class=rc>정렬</i> 화면 <b>아래쪽 메뉴</b>"],
+ ["사진 넘어가는 시간 정하기",["아래 메뉴의 <b>편집</b>(추가 편집)에서 <b>시간</b>을 찾습니다.","사진 한 장이 <b>6~7초</b>쯤 보이도록 늘립니다.","배경 색상을 묻는 메뉴가 있으면 그대로 두어도 돼요."],"글자를 다 읽을 시간이 필요해요. 너무 빠르면 시간을 더 늘리세요.","","<i class=rc>⏱ 시간</i> 아래쪽 <b>편집</b> 메뉴 안"],
+ ["배경음악 넣기",["아래 메뉴에서 <b>음악</b>을 누릅니다.","앱의 <b>무료 배경음악</b>을 고르거나, <b>저장된 음악</b>에서 휴대폰에 저장한 노래(MP3)를 고릅니다.","<b>확인(✓)</b>을 누릅니다."],"Suno로 만든 노래나 무료 음악을 쓰세요. 수업 참고용 영상이니 단톡방 안에서만 보고 외부로 올리지 마세요.","","<i class=rc>♪ 음악</i> 화면 <b>아래쪽 메뉴</b>"],
+ ["편지 메뉴는 비워 두기",["아래 메뉴의 <b>편지</b>는 화면 위로 글이 올라가는 기능이에요.","우리 그림에는 자막이 이미 들어 있으니 <b>편지는 쓰지 않습니다.</b>"],"편지를 넣으면 그림 속 자막과 글자가 겹쳐 보기 어려워요. 다른 영상편지를 만들 때 써 보세요.","",""],
+ ["미리 보고 저장·공유하기",["가운데 화면에서 <b>▶ 재생</b>으로 처음부터 끝까지 봅니다.","<b>공유하기</b>를 누르고 <b>동영상 저장</b>(갤러리 저장)을 고릅니다.","저장이 끝나면 <b>갤러리</b>에서 영상을 틀어 봅니다. 🎉"],"만든 영상은 홈 화면에 남아 있어서 <b>연필 모양</b>을 누르면 언제든 다시 고칠 수 있어요. 저장 버튼 이름은 앱 버전에 따라 조금 다를 수 있어요.","","<i class=rc>공유하기</i> 편집 화면의 <b>공유</b> 버튼"],
+ ["단톡방에 공유하기",["카카오톡 수업 <b>단톡방</b>을 엽니다.","입력창 왼쪽 <b>+</b> → <b>앨범</b>을 누르고 완성 영상을 골라 <b>전송</b>합니다.","생성기 맨 위의 <b>단톡방 안내 문구 복사하기</b>를 눌러 단톡방에 붙여 넣고 보냅니다."],"이 영상은 수업 참고용이에요. 유튜브나 다른 단톡방 등 외부로는 보내지 마세요.","","<i class=rc>+</i> 카카오톡 입력창 <b>왼쪽</b> → <b>앨범</b>"]
+];
+const SMO=GEM.concat(SMS);
+const PC=[...COMMON("pc"),
+ ["파워포인트 파일로 받기",["슬라이드 화면의 <b>점 3개(⋮)</b>를 누릅니다.","<b>PowerPoint 다운로드(.pptx)</b>를 누릅니다. (2026년 3월부터 생긴 기능이에요)","다운로드 폴더에서 받은 파일을 두 번 눌러 파워포인트로 엽니다."],"슬라이드가 그림으로 들어가 있어 글자는 고칠 수 없어요.",""],
+ ["정보표·엔딩 그림 넣기",["슬라이드 <b>1장은 '꼭 읽어 주세요'</b>, <b>2장은 표지(썸네일)</b>로 이미 만들어져 있어요.","제미나이에서 <b>[라] 정보표</b>, <b>[마] 엔딩 카드</b> 그림을 만들어 저장합니다.","<b>2장(표지) 다음</b>에 새 슬라이드를 만들고 <b>삽입 → 그림</b>으로 정보표를 넣습니다.","맨 뒤에 새 슬라이드를 만들고 엔딩 카드를 넣습니다.","1장 글자가 깨졌다면 위 2번의 <b>📢 예비용 안내 그림</b>을 저장해 1장 그림과 바꿔 넣으세요."],"슬라이드 디자인은 '빈 화면'을 고르면 깔끔해요.","[다]·[라]·[마] 프롬프트"],
+ ["장면 바뀜 효과 넣기",["위쪽 <b>전환</b> 탭을 누릅니다.","첫 슬라이드를 고르고 <b>큐브</b>나 <b>페이지 말아 넘기기</b> 같은 효과를 누릅니다.","다른 슬라이드에도 효과를 하나씩 골라 넣습니다."],"모두 같은 효과를 쓰려면 <b>모두 적용</b>을 누르세요.",""],
+ ["넘기는 시간 정하기",["<b>전환</b> 탭 오른쪽 <b>다음 시간 후</b>에 체크합니다.","시간을 <b>00:07.00</b>(7초)으로 바꿉니다.","<b>모두 적용</b>을 누릅니다.","첫 장 <b>꼭 읽어 주세요</b> 슬라이드만 골라 시간을 <b>00:08.00</b>(8초)으로 바꿉니다."],"장면 수 × 7초가 영상 길이예요. 가사를 넣었다면 노래에 맞춰 슬라이드마다 시간을 따로 바꿔 주세요.",""],
+ ["배경음악 넣기",["첫 번째 슬라이드를 누릅니다.","<b>삽입 → 오디오 → 내 PC의 오디오</b>에서 노래 파일을 고릅니다.","생긴 스피커 아이콘을 누르고 <b>재생</b> 탭에서 <b>모든 슬라이드에서 재생</b>과 <b>쇼 동안 숨기기</b>에 체크합니다."],"F5를 눌러 틀어 보세요. 수업 참고용 영상이니 단톡방 안에서만 보고 외부로 올리지 마세요.",""],
+ ["동영상으로 저장하기",["<b>파일 → 내보내기 → 비디오 만들기</b>를 누릅니다.","화질은 <b>Full HD (1080p)</b>를 고릅니다.","<b>기록된 시간 및 설명 사용</b>을 고르고 <b>비디오 만들기</b>를 누릅니다.","저장 위치를 고르면 MP4 영상이 만들어집니다. 🎉"],"진행 막대가 끝날 때까지 파워포인트를 닫지 마세요. 단톡방에 올릴 때는 맨 위의 <b>단톡방 안내 문구</b>도 함께 보내 주세요.",""]
+];
+const isPhone=(()=>{try{return matchMedia("(pointer:coarse)").matches||innerWidth<820}catch(e){return innerWidth<820}})();
+const saved=store.get("svg_path");
+let path=saved||(isPhone?"sm":"pc");
+$("auto").textContent=saved?"":(isPhone?"📱 지금 스마트폰으로 보고 계셔서 스마트폰 방법(슬라이드메시지)을 먼저 보여드려요. 다른 앱도 고를 수 있어요.":"💻 지금 컴퓨터로 보고 계셔서 컴퓨터 방법을 먼저 보여드려요.");
+const KMI=`<div class="kmi"><div class="kmic">🎬</div><div><h3>휴대폰 + 키네마스터로 영상 만들기</h3><p>휴대폰 <b>크롬을 PC 버전(데스크톱 사이트)</b>으로 바꿔 제미나이 노트북에서 슬라이드를 만들고(1~6단계), <b>7단계부터 키네마스터</b>로 영상을 만들어요. 단계마다 <i class="rc">빨간 동그라미</i> 안의 버튼이 <b>누를 곳</b>이에요. 위치·모양·색을 보고 찾아 누르세요.</p><p class="kms">키네마스터는 업데이트로 메뉴 이름이 조금 바뀔 수 있어요. 비슷한 이름과 모양의 버튼을 찾아 누르면 돼요.</p></div></div>`;
+const SOLOI=`<div class="kmi"><div class="kmic">📱</div><div><h3>스마트폰만으로 만들기 (제미나이 노트북 없이)</h3><p><b>제미나이 앱</b>으로 자막이 들어간 그림을 한 장씩 만들고(1~10단계), <b>키네마스터</b>로 영상을 완성해요(11단계부터). 컴퓨터가 없어도 돼요. 단계마다 <i class="rc">빨간 동그라미</i> 안의 버튼이 <b>누를 곳</b>이에요.</p><p class="kms">위에서 노래를 고르고 <b>프롬프트 만들기</b>를 먼저 누르세요. 그러면 2번 맨 아래에 <b>🎬 장면별 그림 프롬프트</b> 카드가 생겨요.</p></div></div>`;
+const SCI=`<div class="kmi"><div class="kmic">🌈</div><div><h3>스쿰파(Scoompa Video)로 쉽게 만들기</h3><p><b>제미나이 앱</b>으로 자막이 들어간 그림을 한 장씩 만들고(1~10단계), <b>Scoompa Video</b> 앱으로 영상을 완성해요(11단계부터). 사진 고르고 → 스타일 고르고 → 음악 넣고 → 저장하면 끝이라 <b>키네마스터보다 단계가 적고 쉬워요.</b> 단계마다 <i class="rc">빨간 동그라미</i> 안의 버튼이 <b>누를 곳</b>이에요.</p><p class="kms">안드로이드 휴대폰용 앱이에요. 무료 버전은 광고와 작은 워터마크가 있어요. 앱 업데이트로 버튼 이름이 조금 다를 수 있으니 비슷한 이름과 모양을 찾아 누르세요.</p></div></div>`;
+const SMI=`<div class="kmi"><div class="kmic">💌</div><div><h3>슬라이드메시지로 가장 쉽게 만들기</h3><p><b>제미나이 앱</b>으로 자막이 들어간 그림을 한 장씩 만들고(1~10단계), <b>슬라이드메시지</b> 앱으로 영상을 완성해요(11단계부터). 사진 고르고 → 시간·음악 정하고 → 저장하면 끝이라 <b>가장 쉬워요.</b> 완성 영상에 <b>워터마크가 없어요.</b> 단계마다 <i class="rc">빨간 동그라미</i> 안의 버튼이 <b>누를 곳</b>이에요.</p><p class="kms">안드로이드 휴대폰용 무료 앱이에요(광고 있음). 이 앱은 2024년 8월 이후 큰 업데이트가 없어서 최신 휴대폰에서 메뉴 모양이 조금 다를 수 있어요.</p></div></div>`;
+const FEAT={
+km:["키네마스터",[
+ ["기본 편집","⏱","사진 길이 바꾸기","사진이 너무 빨리·늦게 넘어갈 때","사진 한 장이 화면에 보이는 시간을 늘리거나 줄이는 기능이에요.",["아래 줄에서 사진을 누르면 노란 테두리가 생겨요.","테두리 <b>오른쪽 끝 손잡이</b>를 끌어 늘리거나 줄입니다.","사진 위에 보이는 초를 보며 맞춥니다."],"<i class=rc>▮</i> 노란 테두리 <b>오른쪽 끝</b>"],
+ ["기본 편집","↕","사진 순서 바꾸기","순서가 틀렸을 때","아래 줄에 놓인 사진의 차례를 바꾸는 기능이에요.",["옮길 사진을 <b>길게 누릅니다.</b>","손을 떼지 말고 원하는 자리로 끌어갑니다.","손을 떼면 그 자리에 들어가요."],"<i class=rc>☝ 길게 누르기</i> 사진 위"],
+ ["기본 편집","✂️","자르기·나누기(가위)","한 클립을 둘로 나누거나 앞뒤를 자를 때","선택한 클립을 지금 위치에서 나누거나, 앞·뒤를 잘라내는 기능이에요.",["자를 클립을 누르고, 자를 위치로 아래 줄을 옮깁니다.","오른쪽 메뉴의 <b>가위</b>를 누릅니다.","<b>왼쪽 자르기 / 오른쪽 자르기 / 나누기</b> 중 하나를 고릅니다."],"<i class=rc>✂ 가위</i> 사진을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴 (가위 모양)"],
+ ["기본 편집","🗑","지우기·복제하기","필요 없는 사진을 빼거나 같은 사진을 하나 더 쓸 때","클립을 지우거나 똑같이 하나 더 만드는 기능이에요.",["클립을 누릅니다.","지우려면 <b>휴지통</b>을, 하나 더 만들려면 <b>복제</b>를 누릅니다.","여러 개를 한 번에 고르려면 클립을 길게 눌러 <b>여러 개 선택</b>을 씁니다."],"<i class=rc>🗑 휴지통</i> 사진을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴 (네모 휴지통 모양)"],
+ ["기본 편집","↶","실수 되돌리기","잘못 눌렀을 때","바로 전에 한 일을 취소하는 기능이에요.",["화면의 <b>되돌리기(↶)</b>를 누릅니다.","누를 때마다 한 단계씩 앞으로 돌아가요.","다시 하려면 <b>다시 실행(↷)</b>을 누릅니다."],"<i class=rc>↶</i> 편집 화면의 <b>굽은 왼쪽 화살표</b>"],
+ ["기본 편집","💾","다음에 이어서 하기","오늘 다 못 만들었을 때","만들던 영상은 자동으로 저장되어 언제든 다시 열 수 있어요.",["그냥 앱을 닫아도 저절로 저장돼요.","키네마스터를 다시 열면 첫 화면에 <b>프로젝트</b> 목록이 보여요.","이어서 만들 영상을 누르면 그대로 열려요."],"<i class=rc>프로젝트</i> 첫 화면 목록"],
+ ["기본 편집","📱","화면 비율 바꾸기(세로 쇼츠)","휴대폰 세로 화면용 영상이 필요할 때","키네마스터는 16:9, 9:16, 1:1, 4:5, 3:4, 4:3, 2.35:1 화면비를 지원해요.",["새 프로젝트를 만들 때 화면 비율을 고릅니다.","세로 쇼츠는 <b>9:16</b>(세로로 긴 네모)을 고릅니다.","우리 그림은 가로라서 세로로 만들면 위아래가 비어 보일 수 있어요."],"<i class=rc>9:16</i> 새 프로젝트 화면 비율"],
+ ["글자·자막","✏️","글자(자막) 넣기","그림에 없는 말을 더 쓰고 싶을 때","화면 위에 글자를 한 겹(레이어) 올리는 기능이에요.",["글을 넣을 위치로 아래 줄을 옮깁니다.","오른쪽 둥근 메뉴의 <b>레이어</b> → <b>텍스트</b>를 누릅니다.","글을 쓰고 <b>확인</b> → 화면의 글자를 끌어 자리를 옮기고, 노란 테두리 길이로 나오는 시간을 정합니다."],"<i class=rc>레이어</i> → <i class=rc>T 텍스트</i>"],
+ ["글자·자막","🔠","글꼴·색·테두리 꾸미기","글씨를 크게·예쁘게 할 때","여러 언어의 글꼴 수백 가지와 색, 테두리, 그림자로 글씨를 꾸미는 기능이에요.",["글자 레이어를 누릅니다.","오른쪽 메뉴에서 <b>글꼴</b>, <b>색상</b>, <b>윤곽선</b>, <b>그림자</b>를 차례로 고릅니다.","시니어 영상은 <b>굵은 글꼴 + 흰 글자 + 검은 윤곽선</b>이 가장 잘 보여요."],"<i class=rc>Aa 글꼴</i> 글자를 누르면 <b>화면 오른쪽</b>에 나오는 메뉴"],
+ ["글자·자막","💬","자동 자막 (AI)","목소리를 녹음한 영상에 자막을 자동으로 달 때","영상 속 말소리를 AI가 알아듣고 자막으로 바꿔 주는 기능이에요.",["타임라인의 영상(또는 녹음) 클립을 누릅니다.","옵션에서 <b>자동 자막</b>을 누릅니다. 처음에는 <b>에셋 스토어 › 플러그인 › 자동 캡션</b>에서 한국어를 내려받아야 해요.","생긴 자막을 눌러 틀린 글자를 고칩니다."],"<i class=rc>자동 자막</i> 영상 줄을 누르면 <b>화면 오른쪽</b>에 나오는 옵션"],
+ ["꾸미기","🎨","필터(색감) 바꾸기","사진 색을 따뜻하게·밝게 바꿀 때","사진 전체의 색 분위기를 한 번에 바꾸는 기능이에요.",["사진을 누릅니다.","오른쪽 메뉴에서 <b>필터</b>를 누릅니다.","마음에 드는 필터를 누르고 <b>✓</b>를 누릅니다."],"<i class=rc>필터</i> 사진을 누르면 <b>화면 오른쪽</b>에 세로로 나오는 메뉴"],
+ ["꾸미기","🌈","색 조정(밝기·선명도)","사진이 어둡거나 흐릴 때","밝기, 대비, 채도를 손으로 맞추는 색 보정 기능이에요.",["사진을 누릅니다.","오른쪽 메뉴에서 <b>색 조정</b>을 누릅니다.","<b>밝기</b>, <b>채도</b> 막대를 조금씩 끌어 맞추고 <b>✓</b>를 누릅니다."],"<i class=rc>색 조정</i> 사진을 누르면 <b>화면 오른쪽</b>에 세로로 나오는 메뉴"],
+ ["꾸미기","🌅","사진 천천히 확대(팬 & 줌)","사진이 살아 움직이는 느낌을 줄 때","사진이 천천히 다가오거나 옆으로 흐르게 만드는 기능이에요.",["사진을 누릅니다.","오른쪽 메뉴에서 <b>팬 & 줌</b>을 누릅니다.","시작 화면과 끝 화면을 정하고 <b>✓</b>를 누릅니다."],"<i class=rc>팬 & 줌</i> 사진을 누르면 <b>화면 오른쪽</b>에 세로로 나오는 메뉴"],
+ ["꾸미기","✨","장면 바뀜 효과(전환)","사진과 사진 사이를 부드럽게 이을 때","에셋 스토어에 전환 효과가 수백 가지 있어요.",["사진 사이의 <b>작은 + 네모</b>를 누릅니다.","효과를 고르고 <b>✓</b>를 누릅니다.","효과 옆 다운로드 표시가 있으면 먼저 내려받습니다."],"<i class=rc>+</i> 사진 <b>사이</b>의 작은 네모"],
+ ["꾸미기","😀","스티커·클립 그래픽","하트·꽃·움직이는 장식을 더할 때","멈춘 스티커와 움직이는 스티커, 애니메이션 장식을 붙이는 기능이에요.",["오른쪽 둥근 메뉴의 <b>레이어</b> → <b>스티커</b>(또는 <b>클립 그래픽</b>)를 누릅니다.","마음에 드는 것을 고릅니다.","화면에서 끌어 자리와 크기를 정합니다."],"<i class=rc>레이어</i> → <i class=rc>스티커</i>"],
+ ["꾸미기","🎬","템플릿으로 빨리 만들기","처음부터 만들기 어려울 때","남이 만든 영상 틀(템플릿)에 내 사진만 바꿔 넣는 기능이에요.",["첫 화면에서 <b>템플릿</b>(Mix) 목록을 둘러봅니다.","마음에 드는 것을 누르고 <b>사용</b>을 누릅니다.","안의 사진을 내 그림으로 바꿉니다."],"<i class=rc>템플릿</i> 키네마스터 <b>첫 화면</b> 위쪽 목록"],
+ ["소리","🎵","무료 배경음악 고르기","휴대폰에 노래가 없을 때","에셋 스토어에 1,800곡이 넘는 음악이 있어요.",["오른쪽 둥근 메뉴의 <b>오디오</b>를 누릅니다.","<b>음악 에셋</b>(에셋 스토어)에서 마음에 드는 곡을 내려받습니다.","곡을 고르고 <b>+</b>를 누릅니다."],"<i class=rc>♪ 오디오</i> 오른쪽 둥근 메뉴"],
+ ["소리","🔊","음악 소리 줄이기","음악이 너무 클 때","오디오 트랙마다 소리 크기를 따로 맞추는 기능이에요.",["아래 줄에서 <b>음악 줄</b>을 누릅니다.","오른쪽 메뉴에서 <b>음량</b>(스피커 모양)을 누릅니다.","막대를 끌어 소리를 맞추고 <b>✓</b>를 누릅니다."],"<i class=rc>🔊 음량</i> 음악 줄을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴"],
+ ["소리","📉","끝부분 소리 서서히 줄이기","노래가 뚝 끊기지 않게 할 때","영상이 끝날 때 음악이 자연스럽게 작아지게 하는 기능이에요.",["음악 줄을 누릅니다.","오른쪽 메뉴에서 <b>상세 볼륨</b>(볼륨 조절선)을 누릅니다.","끝부분 점을 아래로 내려 소리가 점점 작아지게 합니다."],"<i class=rc>상세 볼륨</i> 음악 줄을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴"],
+ ["소리","🎤","내 목소리 녹음","인사말·설명을 넣을 때","영상에 직접 목소리를 녹음해 넣는 기능이에요.",["아래 줄을 넣을 위치로 옮깁니다.","오른쪽 둥근 메뉴의 <b>녹음</b>(마이크)을 누릅니다.","<b>시작</b>을 누르고 말한 뒤 <b>정지</b>를 누릅니다."],"<i class=rc>🎤 녹음</i> 오른쪽 둥근 메뉴"],
+ ["소리","🗣","글을 목소리로(AI 음성)","녹음 대신 글을 읽어 주게 할 때","입력한 글을 자연스러운 AI 목소리로 바꿔 주는 기능이에요.",["글자 레이어나 오디오 메뉴에서 <b>텍스트 음성 변환</b>(AI 보이스)을 찾습니다.","읽을 글을 쓰고 목소리를 고릅니다.","<b>만들기</b>를 누르면 목소리가 아래 줄에 들어가요."],"<i class=rc>AI 보이스</i> 음표 모양 <b>오디오</b> 또는 글자 메뉴 안"],
+ ["소리","🎭","목소리 바꾸기·효과음","재미있는 목소리나 박수 소리를 넣을 때","녹음한 목소리를 로봇·저음·고음으로 바꾸거나 효과음을 넣는 기능이에요.",["녹음 클립을 누르고 <b>음성 변조</b>를 고릅니다.","효과음은 <b>오디오</b> → <b>효과음</b>에서 고릅니다.","미리 듣고 <b>✓</b>를 누릅니다."],"<i class=rc>음성 변조</i> 녹음 줄을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴"],
+ ["소리","🎚","잡음 없애기·보컬 분리 (AI)","녹음에 잡음이 많거나 반주만 필요할 때","AI가 소음을 지우거나, 노래에서 목소리와 반주를 나눠 주는 기능이에요.",["오디오 클립을 누릅니다.","메뉴에서 <b>잡음 제거</b> 또는 <b>보컬 분리</b>를 누릅니다. (처음엔 플러그인을 내려받아야 할 수 있어요)","결과를 들어 보고 <b>✓</b>를 누릅니다."],"<i class=rc>잡음 제거</i> 소리 줄을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴"],
+ ["AI 기능","🧍","배경 지우기(매직 리무버)","인물 사진의 배경을 바꾸고 싶을 때","AI가 인물을 배경에서 떼어 내 주는 기능이에요.",["사진(인물)을 누릅니다.","메뉴에서 <b>매직 리무버</b>를 누릅니다.","배경이 지워지면 아래에 다른 배경 사진을 깔 수 있어요."],"<i class=rc>매직 리무버</i> 사진을 누르면 <b>화면 오른쪽</b>에 세로로 나오는 메뉴"],
+ ["AI 기능","🖌","AI 스타일","사진을 그림 느낌으로 바꿀 때","사진에 예술 그림 같은 효과를 입히는 AI 기능이에요.",["사진을 누릅니다.","메뉴에서 <b>AI 스타일</b>을 누릅니다.","스타일을 고르고 <b>✓</b>를 누릅니다."],"<i class=rc>AI 스타일</i> 사진을 누르면 <b>화면 오른쪽</b>에 세로로 나오는 메뉴"],
+ ["AI 기능","🔍","화질 좋게(슈퍼 레졸루션)","흐린 영상을 선명하게 할 때","AI로 영상을 최대 4K까지 선명하게 키우는 기능이에요.",["영상 클립을 누릅니다.","메뉴에서 <b>화질 복원</b>(Super Resolution)을 누릅니다.","끝날 때까지 기다립니다."],"<i class=rc>화질 복원</i> 영상 줄을 누르면 <b>화면 오른쪽</b>에 나오는 메뉴"],
+ ["AI 기능","🎼","AI 음악 추천","어떤 음악이 어울릴지 모를 때","장면에 맞는 음악을 AI가 골라 주는 기능이에요.",["<b>오디오</b> 메뉴를 엽니다.","<b>음악 추천</b>(Music Match)을 누릅니다.","추천 곡을 들어 보고 마음에 드는 곡을 넣습니다."],"<i class=rc>음악 추천</i> 오른쪽 둥근 메뉴의 <b>음표 모양 오디오</b> 안"],
+ ["저장·공유","⬆","화질 골라 저장(내보내기)","완성 영상을 저장할 때","최대 4K 60프레임까지 저장할 수 있어요. 수업용은 1080p면 충분해요.",["오른쪽 위 <b>내보내기</b>를 누릅니다.","해상도 <b>1080p</b>, 프레임 <b>30</b>을 고릅니다.","<b>동영상으로 저장</b>을 누릅니다."],"<i class=rc>⇪ 내보내기</i> 오른쪽 위"]],
+ "AI 기능은 휴대폰 안에서 돌아가서 메모리(RAM) 4GB 이상인 휴대폰이 필요해요. 일부는 유료이거나 처음에 내려받기가 필요해요. 무료 버전은 영상에 워터마크가 들어가요."],
+sc:["스쿰파",[
+ ["기본 편집","📷","사진 넣기 (갤러리·카메라·인터넷)","사진을 더 넣고 싶을 때","갤러리 사진뿐 아니라 카메라로 바로 찍거나 인터넷에서 가져올 수도 있어요. 짧은 영상도 섞을 수 있어요.",["편집 화면에서 <b>+</b>를 누릅니다.","<b>갤러리</b>, <b>카메라</b>, <b>웹</b> 중 하나를 고릅니다.","사진을 골라 <b>✓</b>를 누릅니다."],"<i class=rc>+</i> 편집 화면"],
+ ["기본 편집","↕","사진 순서 바꾸기·지우기","순서가 틀렸을 때","사진을 끌어서 차례를 바꾸는 기능이에요.",["사진을 <b>길게 눌러</b> 원하는 자리로 끌어 놓습니다.","지울 사진은 눌러서 <b>휴지통</b>을 누릅니다.","미리보기로 순서를 확인합니다."],"<i class=rc>☝ 길게 누르기</i> 사진 위"],
+ ["기본 편집","⏱","속도 바꾸기","사진이 너무 빨리 넘어갈 때","전체 사진이 넘어가는 빠르기를 정하는 기능이에요.",["아래 메뉴에서 <b>속도</b>(또는 <b>길이</b>)를 누릅니다.","<b>느리게</b> 쪽으로 옮깁니다.","미리보기로 확인합니다."],"<i class=rc>⏱ 속도</i> 아래쪽 메뉴"],
+ ["꾸미기","✨","스타일 바꾸기","영상 분위기를 한 번에 바꿀 때","장면이 바뀌는 모양과 움직임을 한 번에 정하는 기능이에요. 스쿰파의 가장 큰 장점이에요.",["아래 메뉴에서 <b>스타일</b>을 누릅니다.","하나를 누르면 <b>모든 사진에 한 번에</b> 바뀌어요.","자물쇠 표시는 유료예요."],"<i class=rc>✨ 스타일</i> 아래쪽 메뉴"],
+ ["꾸미기","🖼","움직이는 액자(프레임)","사진 둘레를 꾸밀 때","사진 둘레에 움직이는 장식 액자를 씌우는 기능이에요.",["아래 메뉴에서 <b>프레임</b>을 누릅니다.","마음에 드는 액자를 고릅니다.","필요 없으면 <b>없음</b>을 고릅니다."],"<i class=rc>🖼 프레임</i> 아래쪽 메뉴"],
+ ["꾸미기","🎨","필터(색감)","사진 색을 바꿀 때","사진 색 분위기를 바꾸는 기능이에요.",["사진 하나를 누릅니다.","<b>필터</b>를 누르고 하나를 고릅니다.","<b>✓</b>를 누릅니다."],"<i class=rc>필터</i> 사진 하나를 누르면 나오는 메뉴(화면 <b>아래쪽</b>에 아이콘이 줄지어 보여요)"],
+ ["꾸미기","😀","스티커 (100가지 넘게)","하트·꽃 같은 그림을 더할 때","100가지가 넘는 스티커를 사진 위에 붙이는 기능이에요.",["사진 하나를 누릅니다.","<b>스티커</b>를 누르고 고릅니다.","손가락으로 끌어 자리와 크기를 정합니다."],"<i class=rc>스티커</i> 사진 하나를 누르면 나오는 메뉴(화면 <b>아래쪽</b>에 아이콘이 줄지어 보여요)"],
+ ["글자","✏️","글자 넣기 (글꼴 55가지 넘게)","사진에 짧은 말을 더할 때","55가지가 넘는 글꼴로 사진 위에 글을 쓰는 기능이에요.",["글을 넣을 사진 하나를 누릅니다.","<b>텍스트</b>(T)를 누르고 글을 씁니다.","글꼴과 색을 고르고 <b>✓</b>를 누릅니다."],"<i class=rc>T 텍스트</i> 사진 하나를 누르면 나오는 메뉴(화면 <b>아래쪽</b>에 아이콘이 줄지어 보여요)"],
+ ["글자","💫","글자 움직임(애니메이션)","글자가 나타나는 모습을 바꿀 때","글자가 날아오거나 서서히 나타나게 하는 기능이에요.",["글자를 누릅니다.","<b>애니메이션</b>을 누르고 하나를 고릅니다.","미리보기로 확인합니다."],"<i class=rc>애니메이션</i> 글자를 누르면 나오는 메뉴(화면 <b>아래쪽</b>)"],
+ ["소리","♪","음악 넣기·바꾸기","노래를 넣거나 바꿀 때","앱에 있는 음악이나 휴대폰에 저장한 노래를 넣는 기능이에요.",["아래 메뉴의 <b>음악</b>을 누릅니다.","앱 음악을 고르거나 <b>내 음악</b>에서 휴대폰 노래를 고릅니다.","<b>✓</b>를 누릅니다."],"<i class=rc>♪ 음악</i> 아래쪽 메뉴"],
+ ["소리","🔊","영상 클립 소리 조절","짧은 영상의 원래 소리가 클 때","영상 클립에 원래 있던 소리 크기를 따로 맞추는 기능이에요.",["영상 클립을 누릅니다.","<b>소리</b>(볼륨)를 누릅니다.","막대를 끌어 맞춥니다."],"<i class=rc>🔊</i> 영상 클립을 누르면 나오는 메뉴(화면 <b>아래쪽</b>, 스피커 모양)"],
+ ["저장·공유","✏️","저장한 뒤 다시 고치기","만든 영상을 고치고 싶을 때","저장한 뒤에도 음악이나 사진을 처음부터 다시 하지 않고 고칠 수 있어요.",["앱 첫 화면에서 만든 영상을 누릅니다.","편집 화면이 다시 열려요.","고친 뒤 다시 저장합니다."],"<i class=rc>내 영상</i> 앱 첫 화면"],
+ ["저장·공유","📤","바로 공유하기","카카오톡 등으로 보낼 때","저장한 영상을 다른 앱으로 바로 보내는 기능이에요.",["저장이 끝나면 <b>공유</b>를 누릅니다.","<b>카카오톡</b> 등 보낼 앱을 고릅니다.","받는 사람(단톡방)을 고릅니다."],"<i class=rc>공유</i> 저장 후 화면"],
+ ["저장·공유","🚫","광고 닫기·워터마크","광고가 가릴 때, 워터마크를 없애고 싶을 때","무료 버전은 광고가 나오고 영상에 'Created with Scoompa Video'가 들어가요. 앱 안 결제(0.99~11.99달러)로 없앨 수 있어요.",["광고 화면 위쪽 구석의 <b>X</b>나 <b>닫기</b>를 찾습니다.","몇 초 기다려야 X가 나오는 광고도 있어요.","광고 속 <b>설치</b> 버튼은 누르지 마세요."],"<i class=rc>X</i> 광고 화면 <b>위쪽 구석</b>"]],
+ "안드로이드 8.0 이상 휴대폰에서 쓸 수 있어요."],
+sm:["슬라이드메시지",[
+ ["기본 편집","📷","사진 고르기 (장수 제한 없음)","사진을 더 넣고 싶을 때","사진 장수에 제한이 없어요. 사진 목록 제목 옆 화살표로 앨범을 바꿀 수 있어요.",["홈 화면의 <b>+</b>를 누릅니다.","목록 제목 옆 <b>작은 화살표</b>로 앨범을 고릅니다.","사진을 고르고 <b>오른쪽 위 체크</b>를 누릅니다."],"<i class=rc>+</i> 홈 화면"],
+ ["기본 편집","↕","정렬 (추가·삭제)","사진을 더 넣거나 뺄 때","고른 사진을 더하거나 빼는 메뉴예요.",["아래 메뉴에서 <b>정렬</b>을 누릅니다.","사진을 더하거나 지웁니다.","확인을 누릅니다."],"<i class=rc>정렬</i> 아래쪽 메뉴"],
+ ["기본 편집","🖼","화면 채우기·사진 맞춤","사진이 잘리거나 빈칸이 생길 때","사진을 화면 가득 채울지, 사진 전체가 보이게 할지 정하는 기능이에요.",["아래 메뉴에서 <b>정렬</b>을 누릅니다.","꽉 찬 화면은 <b>화면 채우기</b>를 고릅니다.","사진 전체를 보이게 하려면 <b>사진 맞춤</b>을 고릅니다."],"<i class=rc>정렬</i> 아래쪽 메뉴"],
+ ["기본 편집","⏱","사진 넘어가는 시간","사진이 너무 빨리·늦게 넘어갈 때","사진 한 장이 보이는 시간을 정하는 기능이에요.",["아래 메뉴의 <b>편집</b>에서 <b>시간</b>을 누릅니다.","시간을 늘리거나 줄입니다.","확인을 누릅니다."],"<i class=rc>⏱ 시간</i> 편집 메뉴"],
+ ["편지·자막","💌","편지 쓰기 (영상편지)","생일·명절 인사 영상을 만들 때","영상 위로 글이 천천히 올라가는, 이 앱의 대표 기능이에요. 명절인사, 기념일, 감사인사, 안부인사 영상에 좋아요.",["아래 메뉴에서 <b>편지</b>를 누릅니다.","글을 쓰거나, 다른 곳에서 복사한 글을 붙여 넣습니다. (붙여 넣은 뒤 띄어쓰기를 정리하세요)","<b>왼쪽 확인 체크</b>를 누릅니다."],"<i class=rc>💌 편지</i> 아래쪽 메뉴"],
+ ["편지·자막","📜","저장된 문구 쓰기","무슨 말을 쓸지 모를 때","앱에 미리 들어 있는 문구를 골라 쓰는 기능이에요.",["<b>편지</b> 메뉴를 엽니다.","저장된 문구 목록에서 마음에 드는 글을 고릅니다.","이름이나 날짜만 바꾸고 확인을 누릅니다."],"<i class=rc>편지</i> 메뉴 안의 문구 목록"],
+ ["편지·자막","🔠","편지 글씨 꾸미기","글씨를 크게·예쁘게 할 때","글이 올라가는 속도, 위치, 색, 글꼴, 글씨 크기를 정하는 기능이에요.",["편지 메뉴에서 <b>속도</b>로 글이 올라가는 빠르기를 정합니다.","<b>위치 정렬</b>, <b>색상</b>, <b>글꼴</b>, <b>글씨 크기</b>를 차례로 고릅니다.","<b>왼쪽 확인 체크</b>를 누릅니다."],"<i class=rc>편지</i> 메뉴 안의 설정"],
+ ["편지·자막","💬","자막 넣기","사진마다 짧은 설명을 달 때","편지와 달리 화면에 고정된 짧은 글을 넣는 기능이에요. 글꼴과 효과도 고를 수 있어요.",["아래 메뉴에서 <b>자막</b>을 누릅니다.","글을 쓰고 글꼴·효과를 고릅니다.","확인을 누릅니다."],"<i class=rc>💬 자막</i> 아래쪽 메뉴"],
+ ["꾸미기","🎨","배경 색 바꾸기","사진 둘레 빈칸 색을 바꿀 때","사진 뒤 바탕색을 고르는 기능이에요.",["아래 메뉴의 <b>편집</b>에서 <b>배경</b>을 누릅니다.","마음에 드는 색을 고릅니다.","확인을 누릅니다."],"<i class=rc>배경</i> 편집 메뉴"],
+ ["꾸미기","😀","이모티콘·스티커","하트·꽃 같은 그림을 더할 때","영상 위에 이모티콘과 스티커를 붙이는 기능이에요.",["아래 메뉴에서 <b>이모티콘</b>(스티커)을 누릅니다.","마음에 드는 것을 고릅니다.","끌어서 자리와 크기를 정합니다."],"<i class=rc>😀 이모티콘</i> 아래쪽 메뉴"],
+ ["소리","♪","배경음악 넣기","노래를 넣거나 바꿀 때","앱의 무료 배경음악이나 휴대폰에 저장한 노래를 넣는 기능이에요.",["아래 메뉴에서 <b>음악</b>을 누릅니다.","<b>무료 배경음악</b>이나 <b>저장된 음악</b>을 고릅니다.","확인을 누릅니다."],"<i class=rc>♪ 음악</i> 아래쪽 메뉴"],
+ ["저장·공유","✏️","만든 영상 다시 고치기","만든 뒤 고칠 곳이 생겼을 때","만든 영상은 홈 화면에 남아 있어서 언제든 다시 고칠 수 있어요.",["앱 <b>홈 화면</b>에서 만든 영상을 찾습니다.","<b>연필 모양</b>을 누릅니다.","고친 뒤 다시 저장·공유합니다."],"<i class=rc>✏ 연필</i> 홈 화면의 영상 옆"],
+ ["저장·공유","📤","카카오톡으로 바로 보내기","만든 영상을 가족에게 보낼 때","워터마크 없는 영상을 바로 보낼 수 있어요.",["편집 화면의 <b>공유하기</b>를 누릅니다.","<b>카카오톡</b>을 고릅니다.","보낼 사람이나 단톡방을 고르고 확인을 누릅니다."],"<i class=rc>공유하기</i> 편집 화면"]],
+ "무료 앱(광고 있음)이고 완성 영상에 워터마크가 없어요. 녹음한 파일(m4a, wav)을 음악으로 넣으면 소리가 빠르고 높게 들린다는 사용자 후기가 있어요. 노래는 MP3로 넣으세요."]};
+const RES={
+km:{
+"사진 길이 바꾸기":"손잡이를 끄는 동안 사진 칸이 길어지거나 짧아지고, 사진 위에 '7.0초'처럼 숫자가 바뀌어 보여요. 사진 그림은 그대로이고 보이는 시간만 달라져요.",
+"사진 순서 바꾸기":"길게 누르면 사진 칸이 살짝 떠오르고, 끄는 대로 다른 사진들이 옆으로 비켜나요. 손을 떼면 새 자리에 쏙 들어가요.",
+"자르기·나누기(가위)":"'나누기'를 고르면 한 칸이 두 칸으로 갈라지고 가운데에 작은 + 네모가 생겨요. '왼쪽·오른쪽 자르기'를 고르면 그쪽 부분이 사라져 칸이 짧아져요.",
+"지우기·복제하기":"휴지통을 누르면 그 사진 칸이 사라지고 뒤 사진들이 앞으로 당겨져요. 복제를 누르면 바로 옆에 똑같은 사진 칸이 하나 더 생겨요.",
+"실수 되돌리기":"누르는 순간 바로 전 모습으로 돌아가요. 지운 사진이 다시 나타나거나 옮긴 사진이 원래 자리로 돌아와요.",
+"다음에 이어서 하기":"첫 화면에 내 영상의 첫 장면 그림이 작은 네모(썸네일)로 보이고, 누르면 마지막에 작업하던 화면 그대로 열려요.",
+"화면 비율 바꾸기(세로 쇼츠)":"9:16을 고르면 가운데 화면이 세로로 길어져요. 가로 그림을 넣으면 그림 위아래에 검은(또는 흐린) 빈칸이 생겨요.",
+"글자(자막) 넣기":"가운데 화면 위에 글자가 나타나고, 글자 둘레에 네모 테두리와 모서리 손잡이가 생겨요. 아래 줄에는 사진 줄 위에 글자 줄이 한 줄 더 생겨요.",
+"글꼴·색·테두리 꾸미기":"글꼴이나 색을 누를 때마다 가운데 화면의 글자 모양이 바로 바뀌어 미리 보여요. 윤곽선을 넣으면 글자 둘레에 진한 테두리가 생겨 또렷해져요.",
+"자동 자막 (AI)":"잠시 '분석 중' 표시가 나온 뒤, 말소리가 있는 부분마다 글자 줄이 자동으로 생기고 화면 아래에 자막이 나타나요.",
+"필터(색감) 바꾸기":"필터 이름을 누를 때마다 사진 전체 색이 바로 바뀌어 보여요. 예를 들어 따뜻한 필터는 누렇게, 흑백 필터는 회색으로 변해요. ✓를 눌러야 확정돼요.",
+"색 조정(밝기·선명도)":"막대를 오른쪽으로 끌면 사진이 밝아지거나 색이 진해지고, 왼쪽으로 끌면 어두워지거나 색이 옅어져요. 끄는 동안 바로 바뀌어 보여요.",
+"사진 천천히 확대(팬 & 줌)":"화면이 둘로 나뉘어 '시작'과 '끝' 네모가 보여요. 끝 네모를 작게 하면 재생할 때 사진이 천천히 다가오는(확대되는) 모습이 돼요.",
+"장면 바뀜 효과(전환)":"작은 + 네모가 효과 그림 아이콘으로 바뀌고, 재생하면 앞 사진에서 뒤 사진으로 넘어갈 때 큐브처럼 돌거나 서서히 겹치며 바뀌어요.",
+"스티커·클립 그래픽":"가운데 화면에 스티커가 나타나고 둘레에 네모 테두리와 손잡이가 생겨요. 움직이는 스티커는 재생할 때 반짝이거나 흔들려요.",
+"템플릿으로 빨리 만들기":"템플릿 안의 사진 자리에 '바꾸기' 표시가 생기고, 내 그림을 고르면 그 자리에 내 그림이 들어가며 효과·음악은 템플릿 그대로 남아요.",
+"무료 배경음악 고르기":"곡을 누르면 미리 듣기가 흘러나오고, +를 누르면 사진 줄 아래에 초록빛 음악 줄이 생겨요.",
+"음악 소리 줄이기":"막대를 끄는 대로 숫자(예: 100 → 50)가 바뀌고, 재생하면 음악 소리가 작아져요. 사진은 바뀌지 않아요.",
+"끝부분 소리 서서히 줄이기":"음악 줄 위에 선과 점이 나타나요. 끝 점을 내리면 선이 아래로 기울어지고, 재생하면 끝으로 갈수록 소리가 점점 작아져요.",
+"내 목소리 녹음":"녹음하는 동안 빨간 표시와 시간이 흐르고, 끝나면 사진 줄 아래에 목소리 줄(보라·주황색 등)이 생겨요.",
+"글을 목소리로(AI 음성)":"만들기를 누르면 잠시 기다린 뒤 아래 줄에 새 소리 줄이 생기고, 재생하면 입력한 글을 AI 목소리가 읽어 줘요.",
+"목소리 바꾸기·효과음":"음성 변조를 고르면 같은 녹음이 로봇·굵은 목소리·높은 목소리로 바뀌어 들려요. 효과음은 짧은 소리 줄로 추가돼요.",
+"잡음 없애기·보컬 분리 (AI)":"처리가 끝나면 '쉬익' 하는 잡음이 줄어든 소리로 바뀌어요. 보컬 분리는 노래가 '목소리 줄'과 '반주 줄' 두 줄로 나뉘어요.",
+"배경 지우기(매직 리무버)":"잠시 뒤 인물만 남고 배경이 투명(바둑판 무늬 또는 검정)으로 바뀌어요. 아래에 다른 사진을 깔면 그 사진이 새 배경이 돼요.",
+"AI 스타일":"스타일을 누르면 잠시 뒤 사진이 수채화·만화·그림 같은 느낌으로 바뀌어 보여요. 마음에 안 들면 다른 스타일을 누르면 돼요.",
+"화질 좋게(슈퍼 레졸루션)":"진행 막대가 끝나면 흐릿하던 영상의 윤곽과 글자가 더 또렷하게 보여요. 시간이 꽤 걸릴 수 있어요.",
+"AI 음악 추천":"영상 분위기에 맞는 곡 목록이 나와요. 곡을 누르면 미리 듣기가 되고, 넣으면 아래에 음악 줄이 생겨요.",
+"화질 골라 저장(내보내기)":"저장을 누르면 진행률(%) 막대가 차오르고, 끝나면 '저장 완료'와 함께 갤러리에 새 영상이 생겨요."},
+sc:{
+"사진 넣기 (갤러리·카메라·인터넷)":"고른 사진들이 편집 화면 아래 사진 목록 끝에 작은 네모로 줄줄이 붙어요.",
+"사진 순서 바꾸기·지우기":"길게 누른 사진이 살짝 커지며 떠오르고, 끄는 대로 다른 사진이 비켜나요. 휴지통을 누르면 그 사진이 목록에서 사라져요.",
+"속도 바꾸기":"느리게로 옮기면 미리보기에서 사진이 더 오래 머물렀다 넘어가요. 전체 영상 길이(초)도 늘어나요.",
+"스타일 바꾸기":"스타일을 누르는 순간 미리보기가 다시 재생되며, 사진이 바뀌는 모양(밀려나기·회전·확대 등)이 통째로 바뀌어 보여요.",
+"움직이는 액자(프레임)":"사진 둘레에 꽃·하트·필름 같은 테두리가 생기고, 재생하면 테두리 장식이 반짝이거나 움직여요.",
+"필터(색감)":"필터를 누르는 대로 그 사진의 색이 따뜻하게·차갑게·흑백 등으로 바로 바뀌어 보여요.",
+"스티커 (100가지 넘게)":"사진 위에 스티커가 나타나고, 두 손가락으로 벌리면 커지고 오므리면 작아져요.",
+"글자 넣기 (글꼴 55가지 넘게)":"사진 위에 글자가 나타나요. 글꼴을 누를 때마다 글자 모양이 바로 바뀌어 보여요.",
+"글자 움직임(애니메이션)":"재생하면 글자가 옆에서 날아오거나, 서서히 나타나거나, 통통 튀며 나타나요.",
+"음악 넣기·바꾸기":"곡을 고르면 미리보기가 그 음악과 함께 다시 재생돼요. 사진은 그대로예요.",
+"영상 클립 소리 조절":"막대를 끄는 대로 그 영상의 원래 소리가 커지거나 작아져요.",
+"저장한 뒤 다시 고치기":"첫 화면의 내 영상 네모를 누르면 사진·음악·스타일이 그대로 담긴 편집 화면이 다시 열려요.",
+"바로 공유하기":"공유를 누르면 화면 아래에서 앱 목록(카카오톡 등)이 올라와요.",
+"광고 닫기·워터마크":"X를 누르면 광고가 사라지고 원래 화면으로 돌아와요. 무료로 저장한 영상에는 구석에 'Created with Scoompa Video' 글자가 보여요."},
+sm:{
+"사진 고르기 (장수 제한 없음)":"고른 사진에 숫자나 체크 표시가 붙고, 체크를 누르면 바로 슬라이드 영상이 재생되기 시작해요.",
+"정렬 (추가·삭제)":"고른 사진들이 작은 네모로 한 화면에 모여 보이고, 지운 사진은 목록에서 사라져요.",
+"화면 채우기·사진 맞춤":"화면 채우기는 그림이 화면을 꽉 채우고(가장자리가 조금 잘릴 수 있어요), 사진 맞춤은 그림 전체가 보이는 대신 둘레에 빈칸이 생겨요.",
+"사진 넘어가는 시간":"시간을 늘리면 사진이 더 오래 머물다 넘어가고, 줄이면 빨리 넘어가요.",
+"편지 쓰기 (영상편지)":"확인을 누르면 사진 위로 쓴 글이 아래에서 위로 천천히 올라가며 지나가요. 영화 끝 자막처럼 흘러가요.",
+"저장된 문구 쓰기":"고른 문구가 편지 칸에 바로 채워지고, 재생하면 그 글이 화면 위로 올라가요.",
+"편지 글씨 꾸미기":"속도를 높이면 글이 빨리 올라가고, 색·글꼴·크기를 바꾸면 올라가는 글의 모양이 바로 바뀌어 보여요.",
+"자막 넣기":"사진 위 정해진 자리에 글이 멈춰 있는 모양으로 나타나요. 편지처럼 올라가지 않아요.",
+"배경 색 바꾸기":"사진 둘레의 빈칸(또는 사진 뒤 바탕)이 고른 색으로 바뀌어요. '사진 맞춤'일 때 잘 보여요.",
+"이모티콘·스티커":"사진 위에 이모티콘이 나타나고, 끌어서 옮기거나 크기를 바꿀 수 있어요.",
+"배경음악 넣기":"고른 음악이 미리보기와 함께 흘러나와요. 사진은 그대로예요.",
+"만든 영상 다시 고치기":"연필을 누르면 만들던 사진·편지·음악이 그대로 담긴 편집 화면이 다시 열려요.",
+"카카오톡으로 바로 보내기":"카카오톡을 고르면 카카오톡이 열리고 보낼 사람(단톡방)을 고르는 화면이 나와요."}};
+function featHTML(k){const f=FEAT[k];if(!f)return"";let g="";const body=f[1].map(x=>{const head=x[0]!==g?(g=x[0],`<h4 class="fg">${x[0]}</h4>`):"";return head+`<details class="fc"><summary><span class="fi">${x[1]}</span><span class="ft">${x[2]}<small>${x[3]}</small></span></summary><p class="fd">💡 <b>이런 기능이에요</b> · ${x[4]}</p><div class="tap ftap"><span class="tl">👆 아이콘 위치·모양</span> ${x[6]}</div><ol>${x[5].map(s=>`<li>${s}</li>`).join("")}</ol>${(RES[k]||{})[x[2]]?`<p class="fres">👀 <b>누르면 이렇게 바뀌어요</b> · ${RES[k][x[2]]}</p>`:""}</details>`}).join("");return `<div class="feat"><h3>🧰 ${f[0]} 기능 자세히 · 쉽게 따라하기 (${f[1].length}가지)</h3><p class="fsub">영상을 다 만든 다음, 더 꾸미고 싶을 때 <b>필요한 기능 하나만</b> 눌러 열어 보세요. 처음에는 위의 순서만 따라 해도 충분해요.</p>${f[2]?`<p class="fwarn">ℹ️ ${f[2]}</p>`:""}${body}<p class="fnote">기능 이름과 위치는 앱 업데이트로 조금 바뀔 수 있어요. 비슷한 이름과 모양을 찾아 누르세요.</p></div>`}
+const S15=[
+ ["🎵","생성기에서 준비하기",["위 1번에서 노래를 고릅니다.","<b>장면 수</b>에서 <b>15장</b>을 누릅니다. (가사를 넣었다면 <b>🤖 자동</b>)","<b>프롬프트 만들기</b>를 누릅니다."],"15장을 고르면 <b>꼭 읽어 주세요 1장 + 표지 1장 + 장면 14장 = 모두 16장</b>이 만들어져요.","<i class=rc>15장</i> 장면 수 버튼 → <i class=rc>프롬프트 만들기</i> 분홍 큰 버튼"],
+ ["✍️","소스 글 준비하기",["<b>가사가 없으면</b>: [가]를 제미나이에 보내고, 제미나이의 <b>답 전체</b>를 복사합니다.","<b>가사가 있으면</b>: [가] 상자의 <b>복사하기</b>만 누르면 돼요. (제미나이 안 거쳐요)"],"답 맨 끝에 <b>[슬라이드 제작 지침]</b>이 있는지 꼭 확인하세요. 이 지침이 15장을 빠짐없이 만들게 도와줘요.","<i class=rc>📋 복사하고 제미나이 열기</i> [가] 상자 아래"],
+ ["🌐","제미나이 노트북 열기",["💻 PC: 크롬에서 <b>notebook.google.com</b>에 들어갑니다.","📱 휴대폰: 크롬에서 <b>노트북LM</b> 검색 → <b>점 3개(⋮) → 데스크톱 사이트</b> 체크 → PC와 같은 화면으로 엽니다.","구글 계정으로 로그인합니다."],"휴대폰은 <b>가로로 돌리면</b> 화면이 넓어져 따라 하기 쉬워요.","<i class=rc>⋮</i> 크롬 오른쪽 위 → <i class=rc>☑ 데스크톱 사이트</i>"],
+ ["➕","새 노트북 만들기",["첫 화면의 <b>+ 새로 만들기</b>를 누릅니다.","소스를 넣는 창이 열려요."],"전에 만든 노트북이 있어도 새 노래는 <b>새 노트북</b>으로 만드는 게 좋아요. 소스가 섞이지 않아요.","<i class=rc>+ 새로 만들기</i> 첫 화면 <b>위쪽</b>"],
+ ["📋","소스 붙여 넣기",["소스 추가 창에서 <b>복사된 텍스트</b>를 고릅니다.","빈칸에 붙여 넣습니다. (💻 <b>Ctrl + V</b> / 📱 빈칸을 <b>길게 눌러 붙여넣기</b>)","<b>삽입</b>을 누릅니다. <b>왼쪽 소스 목록</b>에 글이 하나 생기면 성공이에요."],"붙여 넣는 것은 <b>[나] 프롬프트가 아니라</b> 2단계에서 준비한 소스 글이에요.","<i class=rc>복사된 텍스트</i> 소스 추가 창 → <i class=rc>삽입</i>"],
+ ["🎛","스튜디오 찾기",["화면 <b>오른쪽</b>의 <b>스튜디오</b> 칸을 봅니다.","오디오 개요, 동영상 개요, 마인드맵 등 여러 카드 중 <b>슬라이드 자료</b>를 찾습니다."],"<b>슬라이드 자료 카드 자체를 누르면</b> 설정 없이 바로 만들어질 수 있어요. 꼭 다음 단계처럼 <b>연필</b>을 누르세요.","<i class=rc>스튜디오</i> 화면 <b>오른쪽</b> 칸"],
+ ["✏️","연필(맞춤설정) 누르기",["<b>슬라이드 자료</b> 카드 <b>오른쪽의 연필 모양</b>을 누릅니다.","맞춤설정 창이 열려요.","형식은 <b>발표용 슬라이드</b>, 길이는 <b>기본</b>을 고릅니다."],"연필 모양이 안 보이면 카드 위에 마우스(손가락)를 올리거나 카드 옆 작은 아이콘을 찾아보세요.","<i class=rc>✏</i> 슬라이드 자료 카드 <b>오른쪽</b>의 <b>작은 연필</b>"],
+ ["📝","[나] 붙여 넣기",["생성기로 돌아와 <b>[나] 슬라이드 만들기</b>의 <b>복사하기</b>를 누릅니다.","맞춤설정 창의 <b>설명 입력칸</b>에 붙여 넣습니다.","[나]에는 '장면 1~14를 빠짐없이 모두 16장으로' 같은 <b>절대 준수 규칙</b>이 들어 있어요."],"글이 길어도 괜찮아요. 입력칸에 다 들어가는지 끝까지 내려 확인하세요.","<i class=rc>복사하기</i> [나] 상자 아래 → 맞춤설정 <b>입력칸</b>"],
+ ["▶️","생성 누르고 기다리기",["맞춤설정 창의 <b>생성</b>을 누릅니다.","스튜디오에 '만드는 중' 표시가 나와요. <b>몇 분</b> 걸려요.","기다리는 동안 다른 화면을 봐도 괜찮아요. 다 되면 스튜디오 목록에 슬라이드가 생겨요."],"<b>15장(모두 16장)도 한 번에</b> 만들어져요. PC와 휴대폰(데스크톱 사이트) 모두 같아요.","<i class=rc>생성</i> 맞춤설정 창 <b>아래쪽</b> 파란 버튼"],
+ ["🔢","장 수와 자막 확인하기",["완성된 슬라이드를 눌러 엽니다.","<b>장 수를 셉니다</b>: 1장 꼭 읽어 주세요 → 2장 표지 → 3장부터 장면 1~14 = <b>모두 16장</b>","자막이 <b>화면 맨 아래</b>에 있는지, 글자가 <b>깨지지 않았는지</b> 한 장씩 봅니다."],"장면이 빠졌으면 5~9단계를 다시 해서 <b>새로 생성</b>하세요. 몇 장만 이상하면 그 장만 고쳐 달라고 수정 요청을 할 수 있어요.","<i class=rc>▶ 슬라이드</i> 스튜디오 목록의 완성된 슬라이드"],
+ ["⬇️","내려받기",["슬라이드 옆 <b>점 3개(⋮)</b>를 누릅니다.","📱 키네마스터로 만들 때: <b>PDF 문서 다운로드(.pdf)</b>","💻 파워포인트로 만들 때: <b>PowerPoint 다운로드(.pptx)</b>"],"받은 파일은 <b>다운로드</b> 폴더에 들어가요. 이제 아래 따라하기의 다음 단계로 이어 가세요.","<i class=rc>⋮</i> 슬라이드 옆 → <i class=rc>다운로드</i>"]
+];
+function s15HTML(){return `<details class="s15" open><summary><span class="s15i">📚</span><span><b>슬라이드 15장 한 번에 만들기</b><small>제미나이 노트북(노트북LM) 단계별 따라하기 · PC와 휴대폰 똑같아요</small></span></summary><div class="s15b">${S15.map((s,i)=>`<div class="s15c"><div class="s15n">${i+1}</div><div><h4>${s[0]} ${s[1]}</h4><ol>${s[2].map(x=>`<li>${x}</li>`).join("")}</ol><div class="tap"><span class="tl">👆 누를 곳</span> ${s[4]}</div><p class="s15t">💡 ${s[3]}</p></div></div>`).join("")}<p class="s15e">✅ 여기까지 하면 슬라이드 준비 끝! 아래 단계에서 영상으로 만들어요.</p></div></details>`}
+const PPTS=[
+ ["파워포인트 파일(.pptx) 내려받기",["PC 버전으로 연 제미나이 노트북에서 완성된 슬라이드 옆 <b>점 3개(⋮)</b>를 누릅니다.","<b>PowerPoint 다운로드(.pptx)</b>를 누릅니다.","휴대폰 <b>내 파일 → 다운로드</b> 폴더에 파일이 들어가요."],"슬라이드는 한 장 한 장이 <b>그림</b>으로 들어 있어요. 그래서 글자는 고칠 수 없지만, 전환·애니메이션은 넣을 수 있어요.","","<i class=rc>⋮</i> 슬라이드 옆 → <i class=rc>PowerPoint 다운로드</i>"],
+ ["파워포인트 앱 설치하고 파일 열기",["<b>Play 스토어</b>에서 <b>Microsoft PowerPoint</b>를 설치합니다. (없으면 <b>Microsoft 365 Copilot</b> 앱)","<b>내 파일 → 다운로드</b>에서 받은 .pptx 파일을 누르고 <b>PowerPoint</b>로 엽니다.","고치려면 <b>마이크로소프트 계정으로 로그인</b>하라고 나와요. 무료 계정으로 로그인하면 돼요."],"휴대폰(작은 화면)에서는 무료로 기본 편집을 할 수 있어요. 휴대폰을 <b>가로로 돌리면</b> 메뉴가 더 잘 보여요.","","<i class=rc>.pptx</i> 내 파일 → 다운로드 폴더"],
+ ["편집 메뉴 여는 법 익히기",["화면 아래쪽(가로 화면은 위쪽)에 있는 <b>연필 모양</b>이나 <b>▲ 위 화살표</b>를 누르면 편집 메뉴가 열려요.","메뉴 맨 위의 <b>홈</b> 글자를 누르면 <b>홈·삽입·그리기·디자인·전환·애니메이션·슬라이드 쇼…</b> 목록이 나와요.","여기서 <b>전환</b>이나 <b>애니메이션</b>을 골라요."],"메뉴 위치는 휴대폰을 세로로 들었는지 가로로 들었는지에 따라 달라져요. 앱 업데이트로 모양이 조금 다를 수 있어요.","","<i class=rc>✏</i> 또는 <i class=rc>▲</i> → <i class=rc>홈 ▾</i> 글자"],
+ ["장면 바뀜(전환) 넣기",["왼쪽(또는 아래) 작은 슬라이드 목록에서 <b>2장</b>을 누릅니다.","편집 메뉴 <b>홈 ▾ → 전환 → 전환 효과</b>를 누르고 효과 하나를 고릅니다. (예: <b>페이드</b>, <b>밀어내기</b>, <b>페이지 말아 넘기기</b>)","<b>효과 옵션</b>에서 방향을 고르고, <b>모두 적용</b>이 보이면 눌러 모든 슬라이드에 한 번에 넣습니다."],"효과를 누르면 화면에서 바로 미리 보여 줘요. 아래 <b>🧰 전환·애니메이션 자세히</b>에서 효과마다 슬라이드가 어떻게 바뀌는지 볼 수 있어요.","","<i class=rc>전환</i> → <i class=rc>전환 효과</i> → <i class=rc>모두 적용</i>"],
+ ["(선택) 애니메이션 넣기",["애니메이션은 슬라이드 <b>안의 물체</b>(글상자·스티커 그림)가 움직이게 하는 기능이에요.","<b>삽입</b>에서 글상자나 그림을 하나 넣고, 그것을 누릅니다.","<b>홈 ▾ → 애니메이션 → 나타내기 효과</b>에서 <b>페이드</b>나 <b>날아오기</b>를 고릅니다."],"우리 슬라이드는 한 장 전체가 그림이라, 그 그림에 애니메이션을 넣으면 처음에 빈 화면이 보일 수 있어요. 애니메이션은 <b>새로 넣은 글·그림</b>에만 쓰는 게 좋아요.","","<i class=rc>애니메이션</i> → <i class=rc>나타내기 효과</i>"],
+ ["슬라이드 쇼로 미리 보기",["화면 <b>오른쪽 위 ▶(슬라이드 쇼)</b>를 누릅니다.","화면을 <b>옆으로 밀거나 오른쪽을 톡</b> 누르면 다음 장으로 넘어가며 전환 효과가 보여요.","끝나면 뒤로 가기를 눌러 나옵니다."],"전환 효과가 너무 빠르거나 화려하면 4단계로 돌아가 바꾸세요.","","<i class=rc>▶</i> 화면 <b>오른쪽 위</b>"],
+ ["화면 녹화 준비하기",["화면 맨 위에서 아래로 <b>두 번</b> 쓸어내려 <b>빠른 설정</b>을 엽니다.","<b>화면 녹화</b> 버튼을 길게 눌러 설정을 엽니다. <b>소리</b>는 <b>소리 없음</b>을 고릅니다. (음악은 나중에 넣어요)","화질은 <b>1080p</b>로 고릅니다."],"스마트폰 파워포인트 앱에는 동영상으로 바로 저장하는 기능이 없어서, 슬라이드 쇼를 <b>화면 녹화</b>로 영상으로 만들어요. 갤럭시에 기본으로 들어 있는 기능이에요.","","<i class=rc>⏺ 화면 녹화</i> 빠른 설정 버튼"],
+ ["슬라이드 쇼를 녹화하기",["파워포인트에서 <b>1장</b>을 띄우고 <b>▶ 슬라이드 쇼</b>를 누릅니다.","빠른 설정의 <b>화면 녹화</b>를 누르고 <b>녹화 시작</b> → 3, 2, 1 숫자가 지나가요.","<b>7초쯤마다</b> 화면을 톡 눌러 다음 장으로 넘깁니다. (1장 '꼭 읽어 주세요'는 10초쯤)","마지막 장이 끝나면 화면 위쪽 <b>■ 정지</b> 버튼을 누릅니다."],"마음속으로 '하나, 둘 … 일곱' 세며 넘기면 일정해요. 녹화 중에 알림이 오지 않도록 <b>방해 금지</b>를 켜 두면 좋아요.","","<i class=rc>■ 정지</i> 녹화 중 화면 <b>위쪽</b> 작은 도구"],
+ ["앞뒤 자르고 음악 넣기",["<b>갤러리</b>에서 방금 녹화한 영상을 엽니다.","<b>연필(편집)</b>을 누르고, 아래 막대 양 끝을 끌어 <b>앞뒤의 필요 없는 부분</b>을 자릅니다.","편집 메뉴의 <b>음악(♪)</b>에서 휴대폰의 노래를 고르고 <b>저장</b>을 누릅니다."],"갤러리 편집 메뉴 이름은 휴대폰마다 조금 달라요. 음악 넣기가 어려우면 '슬라이드메시지'나 '스쿰파'에 이 영상을 넣어 음악을 더해도 돼요.","","<i class=rc>✏ 편집</i> 갤러리 영상 <b>아래쪽</b>"],
+ ["단톡방에 공유하기",["카카오톡 수업 <b>단톡방</b>을 엽니다.","입력창 왼쪽 <b>+</b> → <b>앨범</b>에서 완성 영상을 골라 <b>전송</b>합니다.","생성기 맨 위의 <b>단톡방 안내 문구 복사하기</b>를 눌러 함께 보냅니다."],"이 영상은 수업 참고용이에요. 유튜브나 다른 단톡방 등 외부로는 보내지 마세요.","","<i class=rc>+</i> 카카오톡 입력창 <b>왼쪽</b> → <b>앨범</b>"]
+];
+const PPTM=(c=>[c[0],DESK,c[1],c[2]])(COMMON("phone")).concat(PPTS);
+const TRS=[
+ ["전환 · 은은한 효과","🌫","페이드","가장 무난하고 부드러운 효과","앞 슬라이드가 서서히 흐려지면서 다음 슬라이드가 천천히 나타나요. '검정 통과'를 고르면 잠깐 까맣게 됐다가 밝아져요."],
+ ["전환 · 은은한 효과","➡️","밀어내기","책장을 옆으로 미는 느낌","다음 슬라이드가 한쪽에서 들어오면서 앞 슬라이드를 반대쪽으로 밀어내요. 효과 옵션에서 위·아래·왼쪽·오른쪽 방향을 고를 수 있어요."],
+ ["전환 · 은은한 효과","🧽","닦아내기","창문을 닦듯 자연스럽게","앞 슬라이드가 한쪽 끝부터 닦이듯 지워지고, 그 자리에 다음 슬라이드가 드러나요."],
+ ["전환 · 은은한 효과","↔️","나누기","가운데서 열리는 느낌","화면 가운데(또는 양쪽)에서 갈라지듯 열리며 다음 슬라이드가 나타나요."],
+ ["전환 · 은은한 효과","🪟","나타내기","커튼을 걷어내는 느낌","앞 슬라이드가 옆으로 비켜나며 그 뒤에 있던 다음 슬라이드가 드러나요."],
+ ["전환 · 은은한 효과","✂️","잘라내기","효과 없이 바로","효과 없이 순간적으로 다음 슬라이드로 바뀌어요. '검정 통과'를 고르면 아주 잠깐 까매져요."],
+ ["전환 · 은은한 효과","▤","실선 무늬","가로 막대가 번갈아","가는 가로(또는 세로) 막대들이 번갈아 나타나면서 다음 슬라이드로 바뀌어요."],
+ ["전환 · 은은한 효과","⭕","도형","동그라미로 퍼지며","가운데 작은 원(또는 다이아몬드·더하기 모양)이 점점 커지며 다음 슬라이드가 퍼져 나와요."],
+ ["전환 · 은은한 효과","📄","덮기","위에 한 장 덮듯","다음 슬라이드가 한쪽에서 미끄러져 들어와 앞 슬라이드 위를 덮어요. 앞 슬라이드는 움직이지 않아요."],
+ ["전환 · 은은한 효과","📤","덮기 해제","위 장을 걷어내듯","앞 슬라이드가 한쪽으로 미끄러져 빠지면서 아래에 깔린 다음 슬라이드가 보여요."],
+ ["전환 · 은은한 효과","⚡","깜박이기","사진 찍듯 번쩍","화면이 하얗게 번쩍했다가 다음 슬라이드로 바뀌어요. 추억 사진을 찍는 느낌이 나요."],
+ ["전환 · 은은한 효과","🔮","모핑","같은 물체가 움직이며 바뀜","두 슬라이드에 같은 물체가 있으면 자리와 크기가 자연스럽게 변해요. 우리처럼 그림만 있는 슬라이드에서는 페이드처럼 부드럽게 바뀌어요."],
+ ["전환 · 화려한 효과","📖","페이지 말아 넘기기","책장을 넘기듯","앞 슬라이드의 한쪽 모서리가 말려 올라가며 책장처럼 넘어가고, 다음 슬라이드가 나타나요. 추억 앨범 느낌이 나서 시니어 영상에 잘 어울려요."],
+ ["전환 · 화려한 효과","🎭","커튼","무대 커튼이 열리듯","빨간 무대 커튼이 양쪽으로 열리며 다음 슬라이드가 나타나요. 첫 장면이나 표지에 좋아요."],
+ ["전환 · 화려한 효과","🧊","큐브","주사위가 돌듯","슬라이드가 정육면체의 한 면처럼 옆으로 돌아가며 다음 면(다음 슬라이드)이 보여요."],
+ ["전환 · 화려한 효과","🖼","갤러리","사진 전시장을 걷듯","슬라이드들이 액자처럼 나란히 옆으로 미끄러지며 다음 슬라이드가 가운데로 와요."],
+ ["전환 · 화려한 효과","🚪","문","양쪽 문이 열리듯","앞 슬라이드가 가운데에서 두 쪽 문처럼 안쪽으로 열리며 다음 슬라이드가 나타나요."],
+ ["전환 · 화려한 효과","🔄","전환(뒤집기)","카드를 뒤집듯","슬라이드가 카드처럼 빙글 돌아 뒷면이 다음 슬라이드로 바뀌어요."],
+ ["전환 · 화려한 효과","🍂","넘어지기","앞으로 쓰러지듯","앞 슬라이드가 앞쪽으로 툭 쓰러지면서 사라지고, 뒤에 다음 슬라이드가 보여요."],
+ ["전환 · 화려한 효과","🌬","바람","바람에 날려 가듯","앞 슬라이드가 바람에 날리듯 휘어지며 한쪽으로 날아가요."],
+ ["전환 · 화려한 효과","💎","깨짐","유리가 깨지듯","앞 슬라이드가 유리처럼 조각조각 깨져 떨어지며 다음 슬라이드가 나타나요. 이별 장면에 어울려요."],
+ ["전환 · 화려한 효과","🗞","찌그러뜨리기","종이를 구기듯","앞 슬라이드가 종이처럼 구겨져 작게 뭉쳐 날아가요."],
+ ["전환 · 화려한 효과","🏷","벗기기","스티커를 떼어내듯","앞 슬라이드가 스티커처럼 모서리부터 떼어지며 다음 슬라이드가 드러나요."],
+ ["전환 · 화려한 효과","✈️","비행기","종이비행기로 날아가듯","앞 슬라이드가 종이비행기로 접혀 멀리 날아가요. 재미있는 장면에 좋아요."],
+ ["전환 · 화려한 효과","🦢","종이접기","종이학을 접듯","앞 슬라이드가 종이접기처럼 접혀 작아지며 사라져요."],
+ ["전환 · 화려한 효과","✨","디졸브","모래알처럼 바뀜","작은 점(모래알)들이 하나씩 바뀌며 다음 슬라이드로 서서히 변해요."],
+ ["전환 · 화려한 효과","🏁","바둑판 무늬","바둑판 칸으로","작은 네모 칸들이 바둑판처럼 번갈아 뒤집히며 다음 슬라이드가 나타나요."],
+ ["전환 · 화려한 효과","🪟","블라인드","창문 블라인드처럼","가로(세로) 블라인드 날개가 돌아가며 다음 슬라이드가 보여요."],
+ ["전환 · 화려한 효과","🕐","시계","시곗바늘이 돌듯","시곗바늘이 한 바퀴 돌듯 원을 그리며 다음 슬라이드가 나타나요. 세월이 흐르는 장면에 좋아요."],
+ ["전환 · 화려한 효과","💧","물결","잔잔한 물결이 퍼지듯","가운데서 물결이 동그랗게 퍼지며 다음 슬라이드로 바뀌어요. 그리움 장면에 어울려요."],
+ ["전환 · 화려한 효과","🐝","벌집 모양","육각형 조각으로","육각형 벌집 조각들이 반짝이며 바뀌어 다음 슬라이드가 나타나요."],
+ ["전환 · 화려한 효과","🌟","반짝이","반짝반짝 빛나며","작은 반짝이 조각들이 빛나며 다음 슬라이드로 바뀌어요. 행복한 장면에 좋아요."],
+ ["전환 · 화려한 효과","🌀","소용돌이","회오리처럼","앞 슬라이드가 작은 조각으로 흩어져 소용돌이치며 날아가요."],
+ ["전환 · 화려한 효과","🧻","조각","종이를 찢듯","앞 슬라이드가 가늘게 찢어지며(조각나며) 다음 슬라이드가 나타나요."],
+ ["전환 · 화려한 효과","🔍","확대/축소","쑥 다가오듯","다음 슬라이드가 작게 시작해 화면 가득 커지며(또는 반대로) 나타나요."],
+ ["전환 · 화려한 효과","🎲","임의","매번 다른 효과","장면이 바뀔 때마다 여러 효과 중 하나가 무작위로 나와요. 정신없을 수 있어 수업에는 추천하지 않아요."],
+ ["애니메이션 (글·스티커에 넣기)","🌫","페이드 (나타내기)","글이 서서히 나타나게","글상자나 그림이 투명했다가 서서히 진해지며 나타나요."],
+ ["애니메이션 (글·스티커에 넣기)","🛫","날아오기","글이 옆에서 날아오게","물체가 화면 밖(아래·옆)에서 미끄러져 들어와 자리에 멈춰요."],
+ ["애니메이션 (글·스티커에 넣기)","🎈","떠오르기","아래에서 살짝 떠오르게","물체가 조금 아래에서 위로 떠오르며 서서히 나타나요."],
+ ["애니메이션 (글·스티커에 넣기)","🔍","확대/축소","작게 시작해 커지게","물체가 작은 점에서 시작해 제 크기로 커지며 나타나요."],
+ ["애니메이션 (글·스티커에 넣기)","🎡","바퀴","시계 방향으로 그려지듯","물체가 바퀴살처럼 시계 방향으로 돌며 그려져 나타나요."],
+ ["애니메이션 (글·스티커에 넣기)","⚽","바운드","통통 튀며","물체가 위에서 떨어져 바닥에 통통 튀었다가 멈춰요."],
+ ["애니메이션 (글·스티커에 넣기)","💗","펄스 (강조)","한 번 두근거리게","이미 보이는 물체가 살짝 커졌다 작아지며 두근거리듯 강조돼요."],
+ ["애니메이션 (글·스티커에 넣기)","🌫","페이드 (끝내기)","글이 서서히 사라지게","물체가 서서히 투명해지며 사라져요."]
+];
+FEAT.ppt=["파워포인트 전환·애니메이션",TRS.map(t=>[t[0],t[1],t[2],t[3],t[0].startsWith("전환")?`앞 슬라이드에서 이 슬라이드로 넘어갈 때 보이는 효과예요. ${t[3]}.`:`슬라이드 안의 글상자나 스티커가 나타나거나 사라지는 움직임이에요. ${t[3]}.`,t[0].startsWith("전환")?["효과를 넣을 슬라이드를 누릅니다.","편집 메뉴 <b>홈 ▾ → 전환 → 전환 효과</b>를 누릅니다.",`목록에서 <b>${t[2].replace(/\s*\(.*\)/,"")}</b>를 누르고, 필요하면 <b>효과 옵션</b>에서 방향을 고릅니다.`]:["움직일 글상자나 스티커를 누릅니다.","편집 메뉴 <b>홈 ▾ → 애니메이션</b>을 누릅니다.",`<b>${t[0].includes("끝내기")||t[2].includes("끝내기")?"끝내기 효과":t[2].includes("강조")?"강조 효과":"나타내기 효과"}</b>에서 <b>${t[2].replace(/\s*\(.*\)/,"")}</b>를 고릅니다.`],t[0].startsWith("전환")?"<i class=rc>홈 ▾</i> → <i class=rc>전환</i> → <i class=rc>전환 효과</i> 목록":"<i class=rc>홈 ▾</i> → <i class=rc>애니메이션</i> → 효과 목록"]),"효과 이름은 PC 파워포인트 기준이에요. 휴대폰 앱에는 일부 효과만 보일 수 있어요. 효과를 누르면 화면에서 바로 미리 보여 줘요. 시니어 영상에는 <b>페이드, 밀어내기, 페이지 말아 넘기기, 큐브, 갤러리</b>를 추천해요."];
+RES.ppt=Object.fromEntries(TRS.map(t=>[t[2],t[4]]));
+const PPTI=`<div class="kmi"><div class="kmic">📊</div><div><h3>스마트폰 파워포인트로 만들기</h3><p>제미나이 노트북에서 슬라이드를 만들고(1~4단계), <b>파워포인트 앱</b>에서 <b>전환·애니메이션</b>을 넣은 뒤(5~10단계), 슬라이드 쇼를 <b>화면 녹화</b>로 영상으로 저장해요(11단계부터).</p><p class="kms">⚠️ 스마트폰(안드로이드·아이폰) 파워포인트 앱에는 PC처럼 '동영상으로 내보내기' 기능이 아직 없어요. 그래서 갤럭시 기본 기능인 <b>화면 녹화</b>로 영상을 만들어요. 아래 <b>🧰 전환·애니메이션 자세히</b>에서 효과 44가지가 각각 어떻게 바뀌는지 볼 수 있어요.</p></div></div>`;
+const PPTWS=[
+ ["크롬에서 파워포인트 찾기",["휴대폰 <b>크롬</b> 앱을 엽니다.","검색창에 <b>파워포인트</b>(또는 <b>PowerPoint 웹</b>)를 검색합니다.","검색 결과에서 <b>마이크로소프트 공식 PowerPoint</b> 사이트를 누릅니다. (주소에 microsoft 또는 office가 들어가요)"],"광고로 나오는 다른 회사 사이트가 아니라 <b>마이크로소프트 공식 사이트</b>인지 꼭 확인하세요. 웹용 파워포인트는 무료예요.","","<i class=rc>🔍</i> 크롬 맨 위 <b>검색창</b>"],
+ ["PC 버전(데스크톱 사이트)으로 바꾸기",["크롬 <b>오른쪽 위 점 3개(⋮)</b>를 누릅니다.","<b>데스크톱 사이트</b>에 체크합니다.","화면이 <b>PC 파워포인트와 같은 모양</b>(위쪽에 홈·삽입·디자인·전환·애니메이션 탭)으로 바뀌어요."],"휴대폰을 <b>가로로 돌리면</b> 위쪽 메뉴가 넓게 보여 훨씬 편해요. 글자가 작으면 두 손가락으로 벌려 크게 보세요.","","<i class=rc>⋮</i> 크롬 오른쪽 위 → <i class=rc>☑ 데스크톱 사이트</i>"],
+ ["마이크로소프트 계정으로 로그인",["<b>로그인</b>을 누릅니다.","마이크로소프트 계정(이메일)과 비밀번호를 넣습니다.","계정이 없으면 <b>계정 만들기</b>로 무료 계정을 만들어요. (본인이 직접 만드세요)"],"한 번 로그인해 두면 다음부터는 바로 열려요. 비밀번호는 다른 사람에게 알려 주지 마세요.","","<i class=rc>로그인</i> 화면 <b>오른쪽 위</b>"],
+ ["내 .pptx 파일 올리기(업로드)",["파워포인트 첫 화면에서 <b>업로드</b>(또는 <b>열기 → 업로드</b>)를 누릅니다.","휴대폰 <b>다운로드</b> 폴더에서 제미나이 노트북에서 받은 <b>.pptx</b> 파일을 고릅니다.","파일이 <b>원드라이브(OneDrive)</b>에 올라가면서 바로 편집 화면으로 열려요."],"웹용 파워포인트로 만든 발표 자료는 <b>원드라이브</b>에 저장되고, 다른 프로그램 없이 인터넷에서 바로 고칠 수 있어요.","","<i class=rc>⬆ 업로드</i> 파워포인트 첫 화면"],
+ ["PC처럼 화면 알아보기",["<b>위쪽</b>: 홈·삽입·그리기·디자인·<b>전환</b>·<b>애니메이션</b>·슬라이드 쇼 탭","<b>왼쪽</b>: 작은 슬라이드 목록(1장~끝까지)","<b>가운데</b>: 지금 고친 슬라이드가 크게 보여요."],"PC 파워포인트와 거의 같아서 PC 방법 안내를 그대로 따라 해도 돼요. <b>저장 버튼은 따로 없어요.</b> 고칠 때마다 저절로 저장돼요.","","<i class=rc>전환</i> <i class=rc>애니메이션</i> 화면 <b>위쪽 탭</b>"],
+ ["전환 효과 넣기",["왼쪽 목록에서 슬라이드를 누릅니다.","위쪽 <b>전환</b> 탭을 누르고 효과(예: <b>페이드</b>, <b>밀어내기</b>, <b>페이지 말아 넘기기</b>)를 고릅니다.","<b>효과 옵션</b>에서 방향을 고르고, <b>모두 적용</b>을 누르면 모든 슬라이드에 한 번에 들어가요."],"효과를 누르면 가운데 슬라이드에서 바로 미리 보여 줘요. 아래 <b>🧰 전환·애니메이션 자세히</b>에서 효과마다 어떻게 바뀌는지 볼 수 있어요.","","<i class=rc>전환</i> 위쪽 탭 → <i class=rc>모두 적용</i>"],
+ ["(선택) 애니메이션 넣기",["<b>삽입</b> 탭에서 글상자나 그림을 넣고 그것을 누릅니다.","위쪽 <b>애니메이션</b> 탭을 누릅니다.","<b>페이드</b>, <b>날아오기</b> 같은 효과를 고릅니다."],"한 장 전체가 그림인 슬라이드에는 넣지 말고, <b>새로 넣은 글·그림</b>에만 쓰세요.","","<i class=rc>애니메이션</i> 위쪽 탭"],
+ ["슬라이드 쇼로 미리 보기",["위쪽 <b>슬라이드 쇼</b> 탭 → <b>처음부터</b>를 누릅니다.","화면을 톡 누르거나 옆으로 밀면 다음 장으로 넘어가며 전환 효과가 보여요.","끝나면 <b>Esc</b> 표시나 뒤로 가기로 나옵니다."],"웹용 파워포인트에도 <b>동영상으로 내보내기 기능은 없어요.</b> 그래서 다음 단계에서 화면 녹화로 영상을 만들어요.","","<i class=rc>슬라이드 쇼</i> → <i class=rc>처음부터</i>"],
+ ["'비디오로 내보내기'가 없어요 (꼭 읽기)",["웹용(PC 버전) 파워포인트의 <b>파일 → 내보내기</b>에는 <b>PDF·그림·pptx</b>만 있고, <b>비디오(MP4) 만들기는 없어요.</b>","그래서 휴대폰에서는 다음 단계의 <b>화면 녹화</b>로 슬라이드 쇼를 영상으로 저장해요.","컴퓨터가 있다면 <b>💻 PC에서 만들기</b>의 <b>파일 → 내보내기 → 비디오 만들기</b>로 전환·애니메이션이 그대로 담긴 MP4를 만들 수 있어요."],"비디오 내보내기는 컴퓨터에 설치하는 파워포인트(윈도우·맥)에만 있는 기능이에요. 휴대폰 앱과 웹용(PC 버전 화면)에는 아직 없어요.","",""],
+ ["(선택) 고친 파일 내 휴대폰에 받기",["위쪽 <b>파일</b>을 누릅니다.","<b>다른 이름으로 저장 → 복사본 다운로드</b>(또는 <b>다운로드</b>)를 누릅니다.","휴대폰 <b>다운로드</b> 폴더에 전환이 들어간 .pptx가 저장돼요."],"PC에서 이어서 하고 싶을 때는 같은 계정으로 PC에서 로그인하면 원드라이브에 있는 파일을 그대로 열 수 있어요.","","<i class=rc>파일</i> 화면 <b>왼쪽 위</b>"]
+];
+const PPTWM=(c=>[c[0],DESK,c[1],c[2]])(COMMON("phone")).concat([PPTS[0]],PPTWS,PPTS.slice(6));
+FEAT.pptw=JSON.parse(JSON.stringify(FEAT.ppt).replaceAll("편집 메뉴 <b>홈 ▾ → 전환 → 전환 효과</b>를 누릅니다.","위쪽 <b>전환</b> 탭을 누릅니다.").replaceAll("편집 메뉴 <b>홈 ▾ → 애니메이션</b>을 누릅니다.","위쪽 <b>애니메이션</b> 탭을 누릅니다.").replaceAll("<i class=rc>홈 ▾</i> → ","").replaceAll("휴대폰 앱에는 일부 효과만 보일 수 있어요.","웹용(PC 버전)에는 대부분의 효과가 있지만 일부는 없을 수 있어요."));
+FEAT.pptw[0]="파워포인트 PC 버전 전환·애니메이션";
+RES.pptw=RES.ppt;
+const PPTWI=`<div class="kmi"><div class="kmic">🌐</div><div><h3>크롬에서 파워포인트를 PC 버전으로 쓰기</h3><p>앱을 설치하지 않고 휴대폰 <b>크롬</b>에서 <b>웹용 파워포인트</b>를 <b>데스크톱 사이트(PC 버전)</b>로 열어요. 위쪽에 <b>전환·애니메이션 탭</b>이 PC처럼 보여서 PC와 똑같이 쓸 수 있어요. 슬라이드 만들기(1~5단계) → 파워포인트 PC 버전(6~15단계) → 화면 녹화(16단계부터)</p><p class="kms">⚠️ 웹용 파워포인트도 '동영상으로 내보내기'는 안 돼요. 슬라이드 쇼를 <b>화면 녹화</b>로 영상으로 만들어요. 파일은 <b>원드라이브</b>에 저장되고 저절로 저장돼요.</p></div></div>`;
+const YCS=[
+ ["📗 그림책(PDF)으로 내려받기",["PC 버전으로 연 제미나이 노트북에서 완성된 슬라이드를 엽니다.","슬라이드 <b>오른쪽 위 점 3개(⋮)</b> 또는 <b>아래 화살표(⬇)</b>를 누릅니다.","<b>PDF 문서 다운로드(.pdf)</b>를 누릅니다.","화면에는 아무 변화가 없어 보여도 휴대폰 <b>내 파일 → 다운로드</b> 서랍에 쏙 들어갔어요."],"🎤 강사 멘트: \"수강생 여러분, 방금 AI가 만든 15장짜리 <b>그림책</b>을 휴대폰 서랍에 넣었어요. 화면이 그대로여도 걱정 마세요!\"","","<i class=rc>⋮</i> 또는 <i class=rc>⬇</i> 슬라이드 <b>오른쪽 위</b> → <i class=rc>PDF 다운로드</i>"],
+ ["크롬에서 아이러브피디에프 열기",["<b>홈 버튼</b>을 눌러 바탕화면으로 나온 뒤 <b>크롬</b>을 엽니다.","검색창에 <b>아이러브피디에프</b>(또는 <b>ilovepdf</b>)를 씁니다.","검색 결과에서 <b>iLovePDF</b>(주소 ilovepdf.com)를 누릅니다."],"🎤 강사 멘트: \"그림책(PDF)은 동영상 앱이 바로 못 읽어요. 그래서 <b>낱장 사진 15장</b>으로 바꿀 거예요.\" / 회원 가입 없이 무료로 쓸 수 있어요. 광고 사이트가 아닌지 주소를 꼭 확인하세요.","","<i class=rc>🔍</i> 크롬 맨 위 <b>검색창</b>"],
+ ["PDF를 JPG(사진)로 바꾸기",["첫 화면에서 <b>PDF를 JPG로</b>(빨간 글씨 메뉴)를 찾아 누릅니다. 안 보이면 화면을 아래로 밀어 보세요.","가운데 큰 <b>빨간 버튼 [PDF 파일 선택]</b>을 누르고, <b>다운로드</b> 폴더에서 방금 받은 PDF를 고릅니다.","<b>페이지를 JPG로</b>가 골라져 있는지 보고, 아래 <b>[JPG로 변환]</b>을 누릅니다.","변환이 끝나면 <b>[JPG 이미지 다운로드]</b>를 누릅니다."],"🎤 강사 멘트: \"빨간 버튼 두 번이면 끝나요. <b>선택 → 변환 → 다운로드</b> 순서예요.\" / 받아지는 파일은 사진 15장이 한 묶음으로 싸인 <b>압축 파일(ZIP)</b>이에요.","","<i class=rc>PDF 파일 선택</i> 화면 <b>가운데 큰 빨간 버튼</b>"],
+ ["🎁 보자기(압축) 풀기",["<b>홈 버튼</b>을 눌러 바탕화면으로 나옵니다.","<b>노란색 서류함 모양</b> 아이콘 <b>[내 파일]</b> 앱을 엽니다. (아이폰은 <b>파일</b> 앱)","<b>[다운로드]</b> 방에 들어갑니다.","맨 위에 있는 <b>지퍼 모양 아이콘</b>(이름 끝이 .zip) 파일을 한 번 누릅니다.","아래에 뜨는 <b>[압축 풀기]</b>를 누르고, 다시 <b>[압축 풀기]</b>를 눌러 확인합니다. (아이폰은 누르기만 해도 저절로 풀려요)"],"🎤 강사 멘트: \"지퍼 모양 아이콘은 사진 15장이 <b>지퍼 달린 보자기</b>에 꽁꽁 싸여 있는 거예요. [압축 풀기]로 보자기를 풀어 주세요!\" / 압축을 풀면 같은 이름의 <b>폴더</b>가 생기고 그 안에 사진 15장이 들어 있어요.","","<i class=rc>📁</i> 노란 서류함 <b>[내 파일]</b> → <i class=rc>다운로드</i> → <i class=rc>압축 풀기</i> <b>화면 아래</b>"],
+ ["👀 갤러리에서 사진 15장 확인하기",["<b>갤러리</b> 앱을 엽니다.","<b>앨범</b>을 누르면 방금 푼 폴더 이름의 앨범이 보여요.","사진이 <b>1번부터 15번(또는 16번)</b>까지 모두 있는지 세어 봅니다."],"🎤 강사 멘트: \"옆 짝꿍 화면에도 사진 15장이 떴는지 <b>서로 봐 주세요!</b>\" / 앨범이 안 보이면 갤러리를 껐다 다시 켜 보세요.","","<i class=rc>앨범</i> 갤러리 <b>아래쪽 탭</b>"],
+ ["유튜브 크리에이트 앱 설치하기",["<b>Play 스토어</b>(아이폰은 <b>App Store</b>)를 엽니다.","검색창에 <b>YouTube Create</b>(또는 <b>유튜브 크리에이트</b>)를 씁니다.","<b>보라색·빨간색이 섞인 아이콘</b>의 앱을 <b>설치</b>하고 <b>열기</b>를 누릅니다.","유튜브(구글) 계정으로 <b>로그인</b>합니다."],"무료이고 광고도 없어요. 안드로이드는 <b>메모리(RAM) 4GB 이상</b>, 아이폰은 <b>XR 이후 모델·iOS 17 이상</b>에서 쓸 수 있어요. 검색해도 안 나오면 휴대폰이 지원되지 않는 경우예요.","","<i class=rc>설치</i> 스토어 화면의 <b>초록색(파란색) 버튼</b>"],
+ ["➕ 새 프로젝트 만들고 사진 고르기",["앱 첫 화면 <b>맨 아래 가운데 [더하기(+)]</b> 버튼을 누릅니다.","갤러리가 열리면 위쪽에서 방금 푼 <b>사진 앨범</b>을 고릅니다.","슬라이드 사진을 <b>1번부터 15번까지 순서대로 톡, 톡, 톡</b> 누릅니다. 사진 위에 <b>1, 2, 3…</b> 번호가 붙어요.","다 고르면 <b>오른쪽 아래 [가져오기]</b>를 누릅니다."],"🎤 강사 멘트: \"누르는 순서가 곧 영상 순서예요. <b>꼭 번호 순서대로</b> 눌러 주세요.\" / 잘못 눌렀으면 그 사진을 한 번 더 누르면 빠져요.","","<i class=rc>+</i> 첫 화면 <b>맨 아래 가운데</b> → <i class=rc>가져오기</i> <b>오른쪽 아래</b>"],
+ ["📺 화면 비율 16:9(가로)로 맞추기",["<b>편집 화면 열기</b>: 사진을 불러와 편집 화면으로 들어온 상태에서 시작해요.","<b>점 세 개(⋮) 누르기</b>: 화면 <b>오른쪽 맨 위</b>에 있는 <b>세로 점 세 개(⋮)</b> 버튼을 누릅니다.","<b>가로세로 비율 선택</b>: 펼쳐지는 메뉴에서 <b>[가로세로 비율]</b>을 찾아 누릅니다.","<b>원하는 비율 고르기</b>: 화면 <b>아래쪽</b>에 나오는 세 가지 모양 중 하나를 누릅니다.<br>▭ <b>16:9</b>(가로로 긴 화면): 제미나이 노트북 슬라이드 15장, 일반 유튜브 영상, TV·컴퓨터 화면용 👈 <b>우리는 이것!</b><br>▯ <b>9:16</b>(세로로 긴 화면): 유튜브 쇼츠, 스마트폰 세로 꽉 찬 화면용<br>◻ <b>1:1</b>(정사각형 화면): 카카오톡 공유용 카드 영상, 인스타그램 게시물용","<b>확인 누르기</b>: <b>오른쪽 아래 [체크(✓)]</b> 또는 <b>[완료]</b>를 누르면 화면 크기가 바로 바뀌어요."],"🎤 강사 멘트: \"수강생 여러분, <b>16:9</b>를 누르면 TV 화면처럼 쫙 펴져요!\" / 💡 제미나이 노트북 슬라이드는 처음부터 <b>가로로 넓게</b> 만들어져서, 꼭 <b>16:9</b>를 골라야 위아래 검은 여백이나 글자 잘림 없이 꽉 차게 보여요. / 💡 사진이 화면에 꽉 차지 않으면 아래 <b>타임라인</b>에서 그 사진을 한 번 누르고, 가운데 화면에서 <b>두 손가락으로 오므리거나 벌려서</b> 크기를 맞추세요.","","<i class=rc>⋮</i> <b>오른쪽 맨 위</b> → <i class=rc>가로세로 비율</i> → <i class=rc>16:9</i> <b>아래쪽</b> → <i class=rc>✓</i> <b>오른쪽 아래</b>"],
+ ["⏱ 사진 한 장 보여 주는 시간 맞추기",["아래 <b>타임라인</b>(사진이 줄지어 있는 띠)에서 사진 한 장을 누릅니다.","사진 양쪽 끝에 생기는 <b>흰 손잡이</b>를 손가락으로 끌어 늘리거나 줄입니다.","노래 길이에 맞게 한 장에 <b>약 7~10초</b>로 맞춰 보세요."],"노래 3분이면 16장 × 약 11초예요. 처음엔 길이를 맞추지 않아도 영상은 만들어져요.","","<i class=rc>▯</i> 아래쪽 <b>타임라인</b> 사진 양 끝"],
+ ["✨ (선택) 화면 전환 넣기",["타임라인의 <b>사진과 사진 사이</b>에 있는 <b>작은 네모 아이콘</b>을 누릅니다.","<b>페이드</b>처럼 부드러운 효과를 고릅니다.","<b>모두 적용</b>이 보이면 눌러 모든 사진에 한 번에 넣습니다."],"너무 화려한 효과보다 <b>페이드(서서히 바뀜)</b>가 수채화 슬라이드에 잘 어울려요.","","<i class=rc>▫</i> 사진과 사진 <b>사이</b>"],
+ ["🎵 음악(사운드) 넣기 — ⚠️ 꼭 읽기",["⚠️ 유튜브 크리에이트 <b>앱 안 음악</b>(쇼츠 음악)을 넣고 <b>15초보다 긴 영상</b>을 휴대폰에 내보내면 <b>음악이 저절로 빠져요.</b> 우리 영상은 1분이 넘으니 음악이 빠져요.","그래서 여기서는 <b>음악을 넣지 말고</b> 다음 단계로 넘어가 영상만 내보내요.","음악은 마지막 단계에서 <b>🎞 갤럭시 스튜디오</b>(갤러리 편집)로 넣어요. 스튜디오는 휴대폰에 저장된 음악도 넣을 수 있어요."],"🎤 \"수강생 여러분, 유튜브 크리에이트에서 음악을 넣어도 저장하면 소리가 없어져요. 음악은 갤럭시 스튜디오에서 넣을게요!\" / 앱에서 <b>유튜브에 바로 올리기</b>를 하면 음악을 60초까지 쓸 수 있지만, 수업용은 올리지 않아요.","","<i class=rc>♪ 오디오</i> 지금은 <b>누르지 않아요</b>"],
+ ["💾 동영상으로 저장(내보내기)",["<b>재생(▶)</b>을 눌러 처음부터 끝까지 확인합니다.","<b>오른쪽 위 점 3개(⋮, 더보기)</b>를 누릅니다.","<b>내보내기</b>를 누르고 화질(<b>1080p</b> 권장)을 고릅니다.","다시 <b>내보내기</b>를 누르면 휴대폰 <b>갤러리</b>에 동영상이 저장돼요."],"🎤 강사 멘트: \"수강생 여러분만의 멋진 15장 동영상이 완성됐어요!\" / 저장하는 동안 앱을 끄지 마세요. 유튜브 바로 올리기 버튼도 있지만 <b>수업용은 올리지 말고 갤러리에 저장</b>만 하세요.","","<i class=rc>⋮</i> <b>오른쪽 위</b> → <i class=rc>내보내기</i>"],
+ ["단톡방에 공유하기",["<b>카카오톡</b> 수업 단톡방을 엽니다.","아래 <b>+</b> → <b>앨범</b>에서 방금 만든 동영상을 고르고 <b>전송</b>합니다."],"🎬 첫 장면의 <b>'꼭 읽어 주세요'</b> 안내처럼 <b>단톡방 안에서만</b> 봐 주세요. 유튜브나 다른 곳으로 옮기지 마세요.","","<i class=rc>+</i> 카톡 대화창 <b>왼쪽 아래</b>"]
+];
+const NTOOL=`<div class="ntool" id="ntool"><div class="nth">🔢 사진 번호 정리 도우미</div><label class="ntpick">📂 ZIP 또는 사진 고르기<input type="file" id="nfile" accept=".zip,application/zip,image/*" multiple hidden></label><div id="nmsg2" class="ntmsg">아이러브PDF에서 받은 <b>지퍼 모양 ZIP</b>을 고르세요.</div><div id="ngrid" class="ngrid"></div><button type="button" id="nsave" class="ntsave" disabled>💾 번호 붙여 갤러리에 저장</button></div>`;
+let NTF=[];
+function ntDraw(){const g=document.getElementById("ngrid");if(!g)return;const m=document.getElementById("nmsg2"),sv=document.getElementById("nsave");
+ g.innerHTML=NTF.map((f,i)=>`<div class="ncell"><span class="nbadge">${i+1}번</span><img src="${f.url}" alt="${i+1}번 사진"><div class="nbtns"><button type="button" data-nmv="${i}" data-d="-1" ${i?"":"disabled"} aria-label="${i+1}번을 앞으로">⬆</button><button type="button" data-nmv="${i}" data-d="1" ${i<NTF.length-1?"":"disabled"} aria-label="${i+1}번을 뒤로">⬇</button></div></div>`).join("");
+ if(sv)sv.disabled=!NTF.length;if(m&&NTF.length)m.innerHTML=`✅ 사진 <b>${NTF.length}장</b>에 1번 ~ ${NTF.length}번 번호표를 붙였어요. 1번이 '꼭 읽어 주세요', 2번이 표지인지 확인하세요.`}
+async function unzipImgs(buf){const v=new DataView(buf),u8=new Uint8Array(buf);let eo=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(v.getUint32(i,true)===0x06054b50){eo=i;break}}if(eo<0)throw new Error("zip");
+ const n=v.getUint16(eo+10,true);let p=v.getUint32(eo+16,true);const out=[];const td=new TextDecoder();
+ for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;const meth=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(!/\.(jpe?g|png)$/i.test(name)||/(^|\/)(__MACOSX|\.)/.test(name))continue;const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);const raw=u8.slice(ds,ds+cs);let data;
+  if(meth===0)data=raw;else if(meth===8){data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}else continue;
+  out.push({name:name.split("/").pop(),blob:new Blob([data],{type:/png$/i.test(name)?"image/png":"image/jpeg"})})}
+ return out}
+document.addEventListener("change",async e=>{if(e.target.id!=="nfile")return;const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const m=document.getElementById("nmsg2");m.textContent="⏳ 사진을 꺼내는 중이에요…";
+ try{let list=[];for(const f of fs){if(/\.zip$/i.test(f.name)||/zip/.test(f.type))list=list.concat(await unzipImgs(await f.arrayBuffer()));else if(/^image\//.test(f.type)||/\.(jpe?g|png)$/i.test(f.name))list.push({name:f.name,blob:f})}
+  if(!list.length){m.textContent="❗ 사진을 찾지 못했어요. 아이러브PDF에서 받은 ZIP이 맞는지 확인하세요.";return}
+  list.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));NTF.forEach(f=>URL.revokeObjectURL(f.url));NTF=list.map(x=>({...x,url:URL.createObjectURL(x.blob)}));ntDraw();toast("🔢 사진 "+NTF.length+"장에 번호표를 붙였어요!")}
+ catch(err){m.innerHTML="❗ 이 휴대폰에서는 ZIP을 바로 열 수 없어요. <b>내 파일</b>에서 압축을 푼 뒤 사진 "+"16장을 <b>한꺼번에</b> 골라 주세요."}});
+document.addEventListener("click",async e=>{const mv=e.target.closest("[data-nmv]");if(mv){const i=+mv.dataset.nmv,j=i+(+mv.dataset.d);if(j<0||j>=NTF.length)return;[NTF[i],NTF[j]]=[NTF[j],NTF[i]];ntDraw();toast(`↕ ${i+1}번과 ${j+1}번 자리를 바꿨어요`);return}
+ if(e.target.id!=="nsave"||!NTF.length)return;const b=e.target;b.disabled=true;const m=document.getElementById("nmsg2"),N=NTF.length,w=String(N).length<2?2:String(N).length;let cap=null;try{cap=window.claude&&await window.claude.use("downloads")}catch(x){}
+ for(let k=N-1,c=1;k>=0;k--,c++){const ext=/png/.test(NTF[k].blob.type)?"png":"jpg",fn=String(k+1).padStart(w,"0")+"_노래영상."+ext;let ok=false;
+  if(cap){try{await cap.save({filename:fn,data:NTF[k].blob});ok=true}catch(x){}}
+  if(!ok){const a=document.createElement("a");a.href=NTF[k].url;a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+  m.innerHTML=`💾 저장 중… <b>${c}/${N}</b> (지금 ${k+1}번)`;await new Promise(r=>setTimeout(r,900))}
+ m.innerHTML=`🎉 <b>${N}장</b> 저장 끝! 갤러리 <b>Download</b> 앨범 맨 앞이 <b>1번</b>이에요.`;b.disabled=false;toast("🎉 01번 ~ "+String(N).padStart(2,"0")+"번 사진을 모두 저장했어요!")});
+const YCD=[
+ ["【1. 프롬프트 복사】 노래 고르고 [가] 복사하기",["이 생성기 <b>위쪽 1번</b>에서 노래 제목·가수·배경 스타일·등장인물 스타일·장면 수(15장)를 고릅니다. (가사가 있으면 <b>가사 입력란</b>에 붙여 넣어요)","<b>2번</b>으로 내려가 <b>[가] 장면 문구 만들기</b> 상자를 찾습니다.","<b>📋 복사하고 제미나이 열기</b> 버튼을 누릅니다. 글이 복사되면서 <b>제미나이</b>가 저절로 열려요."],"🎤 \"수강생 여러분, 버튼 한 번이면 복사와 제미나이 열기가 함께 돼요!\" / <b>가사를 넣었다면</b> 제미나이를 거치지 않아요. [가] 글을 복사해 두었다가 7단계(노트북에 붙여넣기)로 바로 가세요.","[가] 프롬프트","<i class=rc>📋 복사하고 제미나이 열기</i> 생성기 <b>2번 [가] 상자 아래</b>"],
+ ["【1. 프롬프트 복사】 제미나이에 붙여 넣고 보내기",["제미나이 화면 <b>맨 아래 입력창</b>(\"Gemini에게 물어보기\")을 <b>길게 꾹</b> 누릅니다.","작은 메뉴가 뜨면 <b>붙여넣기</b>를 누릅니다.","오른쪽 <b>보내기(▶ 종이비행기)</b> 버튼을 누르고 답이 다 나올 때까지 기다립니다."],"답이 나오는 동안 화면을 건드리지 말고 기다려요. 보통 1분 안에 나와요.","","<i class=rc>▶</i> 입력창 <b>오른쪽 끝</b>"],
+ ["【1. 프롬프트 복사】 제미나이의 답 복사하기",["답을 <b>맨 아래까지</b> 내려서 <b>\"총 ○개 장면 확인 완료\"</b>가 있는지 봅니다.","답 바로 아래 <b>복사 아이콘(겹친 네모 ⧉)</b>을 누릅니다. 답 전체가 복사돼요.","장면이 모자라면 입력창에 \"빠진 장면까지 모두 다시 써 줘\"라고 보내고, 새 답을 복사합니다."],"🎤 \"이번에 복사하는 건 <b>제미나이의 답</b>이에요. [가] 프롬프트가 아니에요!\"","","<i class=rc>⧉</i> 답 <b>바로 아래 작은 아이콘 줄</b>"],
+ ["【2. PC 버전 노트북LM】 크롬에서 제미나이 노트북 찾기",["<b>홈 버튼</b>을 눌러 바탕화면으로 나옵니다.","<b>크롬</b>(빨강·노랑·초록·파랑 동그라미) 앱을 엽니다.","맨 위 주소창에 <b>notebook.google.com</b>을 쓰거나 <b>노트북LM</b>을 검색해 들어갑니다."],"노트북LM은 2026년 7월부터 이름이 <b>제미나이 노트북(Gemini Notebook)</b>으로 바뀌었어요. 주소는 <b>notebook.google.com</b>이에요.","","<i class=rc>🔍</i> 크롬 <b>맨 위 주소창</b>"],
+ ["【2. PC 버전 노트북LM】 데스크톱 사이트(PC 버전)로 바꾸기",["크롬 <b>오른쪽 위 점 3개(⋮)</b>를 누릅니다.","메뉴를 아래로 내려 <b>데스크톱 사이트</b> 오른쪽 네모에 <b>체크(☑)</b>합니다.","화면이 <b>PC와 똑같은 모양</b>으로 바뀌어요. 휴대폰을 <b>가로로 돌리면</b> 더 크게 보여요."],"🎤 \"휴대폰 앱에서는 슬라이드 내려받기가 안 될 수 있어요. 그래서 꼭 <b>크롬 PC 버전</b>으로 해요.\" / 글자가 작으면 두 손가락으로 벌려 크게 보세요.","","<i class=rc>⋮</i> <b>오른쪽 위</b> → <i class=rc>☑ 데스크톱 사이트</i>"],
+ ["【2. PC 버전 노트북LM】 구글 계정으로 로그인",["<b>로그인</b>(또는 <b>시작하기</b>)을 누릅니다.","휴대폰에 쓰는 <b>구글 계정(지메일)</b>을 고릅니다.","처음이면 안내 창이 나와요. <b>확인</b>이나 <b>X</b>로 닫습니다."],"한 번 로그인하면 다음부터는 바로 열려요.","","<i class=rc>로그인</i> 화면 <b>오른쪽 위</b>"],
+ ["【3. 15장 만들기】 새 노트북에 글 붙여 넣기",["<b>+ 새로 만들기</b>를 누릅니다.","소스 추가 창에서 <b>복사된 텍스트</b>를 누릅니다.","빈칸을 <b>길게 꾹</b> 눌러 <b>붙여넣기</b> → 3단계에서 복사한 <b>제미나이의 답</b>이 들어가요. (가사 모드는 [가] 글)","오른쪽 아래 <b>삽입</b>을 누릅니다."],"왼쪽 <b>소스</b> 칸에 글 <b>1개</b>만 있어야 해요. 소스가 2개 이상이면(예: [가]와 제미나이 답이 함께) 엉뚱한 슬라이드가 나와요. 그럴 땐 <b>새 노트북</b>을 만들어 <b>제미나이의 답 1개</b>만 넣으세요.","","<i class=rc>+ 새로 만들기</i> → <i class=rc>복사된 텍스트</i> → <i class=rc>삽입</i>"],
+ ["【3. 15장 만들기】 스튜디오에서 슬라이드 주문하기",["오른쪽(또는 아래) <b>스튜디오</b>를 엽니다.","<b>슬라이드 자료</b> 옆 <b>연필 모양(✏ 맞춤설정)</b>을 누릅니다.","형식은 <b>발표용 슬라이드</b>, 길이는 <b>기본</b>으로 둡니다.","생성기로 돌아와 <b>[나] 슬라이드 만들기</b>를 복사한 뒤, 입력칸을 길게 눌러 <b>붙여넣기</b>합니다."],"🎤 \"[나]는 <b>그림책 주문서</b>예요. 수채화·자막 위치·장 수가 다 적혀 있어요.\" / 꼭 <b>연필 모양</b>을 눌러야 주문서를 넣는 칸이 나와요.","[나] 프롬프트","<i class=rc>✏</i> <b>슬라이드 자료 오른쪽</b> 연필"],
+ ["【3. 15장 만들기】 생성 누르고 기다리기",["<b>생성</b>을 누릅니다.","<b>2~5분</b> 기다립니다. 그동안 크롬을 닫지 마세요.","스튜디오에 슬라이드가 나타나면 눌러서 엽니다."],"🎤 \"두 손을 무릎에 올려놓고 잠깐 기다려요. AI가 그림 15장을 그리는 중이에요!\" / 다른 앱으로 갔다 와도 계속 만들어져요.","","<i class=rc>생성</i> 입력칸 <b>오른쪽 아래</b>"],
+ ["【3. 15장 만들기】 15장이 다 있는지 세어 보기",["슬라이드를 옆으로 넘기며 <b>한 장씩</b> 봅니다.","<b>1장 '꼭 읽어 주세요'</b> → <b>2장 표지</b> → 3장부터 장면 순서인지 봅니다.","<b>2장 표지</b>의 제목 자막이 <b>화면 위쪽(상단)</b>에 <b>배경과 확 대비되는 색(왕대비)</b>으로 크고 굵게 들어갔는지 봅니다.","장 수가 모자라거나 글자가 깨졌으면 다시 생성합니다."],"🎤 \"옆 짝꿍과 <b>장 수를 함께 세어</b> 보세요!\" / 1장 글자가 깨지면 생성기 2번의 <b>📢 예비용 안내 그림</b>을 저장해 두었다가 쓰세요.","","<i class=rc>›</i> 슬라이드 <b>오른쪽 화살표</b>"],
+ ["【4. PDF 다운로드】 그림책(PDF)으로 내려받기",["슬라이드 <b>오른쪽 위 점 3개(⋮)</b> 또는 <b>아래 화살표(⬇)</b>를 누릅니다.","<b>PDF 문서 다운로드(.pdf)</b>를 누릅니다.","화면 아래에 <b>다운로드 완료</b>가 잠깐 떠요. 화면은 그대로여도 <b>내 파일 → 다운로드</b>에 들어갔어요.","다운로드가 끝나면 <b>이 생성기로 돌아와</b> 아래 빨간 버튼을 누릅니다. 검색하지 않아도 <b>아이러브PDF의 PDF JPG 변환 화면</b>이 바로 열려요.<br><a class=\"golink\" href=\"https://www.ilovepdf.com/ko/pdf_to_jpg\" target=\"_blank\" rel=\"noopener\">🎁 아이러브PDF로 바로 가기<small>PDF → JPG 사진 변환 화면이 바로 열려요</small></a>"],"🎤 \"수강생 여러분, AI가 만든 15장짜리 <b>그림책</b>을 휴대폰 서랍에 넣었어요!\" / PowerPoint(.pptx)가 아니라 <b>PDF</b>를 눌러요.","","<i class=rc>⋮</i> 또는 <i class=rc>⬇</i> → <i class=rc>PDF 다운로드</i>"],
+ ["【5. 아이러브PDF → 갤러리】 바로 연결된 아이러브PDF 확인하기",["앞 단계의 <b>🎁 아이러브PDF로 바로 가기</b>를 누르면 크롬 새 탭이 열립니다.","맨 위 제목이 <b>PDF JPG 변환</b>인지 확인합니다. (주소: ilovepdf.com/ko/pdf_to_jpg)","버튼이 안 눌리면 아래 버튼을 한 번 더 누르거나, 크롬 주소창에 <b>ilovepdf.com/ko/pdf_to_jpg</b>를 직접 씁니다.<br><a class=\"golink\" href=\"https://www.ilovepdf.com/ko/pdf_to_jpg\" target=\"_blank\" rel=\"noopener\">🎁 아이러브PDF로 바로 가기<small>PDF → JPG 사진 변환 화면이 바로 열려요</small></a>"],"🎤 \"수강생 여러분, 이제 검색하지 않아도 버튼 한 번이면 <b>그림책을 사진으로 바꾸는 곳</b>에 바로 가요!\" / 회원 가입 없이 무료예요.","","<i class=rc>🎁 아이러브PDF로 바로 가기</i> 앞 단계 <b>맨 아래 빨간 버튼</b>"],
+ ["【5. 아이러브PDF → 갤러리】 PDF를 JPG로 바꾸기",["<b>PDF JPG 변환</b> 화면 가운데 큰 <b>빨간 버튼 [여러 PDF 파일 선택]</b>을 누릅니다.","<b>파일</b>(또는 <b>내 파일</b>)을 고르고 <b>다운로드</b> 폴더에서 방금 받은 PDF를 누릅니다.","변환 옵션에서 <b>페이지를 JPG로 변환</b>이 골라져 있는지 봅니다. (이미지 추출이 아니에요)","아래 빨간 <b>[JPG로 변환]</b> 버튼을 누릅니다."],"빨간 버튼만 따라 누르면 돼요. <b>선택 → 변환 → 다운로드</b> 순서예요.","","<i class=rc>여러 PDF 파일 선택</i> 화면 <b>가운데 큰 빨간 버튼</b>"],
+ ["【5. 아이러브PDF → 갤러리】 JPG 사진 묶음(ZIP) 내려받기",["변환이 끝나면 <b>[JPG 이미지 다운로드]</b>를 누릅니다.","화면 아래 <b>다운로드 완료</b>가 뜨면 성공이에요.","받아진 파일은 사진 16장이 한 묶음으로 싸인 <b>압축 파일(ZIP, 지퍼 모양)</b>이에요. <b>아직 풀지 마세요!</b> 다음 단계의 번호 도우미가 대신 풀어 줘요."],"🎤 \"수강생 여러분, 이 보자기는 그냥 풀면 갤러리에서 <b>사진 순서가 뒤죽박죽</b>될 수 있어요. 그래서 생성기가 <b>1번부터 16번까지 번호표</b>를 붙여서 풀어 줄 거예요!\"","","<i class=rc>JPG 이미지 다운로드</i> <b>가운데 빨간 버튼</b>"],
+ ["【5. 아이러브PDF → 갤러리】 🔢 번호 도우미에 ZIP 넣기",["<b>이 생성기로 돌아옵니다.</b> (크롬 탭을 바꾸거나 왼쪽 위 뒤로 가기)","아래 <b>🔢 사진 번호 정리 도우미</b>의 <b>[📂 ZIP 또는 사진 고르기]</b>를 누릅니다.","<b>파일</b>(또는 <b>내 파일</b>) → <b>다운로드</b>에서 방금 받은 <b>지퍼 모양 파일</b>을 누릅니다.","잠시 뒤 사진 16장이 <b>1번 ~ 16번 큰 번호표</b>를 달고 차례로 나타나요.<br>"+NTOOL+""],"✅ <b>1번</b>은 '꼭 읽어 주세요', <b>2번</b>은 표지, <b>3번부터</b>는 장면 순서인지 눈으로 확인하세요. 순서가 틀린 사진은 <b>⬆ ⬇</b> 버튼으로 자리를 바꿔요. / ZIP이 안 열리면 내 파일에서 압축을 푼 뒤 <b>사진 16장을 한꺼번에</b> 골라도 돼요.","","<i class=rc>📂 ZIP 또는 사진 고르기</i> 도우미 <b>맨 위 버튼</b>"],
+ ["【5. 아이러브PDF → 갤러리】 💾 번호 붙여 갤러리에 저장",["도우미 아래 <b>[💾 번호 붙여 갤러리에 저장]</b>을 누릅니다.","크롬이 <b>\"여러 파일을 다운로드할까요?\"</b>라고 물으면 <b>허용</b>을 누릅니다.","사진이 <b>01_노래영상.jpg, 02_노래영상.jpg … 16_노래영상.jpg</b> 이름으로 하나씩 저장돼요. 화면 아래 진행 숫자가 <b>16/16</b>이 될 때까지 기다리세요.","생성기는 <b>16번부터 1번 순서로</b> 저장해요. 그래서 갤러리 맨 앞(가장 최근)에 <b>1번</b>이 오고, 그다음 2, 3 … 16번이 이어져요."],"🎤 \"이제 사진 이름 앞에 <b>01, 02, 03…</b> 번호표가 붙었어요. 갤러리에서도 <b>1번이 맨 앞</b>이에요!\" / 그림 위에는 번호를 쓰지 않아요. 번호는 <b>파일 이름</b>에만 붙어서 영상에는 보이지 않아요.","","<i class=rc>💾 번호 붙여 갤러리에 저장</i> 도우미 <b>아래쪽 큰 버튼</b>"],
+ ["【5. 아이러브PDF → 갤러리】 👀 갤러리에서 1번~16번 확인하기",["<b>갤러리</b> 앱 → 아래 <b>앨범</b> → <b>Download(다운로드)</b> 앨범을 엽니다.","맨 앞(왼쪽 위) 사진이 <b>1번 '꼭 읽어 주세요'</b>, 그다음이 <b>2번 표지</b>인지 봅니다.","사진을 눌러 위로 밀거나 <b>ⓘ(자세히)</b>를 누르면 <b>01_노래영상.jpg</b>처럼 번호 이름이 보여요.","<b>내 파일 → 다운로드</b>에서는 <b>⋮ → 정렬 → 이름 ↑(오름차순)</b>으로 하면 01 → 16 순서로 보여요."],"🎤 \"옆 짝꿍과 <b>1번, 2번, 16번 사진</b>이 같은지 서로 맞춰 보세요!\" / 편집 앱에서 사진을 고를 때도 이 순서(1번 → 16번)대로 누르면 돼요.","","<i class=rc>앨범</i> 갤러리 <b>아래쪽 탭</b> → <i class=rc>Download</i>"]
+];
+const YCF=YCS.slice(5);
+YCF.splice(1,1,
+ ["【6. 유튜브 크리에이트】 ➕ 새 프로젝트 열고 앨범 고르기",["앱 첫 화면 <b>맨 아래 가운데 [더하기(+)]</b>를 누릅니다.","사진 고르는 화면이 열리면 <b>맨 위 앨범 이름(▾)</b>을 누릅니다.","방금 푼 <b>사진 앨범</b>을 고릅니다. (ilovepdf 폴더 이름)"],"사진·동영상 접근을 허락하라는 창이 뜨면 <b>허용</b>을 누르세요.","","<i class=rc>+</i> <b>맨 아래 가운데</b> → <i class=rc>앨범 ▾</i> <b>맨 위</b>"],
+ ["【6. 유튜브 크리에이트】 1번~16번 순서대로 불러오기",["<b>Download</b> 앨범 맨 앞의 <b>1번 사진(01_노래영상, '꼭 읽어 주세요')</b>부터 누릅니다. 사진 위에 <b>1</b>이 붙어요.","<b>2번(표지)</b> → 3번 → … → <b>마지막 장</b>까지 <b>순서대로 톡, 톡, 톡</b> 누릅니다.","사진 위 번호가 <b>1, 2, 3 … 16</b>로 붙었는지 확인합니다.","<b>오른쪽 아래 [가져오기]</b>를 누릅니다."],"🎤 \"누르는 순서가 곧 영상 순서예요!\" / 갤러리는 순서가 거꾸로 보일 수 있어요. <b>번호 말고 그림 내용</b>(1장 안내 → 2장 표지 → 장면)을 보고 누르세요. 잘못 누르면 그 사진을 한 번 더 눌러 빼요.","","<i class=rc>가져오기</i> <b>오른쪽 아래</b>"]);
+YCF.splice(YCF.length-2,0,["【6. 유튜브 크리에이트】 ▶ 처음부터 끝까지 미리 보기",["타임라인을 <b>맨 왼쪽(처음)</b>으로 밀어 둡니다.","화면 가운데 아래 <b>재생(▶)</b>을 누릅니다.","순서·비율·음악이 맞는지 끝까지 봅니다. 고칠 곳이 있으면 그 사진을 눌러 고쳐요."],"저장하기 전에 꼭 한 번 보면 실수를 줄일 수 있어요.","","<i class=rc>▶</i> 미리보기 화면 <b>바로 아래</b>"]);
+YCF.splice(YCF.length-1,0,["🎵 저장한 영상에 갤럭시 스튜디오로 음악 넣기",["<b>갤러리</b>에서 방금 저장한 동영상을 누릅니다.","아래 <b>연필 모양(편집)</b> 아이콘을 누릅니다.","아래 메뉴 줄 맨 끝 <b>음표(오디오)</b>를 누르고 <b>배경음악 + 추가</b>를 누릅니다.","기본 음악이나 <b>내 음악(휴대폰에 저장된 노래)</b>을 고르고 뒤로 가기 → <b>저장</b>을 누릅니다."],"이렇게 하면 음악이 빠지지 않은 완성 영상이 갤러리에 저장돼요. 저장한 노래 음원은 저작권이 있으니 <b>단톡방 안에서만</b> 보세요.","","<i class=rc>✏</i> 동영상 <b>아래</b> → <i class=rc>♪</i> <b>메뉴 줄 오른쪽 끝</b>"]);
+YCF.forEach(s=>{if(!s[0].startsWith("【"))s[0]="【6. 유튜브 크리에이트】 "+s[0].replace(/^[^가-힣A-Za-z(]+/,"")});
+const YCM=YCD.concat(YCF);
+const GSF=[
+ ["【6. 갤럭시 스튜디오】 스튜디오 열기",["<b>갤러리</b> 앱을 엽니다.","오른쪽 아래 <b>줄 세 개(≡ 메뉴)</b>를 누르고 <b>스튜디오</b>를 누릅니다.","안 보이면 갤러리 <b>오른쪽 위 점 3개(⋮)</b> → <b>만들기</b> → <b>스튜디오로 이동</b>을 누릅니다."],"🎤 \"수강생 여러분, 스튜디오는 갤럭시에 <b>원래 들어 있는 무료 편집 앱</b>이에요. 따로 설치하지 않아도 돼요!\" / 처음 열면 안내 화면이 나와요. <b>시작</b>이나 <b>확인</b>을 누르세요.","","<i class=rc>≡</i> 갤러리 <b>오른쪽 아래</b> → <i class=rc>스튜디오</i>"],
+ ["【6. 갤럭시 스튜디오】 새 프로젝트 시작하고 앨범 고르기",["스튜디오 화면에서 <b>새 프로젝트 시작</b>(또는 <b>+</b>)을 누릅니다.","사진 고르는 화면이 열리면 위쪽 <b>앨범 이름(▾)</b>을 눌러, 압축을 푼 <b>사진 앨범</b>을 고릅니다."],"갤럭시 버전(One UI)에 따라 버튼 이름이 조금 다를 수 있어요. <b>+ 모양</b>을 찾으면 돼요.","","<i class=rc>+ 새 프로젝트 시작</i> 스튜디오 첫 화면"],
+ ["【6. 갤럭시 스튜디오】 1번~16번 순서대로 불러오기",["<b>Download</b> 앨범 맨 앞의 <b>1번 사진(01_노래영상, '꼭 읽어 주세요')</b>부터 누릅니다.","<b>2번(표지)</b> → 3번 → … → <b>마지막 장</b>까지 <b>순서대로 톡, 톡, 톡</b> 누릅니다.","사진 위 번호가 <b>1, 2, 3 … 16</b>인지 확인하고 <b>완료</b>(또는 <b>추가</b>)를 누릅니다."],"🎤 \"누르는 순서가 곧 영상 순서예요!\" / 번호보다 <b>그림 내용</b>(1장 안내 → 2장 표지 → 장면)을 보고 누르세요.","","<i class=rc>완료</i> 화면 <b>오른쪽 위</b> 또는 <b>아래</b>"],
+ ["【6. 갤럭시 스튜디오】 순서 확인하고 고치기",["아래 <b>타임라인</b>에 사진이 줄지어 보여요.","순서가 틀린 사진은 <b>길게 꾹 눌러 끌어서</b> 맞는 자리에 놓습니다.","잘못 들어간 사진은 눌러서 <b>삭제(휴지통)</b>를 누릅니다."],"스튜디오에서는 여러 사진을 이어 붙이고, 넣고 빼고, <b>순서를 바꿀 수</b> 있어요.","","<i class=rc>▯▯▯</i> 화면 <b>아래쪽 타임라인</b>"],
+ ["【6. 갤럭시 스튜디오】 화면 비율 16:9 확인하기",["편집 화면에서 <b>비율</b>(네모 모양) 메뉴를 찾아 누릅니다.","<b>16:9</b>를 고릅니다.","슬라이드 그림이 화면에 <b>꽉 차는지</b> 봅니다."],"슬라이드는 가로 그림이라 <b>16:9</b>여야 위아래가 잘리지 않아요. 사진이 가로면 처음부터 16:9로 맞춰져 있을 수도 있어요.","","<i class=rc>▭ 16:9</i> 편집 메뉴"],
+ ["【6. 갤럭시 스튜디오】 사진 한 장 보여 주는 시간 맞추기",["타임라인에서 사진 한 장을 누릅니다.","사진 양 끝의 <b>손잡이</b>를 끌거나, <b>재생 시간(⏱)</b>을 눌러 초를 정합니다.","노래 길이에 맞게 한 장에 <b>약 7~10초</b>로 맞춥니다."],"노래 3분이면 16장 × 약 11초예요. 다 맞추면 아래 음악 길이와도 잘 맞아요.","","<i class=rc>⏱</i> 사진을 누르면 <b>아래쪽</b>에 나와요"],
+ ["【6. 갤럭시 스튜디오】 (선택) 화면 전환 넣기",["타임라인의 <b>사진과 사진 사이</b> 작은 네모 아이콘을 누릅니다.","<b>페이드</b>처럼 부드러운 효과를 고릅니다.","<b>모두 적용</b>이 있으면 눌러 한 번에 넣습니다."],"수채화 슬라이드에는 <b>페이드(서서히 바뀜)</b>가 잘 어울려요.","","<i class=rc>▫</i> 사진과 사진 <b>사이</b>"],
+ ["【6. 갤럭시 스튜디오】 🎵 음악 넣기",["타임라인을 <b>맨 처음</b>으로 밀어 둡니다.","아래 메뉴에서 <b>음표(오디오)</b>를 누릅니다.","<b>배경음악</b>(기본 음악·다운로드 음악) 또는 <b>내 음악</b>(휴대폰에 저장된 노래)을 고르고 <b>추가</b>합니다.","음악 시작·끝 위치와 <b>소리 크기</b>를 조절합니다."],"🎤 \"스튜디오는 휴대폰에 저장된 노래도 넣을 수 있어요!\" / 노래 음원은 저작권이 있으니 <b>수업용·단톡방 안에서만</b> 보세요.","","<i class=rc>♪</i> 아래 <b>메뉴 줄</b>"],
+ ["【6. 갤럭시 스튜디오】 ▶ 처음부터 끝까지 미리 보기",["타임라인을 맨 처음으로 밀어 둡니다.","<b>재생(▶)</b>을 눌러 끝까지 봅니다.","순서·비율·음악이 맞는지 확인하고, 고칠 곳은 그 사진을 눌러 고쳐요."],"저장 전에 꼭 한 번 보세요.","","<i class=rc>▶</i> 미리보기 화면 <b>아래</b>"],
+ ["【6. 갤럭시 스튜디오】 💾 동영상으로 저장(내보내기)",["화면 <b>오른쪽 위</b> <b>저장</b>(또는 <b>내보내기 ⬆</b>)을 누릅니다.","화질(해상도)은 <b>FHD(1080p)</b>를 고릅니다.","<b>저장</b>을 누르고 다 될 때까지 기다립니다.","완성 영상은 <b>갤러리</b>에 저장돼요. (<b>스튜디오</b> 앨범에서도 볼 수 있어요)"],"🎤 \"수강생 여러분만의 16장 동영상 완성!\" / 저장하는 동안 다른 앱으로 가지 마세요. 프로젝트는 스튜디오에 남아 있어서 나중에 다시 고칠 수 있어요.","","<i class=rc>저장</i> 화면 <b>오른쪽 위</b>"],
+ ["【6. 갤럭시 스튜디오】 단톡방에 공유하기",["<b>카카오톡</b> 수업 단톡방을 엽니다.","아래 <b>+</b> → <b>앨범</b>에서 완성 동영상을 고르고 <b>전송</b>합니다."],"🎬 첫 장면 <b>'꼭 읽어 주세요'</b>처럼 <b>단톡방 안에서만</b> 봐 주세요. 유튜브나 다른 곳으로 옮기지 마세요.","","<i class=rc>+</i> 카톡 대화창 <b>왼쪽 아래</b>"]
+];
+const GSM=YCD.concat(GSF);
+const GSIF=()=>YCIF().replace("▶️</div>","🎞</div>").replace("유튜브 크리에이트로 16장 동영상 만들기","갤럭시 스튜디오로 16장 동영상 만들기").replace("→ 내 파일 → 유튜브 크리에이트)","→ 내 파일 → 갤럭시 스튜디오)").replace("<small>유튜브 크리에이트 + 음악</small>","<small>갤럭시 스튜디오 + 음악</small>").replace("⑥ 유튜브 크리에이트<small>","⑥ 갤럭시 스튜디오<small>").replace("사진 16장을 <b>유튜브 크리에이트</b>에 넣고","사진 16장을 <b>갤럭시 스튜디오</b>에 넣고").replace("유튜브 크리에이트 15분","갤럭시 스튜디오 15분").replace("유튜브 크리에이트는 업데이트로","스튜디오는 갤럭시 버전(One UI)에 따라").replace(`class="ycpb" onclick="document.querySelector('.sb[data-p=gs]')`,`class="ycpb on" onclick="document.querySelector('.sb[data-p=gs]')`);
+const PICK6=`<div class="ycp"><b>⑥ 마지막 편집 앱을 고르세요</b> <small>(1~5 과정은 똑같아요)</small><div><button type="button" class="ycpb" onclick="document.querySelector('.sb[data-p=gs]').click()">🎞 갤럭시 스튜디오<small>음악까지 한 번에 · 추천</small></button><button type="button" class="ycpb" onclick="document.querySelector('.sb[data-p=yc]').click()">▶️ 유튜브 크리에이트<small>음악은 스튜디오에서 넣기</small></button></div></div>`;
+
+const YCIF=()=>`<div class="kmi"><div class="kmic">▶️</div><div><h3>유튜브 크리에이트로 15장 동영상 만들기</h3><p>수강생이 가장 어려워하는 순간은 <b>앱이 바뀔 때</b>(제미나이 노트북 → 크롬 → 내 파일 → 유튜브 크리에이트)예요. 그래서 세 가지 비유로 설명해요.</p><div class="ycb"><span>📗 <b>① 그림책 만들기</b><br><small>AI가 15장 그림책(PDF)을 한 번에</small></span><span>🎁 <b>② 보자기 풀기</b><br><small>책을 낱장 사진 15장으로</small></span><span>🎞 <b>③ 사진첩 이어 붙이기</b><br><small>유튜브 크리에이트 + 음악</small></span></div>${PICK6}<div class="ycf"><span>① 프롬프트 복사<small>1~3단계</small></span><span>② PC 버전 노트북LM<small>4~6단계</small></span><span>③ 15장 만들기<small>7~10단계</small></span><span>④ PDF 다운로드<small>11단계</small></span><span>⑤ 아이러브PDF → 갤러리<small>12~17단계 · 번호 붙이기</small></span><span>⑥ 유튜브 크리에이트<small>18단계부터</small></span></div><div class="ycm"><b>🎤 수업 시작 멘트 (3분)</b><br>"수강생 여러분, 오늘 할 일은 딱 세 가지예요. 첫째, AI가 <b>15장짜리 그림책(PDF)</b>을 한 번에 만들어 줘요. 둘째, 한 권으로 묶인 책을 <b>낱장 사진 15장</b>으로 풀어 놓아요. 셋째, 사진 15장을 <b>유튜브 크리에이트</b>에 넣고 음악을 입혀 동영상으로 만들어요. 저와 함께 한 단계씩 천천히 눌러 볼게요!"</div><div class="ycm"><b>🧭 진행 요령</b><br>① <b>한 동작 설명 → 다 같이 누르기 → 손 들고 확인</b> 순서를 지켜요.<br>② <b>짝꿍 확인</b>: 단계가 끝날 때마다 \"옆 분 화면에 사진 15장이 떴는지 봐 주세요!\"<br>③ <b>빨간 동그라미</b>: 교안 화면에서 누를 버튼(스튜디오, PDF를 JPG로, 압축 풀기, 16:9)에 큼직한 빨간 원을 그려 두면 질문이 크게 줄어요.<br>④ <b>같은 자료로 실습</b>: 단톡방이나 QR로 짧은 실습용 글 1개를 미리 나눠 주고 모두 같은 주제로 만든 뒤, 복습 때 각자 원하는 주제로 해 봐요.<br>⑤ 시간 배분: 슬라이드 만들기 10분 · 보자기 풀기 10분 · 유튜브 크리에이트 15분</div><p class="kms">⚠️ 제미나이 노트북 <b>휴대폰 앱</b>에서는 슬라이드 다운로드가 안 될 수 있어요. 꼭 <b>크롬 PC 버전</b>에서 받으세요. 유튜브 크리에이트는 업데이트로 메뉴 이름·위치가 조금 바뀔 수 있어요. 비슷한 모양의 버튼을 찾으면 돼요.</p></div></div>`;
+function render(){setTimeout(ntDraw,0);
+ const list=path==="phone"?PHONE:path==="solo"?SOLO:path==="sc"?SCO:path==="sm"?SMO:path==="ppt"?PPTM:path==="pptw"?PPTWM:path==="yc"?YCM:path==="gs"?GSM:PC, key="svg_done_"+path, done=store.get(key)||[];
+ document.querySelectorAll(".sb").forEach(t=>t.classList.toggle("on",t.dataset.p===path));document.querySelectorAll(".mt").forEach(t=>t.classList.toggle("on",t.dataset.m===(path==="pc"?"pc":"phone")));$("stabs").hidden=path==="pc";
+ $("steps").innerHTML=(path==="phone"?KMI:path==="solo"?SOLOI:path==="sc"?SCI:path==="sm"?SMI:path==="ppt"?PPTI:path==="pptw"?PPTWI:path==="yc"?YCIF().replace('class="ycpb" onclick="document.querySelector(\'.sb[data-p=yc]\')','class="ycpb on" onclick="document.querySelector(\'.sb[data-p=yc]\')'):path==="gs"?GSIF():"")+((path==="phone"||path==="pc"||path==="ppt"||path==="pptw"||path==="yc"||path==="gs")?s15HTML():"")+list.map((s,i)=>`<div class="st${done.includes(i)?" fin":""}" style="background:${BG[i%BG.length]}"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><ol>${s[1].map(x=>`<li>${x}</li>`).join("")}</ol>${s[4]?`<div class="tap"><span class="tl">👆 누를 곳</span> ${s[4]}</div>`:""}${s[3]?`<span class="use">📋 사용: ${s[3]}</span>`:""}<div class="tip"><b>도움말</b> ${s[2]}</div><label class="done"><input type="checkbox" data-i="${i}"${done.includes(i)?" checked":""}> 다 했어요</label></div></div>`).join("");
+ $("steps").insertAdjacentHTML("beforeend",featHTML(path==="sc"?"sc":path==="sm"?"sm":path==="ppt"?"ppt":path==="pptw"?"pptw":(path==="phone"||path==="solo")?"km":""));
+ const c=done.length;$("bar").style.width=(c/list.length*100)+"%";
+ $("ptxt").textContent=c===list.length?`모든 단계를 끝냈어요! 멋진 영상이 완성됐습니다. 🎉`:`${list.length}단계 중 ${c}단계 완료`;
+}
+$("mtabs").addEventListener("click",e=>{const t=e.target.closest(".mt");if(!t)return;path=t.dataset.m==="pc"?"pc":(store.get("svg_ppath")||"sm");store.set("svg_path",path);$("auto").textContent="";render()});
+$("stabs").addEventListener("click",e=>{const t=e.target.closest(".sb");if(!t)return;path=t.dataset.p;store.set("svg_path",path);store.set("svg_ppath",path);$("auto").textContent="";render();toast("✓ "+t.firstChild.textContent.trim()+" 방법을 골랐어요")});
+$("steps").addEventListener("change",e=>{const i=+e.target.dataset.i,key="svg_done_"+path;let d=store.get(key)||[];d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);store.set(key,d);render()});
+
+load();render();
+}
+</script>
+</body>
+</html>
