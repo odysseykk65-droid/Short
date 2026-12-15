@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이한경 AI 디지털 강사 앱 모음</title>
+<meta name="claude:search" content="강의용으로 만든 생성기 앱과 강의 자료를 한 페이지에 세로로 모은 바로가기 모음입니다. 12월 새 앱, 명함·강사, 강의 준비, 쇼츠·영상, 이야기·창작, 강의 자료로 나뉘고 검색할 수 있습니다. 무지갯빛 부채 그림과 금테 카드로 꾸민 앱 런처, 링크 모음, 포털 페이지.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a1038;--soft:#5d4669;--plum:#4a0d5c;--gold:linear-gradient(135deg,#fff0b3,#e9b93c 38%,#fff6cf 56%,#d1972a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 'Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;color:var(--ink);background:#ffe9f4;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:'Noto Serif KR','Noto Serif CJK KR',serif;font-weight:900;margin:0}
+a{color:inherit}
+.in{max-width:860px;margin:0 auto}
+:focus-visible{outline:4px solid #1463ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;color:#fff;text-align:center;padding:34px 16px 0;background:radial-gradient(50% 60% at 12% 8%,#ff4f9a,transparent),radial-gradient(50% 60% at 92% 12%,#ff9a3d,transparent),radial-gradient(60% 70% at 50% 100%,#3a63ff,transparent),#9a1fb8;border-bottom:6px solid #e9b93c}
+header h1{font-size:clamp(34px,8vw,52px);line-height:1.15;text-shadow:0 3px 14px #3a0050aa}
+header p{margin:12px auto 0;max-width:30em;font-weight:700;text-shadow:0 1px 8px #3a005099}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.stats span{background:var(--gold);color:#4a2500;border-radius:99px;padding:6px 16px;font-weight:900;box-shadow:0 4px 12px #3a005055}
+#fan{display:block;width:min(100%,680px);margin:6px auto -8px;filter:drop-shadow(0 12px 18px #30004d88)}
+</style>
+<header>
+<h1>이한경 AI 디지털 강사<br>앱 모음</h1>
+<p>강의에 쓰는 생성기 앱과 강의 자료를 한곳에 모았습니다. 누르면 바로 열립니다.</p>
+<div class="stats" id="stats"></div>
+<svg id="fan" viewBox="0 0 680 350" aria-hidden="true"></svg>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:#fff5fbf5;padding:12px 14px 8px;border-bottom:3px solid #e9b93c;box-shadow:0 6px 18px #7a1f8a22}
+#q{display:block;width:100%;min-height:54px;font:inherit;font-weight:700;padding:10px 18px;border:3px solid transparent;border-radius:99px;color:var(--ink);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff3d7f,#ff9a3d,#14b87a,#1f7cff,#a13df0) border-box}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding:2px 2px 6px;scrollbar-width:none}
+.chips a{flex:none;text-decoration:none;font-weight:900;font-size:15px;color:#fff;border-radius:99px;padding:8px 16px;min-height:44px;display:flex;align-items:center;background:var(--d);box-shadow:inset 0 0 0 2px #ffffff66}
+</style>
+<div class="tools"><div class="in">
+<input id="q" type="search" placeholder="🔍 앱 이름으로 찾기 (예: 쇼츠, 명함, 야담)" aria-label="앱 찾기">
+<nav class="chips" id="chips" aria-label="분야 바로가기"></nav>
+</div></div>
+
+<style>
+.cat{padding:34px 14px 38px;scroll-margin-top:132px;background:radial-gradient(45% 260px at 0 0,#ffffff66,transparent),radial-gradient(45% 260px at 100% 100%,#ffffff44,transparent),var(--b)}
+.cat h2{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(23px,5.6vw,31px);line-height:1.25;color:#fff;background:var(--d);border-radius:20px;padding:13px 18px;box-shadow:0 0 0 3px #f3cc5c,0 10px 22px #2a103844}
+.cat h2 small{flex:none;font:900 16px 'Noto Sans KR',sans-serif;color:#4a2500;background:var(--gold);border-radius:99px;padding:5px 14px}
+.app{display:flex;gap:14px;align-items:center;margin-top:13px;padding:13px 14px;min-height:86px;text-decoration:none;border:3px solid transparent;border-radius:24px;background:linear-gradient(100deg,var(--t),#fff 62%) padding-box,var(--gold) border-box;box-shadow:0 8px 18px #2a103833;transition:transform .15s,box-shadow .15s}
+.app:hover{transform:translateY(-3px);box-shadow:0 14px 26px #2a10384d}
+.app:active{transform:scale(.98)}
+.ic{flex:none;width:60px;height:60px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:var(--i);box-shadow:inset 0 2px 0 #ffffff88,0 5px 12px #2a103844}
+.tx{flex:1}
+.tx b{display:block;font-size:18.5px;font-weight:900;line-height:1.35}
+.tx>span{display:block;font-size:15.5px;color:var(--soft);line-height:1.4;margin-top:2px}
+.bd{display:inline-block;margin-top:7px;font-style:normal;font-size:13.5px;font-weight:700;border-radius:99px;padding:3px 11px;color:#fff;background:#0b7a45}
+.bd.c{background:#b84700}
+.go{flex:none;font-weight:900;font-size:16px;color:#4a2500;background:var(--gold);border-radius:99px;padding:11px 16px;box-shadow:0 4px 10px #9c6a0a55}
+.empty{display:none;text-align:center;font-weight:700;padding:50px 16px}
+@media(max-width:520px){.app{gap:11px;padding:12px 10px}.ic{width:52px;height:52px;font-size:26px;border-radius:17px}.tx b{font-size:17.5px}.go{padding:10px 12px;font-size:15px}}
+</style>
+<main>
+<div id="list"></div>
+<p class="empty" id="empty">찾는 앱이 없습니다. 다른 낱말로 찾아보세요.</p>
+</main>
+
+<style>
+.end{padding:30px 14px 34px}
+.note,.old{border:3px solid transparent;border-radius:22px;background:linear-gradient(#fff,#fff) padding-box,var(--gold) border-box;padding:14px 18px}
+.old{margin-top:14px;padding-block:4px}
+.old summary{cursor:pointer;font-weight:900;padding:12px 0;min-height:48px}
+.old ul{margin:0 0 12px;padding-left:20px}.old li{margin:8px 0;overflow-wrap:anywhere}
+.k{font-weight:900;color:#0b7a45}.k.o{color:#b84700}
+footer{text-align:center;color:#fff;font-weight:700;padding:22px 14px 110px;background:linear-gradient(90deg,#c01f72,#7a22b8,#2450c8);border-top:6px solid #e9b93c}
+#up{position:fixed;left:50%;margin-left:-32px;bottom:14px;z-index:6;width:64px;height:64px;border-radius:50%;border:3px solid #fff;font:900 14px/1.15 'Noto Sans KR',sans-serif;color:#4a2500;background:var(--gold);box-shadow:0 8px 20px #2a103866;cursor:pointer}
+#up[hidden]{display:none}
+</style>
+<div class="end"><div class="in">
+<div class="note"><span class="k">초록 표시(누구나 열림)</span>는 수강생에게 주소를 보내도 열립니다. <span class="k o">주황 표시(Claude · 나만 열림)</span>는 Claude에 로그인한 강사님만 열립니다. 수강생과 나누려면 GitHub에 올리거나 Claude에서 공유해 주세요.</div>
+<details class="old"><summary>🗂 이전 버전 파일 (GitHub에 함께 남아 있는 것)</summary><ul id="oldList"></ul></details>
+</div></div>
+<footer>이한경 AI 디지털 강사 · 유튜브 @이한경AI강사</footer>
+<button id="up" type="button" hidden>▲<br>맨 위</button>
+
+<script>
+{
+const G='https://odysseykk65-droid.github.io/Short/';
+const C='https://claude.ai/artifact/';
+const g=f=>G+f.split('/').map(encodeURIComponent).join('/');
+// 분야: b 바탕색, d 제목판 색 / 앱: [아이콘, 이름, 설명, 주소, 종류 g=GitHub c=Claude p=Claude 공개]
+const CATS=[
+{id:'new',t:'🆕 12월 새 앱',b:'linear-gradient(160deg,#ff5d8f,#ff9d42)',d:'#b3123f',apps:[
+['🎼','추억 노래 수채화 영상 생성기','노래를 고르면 수채화 영상 프롬프트와 따라하기',g('song-watercolor.html'),'g'],
+['📲','스마트폰 무료 앱 동영상 만들기 생성기','무료 앱으로 동영상 만드는 2시간 실습',g('smartphone-video-free-apps.html'),'g'],
+['🖼️','AI 이미지 만들기 생성기','AI 이미지 만들기 2시간 실습',g('ai-image-generator.html'),'g'],
+['✏️','AI 글쓰기 생성기','제미나이로 하는 AI 글쓰기 2시간 실습',g('ai-writing-generator.html'),'g'],
+['🎨','이미지 생성기','Claude에 보관된 이미지 생성기',C+'63P55MyPauvZgQtzkbdx6u','c']]},
+{id:'card',t:'👤 명함 · 강사 소개',b:'linear-gradient(160deg,#2c7dff,#23cbe0)',d:'#0b3f9e',apps:[
+['📇','전자명함','영상 3개·컬러 QR·연락처가 담긴 강사 명함',g('index.html'),'g'],
+['🧰','AI 디지털 강사 통합 생성기','강의안내·생일·수료증·이력서·자기소개서',g('AI_lecturer_all_in_one.html'),'g'],
+['🪜','전자명함 단계별 따라하기 생성기','제미나이로 수강생이 자기 명함 만들기',C+'Y2wXgs1rFXBTwUxjfjQZvo','c'],
+['👆','원터치 바로열기','강의 앱을 버튼 한 번으로 여는 모음',g('links.html'),'g'],
+['🧭','내 바로가기 탐색기','강의 앱·AI 사이트 118개 모음',g('탐색기/'),'g'],
+['🙋','이한경 | AI 디지털 강사','강사 소개 페이지',C+'EbfNatFjfKAbXm3X2Fnknu','c'],
+['✍️','블로그 글 생성기','네이버 블로그 글을 쉽게 쓰기',C+'4Hgt6qiZ5rmR3yjshqV3To','c'],
+['🎀','네이버 블로그 꾸미기','블로그 소개·꾸미기 안내',C+'BQqZ1ZTehwUYaJg3fECF3e','c'],
+['🌌','수강생 여러분께 · 밤하늘 별 편지','수강생에게 보내는 감사 편지',C+'R5H1sgqUtm5cqQxqfcWh4e','c']]},
+{id:'plan',t:'📚 강의 준비 · 교안',b:'linear-gradient(160deg,#12b886,#a4dc4a)',d:'#07624a',apps:[
+['🗓️','강의계획서 생성기','주제·대상만 넣으면 일차별 강의계획서',g('강의계획서_생성기_컬러.html'),'g'],
+['📱','갤럭시 스마트폰·AI 창작 18일차 교안','노트북LM 슬라이드 프롬프트 생성',g('galaxy-class.html'),'g'],
+['🤖','스마트폰 기능 AI 강사','갤럭시 기능을 단계별로 배우기',g('스마트폰기능_AI강사_v20_1126.html'),'g'],
+['🎥','스마트폰 · 갤럭시 기능 자동 프롬프트 생성기','사진을 올려 내가 강사 되는 영상',C+'987weyGW56pBqk1Zx4SCmK','p'],
+['🖥️','20회차 AI 강의 PPT 프롬프트 자동생성기','회차별 슬라이드 프롬프트',C+'HtdM1BS9JrtT8ED1Bmrjx5','c'],
+['📝','PPT 프롬프트 생성기','주제 1,000개 중 골라 프롬프트 만들기',C+'GwQejQf6fYtZ2hBxBw5K2E','c'],
+['🎨','AI 창작교실 만능 생성기','글쓰기·그림·음악·영상·전자책 프롬프트',g('AI창작교실_만능생성기.html'),'g'],
+['📺','TV 연결 강의 생성기','스마트폰을 TV에 연결하는 강의',C+'7bz5iZB7361xb4tpKHCwm7','c'],
+['🪧','강의 안내 영상 포스터 생성기','5가지 버전 강의 홍보 포스터',g('강의안내_영상포스터_생성기_5버전_v7_1125.html'),'g'],
+['📣','2027 모집 홍보 쇼츠 대본 생성기','수강생 모집 홍보 쇼츠 대본',g('홍보쇼츠_대본생성기_2027.html'),'g']]},
+{id:'video',t:'🎬 쇼츠 · 영상 만들기',b:'linear-gradient(160deg,#f0308c,#a247f5)',d:'#7d0f66',apps:[
+['🎬','시니어 원터치 9:16 쇼츠 메이커','참교육·드라마·야담 등 주제 200선',g('shorts-lecture.html'),'g'],
+['🤳','내 사진으로 쇼츠 만들기','원터치 9:16 쇼츠 대본 (강의용)',g('shorts-class.html'),'g'],
+['🎞️','쇼츠 8장면 대본 생성기','직접 입력해서 8장면 대본 만들기',g('쇼츠만들기_생성기_전부말하기_v19_1126.html'),'g'],
+['🌟','사진 1장으로 짧은 드라마','영상+음성+자막 오디션 스타 드라마',g('사진1장_짧은드라마_생성기_v4.html'),'g'],
+['📖','원터치 나의 이야기 · 대본 생성기','내 인생 이야기 영상 대본',g('story.html'),'g'],
+['🎵','가사 영상 생성기 · 음악 듣기','제목만 넣으면 가사 영상, 유튜브 음악',g('song.html'),'g'],
+['🎤','사진 노래 영상 생성기','제미나이 가사→Suno→립싱크→자막',C+'X1yHLyYs2SA9epHwjstTPp','c'],
+['🎶','내 사진이 노래하는 AI 영상 만들기','사진 노래 영상 강의 안내',C+'6fSXNjhadxPndQvqpUzrUL','c'],
+['✂️','키네마스터 기능별 사용 생성기','가족사진 15장 추억 영상앨범 따라하기',C+'1mbVbq9MaXJJ2q6SP3A1Hc','c'],
+['🔎','AI 동영상 제작 탐색기','Vrew·CapCut·Kling AI 바로가기',g('video-tools.html'),'g'],
+['🔊','자동 낭독 · 1번 인사','인사말을 자동으로 읽어 주기',g('자동낭독_1번인사.html'),'g']]},
+{id:'story',t:'📜 이야기 · 창작',b:'linear-gradient(160deg,#ffc02e,#ff7a3d)',d:'#a33a06',apps:[
+['🏯','조선 야담 대본 생성기','가로 롱폼 야담 대본·그림 프롬프트',C+'DoJzFt3HFXuzg3p4d7kXsB','c'],
+['📜','야담 프롬프트 생성기','야담 이야기 프롬프트',C+'SsruPhTmH1k7spvG8uowaE','c'],
+['🖌️','시화집 생성기','시에 어울리는 수채화 시화',C+'CJ1EDoM8d6iVHRDrPc77Fr','c'],
+['🥒','피클 Dot 뮤즈 AI 명령어 생성기','AI 비서 3종 명령어·비교·컬러링 북',C+'T2LPhjLnPjf1xzw4mKAQh6','c']]},
+{id:'doc',t:'🗂 강의 자료 (문서 · 슬라이드)',b:'linear-gradient(160deg,#6b5bff,#d06bf5)',d:'#3b1f9e',apps:[
+['📄','12월 16일 송산복지관 모임 준비','문서',C+'M6q4QVeBZc5fZmHVRvji93','c'],
+['📄','나만의 전자명함 만들기 따라하기','문서 · 수강생 배포용',C+'EGbBa3XCZ7eshkAqfDyvsP','c'],
+['📄','강사 이야기 영상 – 가르침으로 이어온 길','문서 · 대본·그림 프롬프트',C+'Qq9XcvPj9krojZqBHA5J6b','c'],
+['📄','통합 생성기 6가지 기능 설명표','문서',C+'UGHF9aDnyfcgcQF2xVMLzA','c'],
+['📄','통합 생성기 첫 시간 진행 대본','문서',C+'8VroS53tPv5okQJagWzM56','c'],
+['📄','강의계획서 – 스마트폰과 AI로 여는 나의 창작생활','문서',C+'UGej7YpfQWTxcqacqjqDoe','c'],
+['📄','시니어 스마트폰 교실 2시간 강의안','문서 · 내가 강사 되는 영상',C+'3FNDA7J5pf6Q1J37B4KjCH','c'],
+['📄','11월 26일 AI 동영상 강의 강사용 진행표','문서',C+'8hokY7zv4cJ1f7msxiA6QD','c'],
+['📄','내 사진으로 쇼츠 만들기 강의 진행 안내문','문서',C+'7oYkugUMg8R9vFYvgmwfsV','c'],
+['📽️','피클 vs 닷츠 비교','슬라이드',C+'P7Fa1KUQQUU2xJcGps92H1','c'],
+['📽️','쇼츠 만들기 도구 비교 (Vrew·쇼츠 메이커·YouTube Create)','슬라이드',C+'XmE9KQZGNSnjUPnyukYFBq','c'],
+['📽️','쇼츠 생성기 장점 9가지','슬라이드',C+'FE3tciatij8B35MqNfWWxJ','c'],
+['📽️','내가 강사 되는 영상 만들기','슬라이드',C+'WT5EeLuQjL9G6W5hyHiFG3','c'],
+['🖼️','스마트폰으로 유튜브 쇼츠 올리기 6단계','A4 인쇄물',C+'8jxqubxNHB7pLY3RNUNkBW','c'],
+['🖼️','쇼츠 영상 만들기 따라하기 안내문','인쇄물',C+'Vx6TQG8GVqUzb3j4awqTMt','c'],
+['🖼️','2027 AI 영상 교실 수강생 모집 포스터','포스터',C+'XebP1dxPmbK5bcjHSuvZNy','c'],
+['📊','스마트폰 유튜브 쇼츠 업로드 단계표','표',C+'Q5a6gWqNtUofhmtida7gMx','c'],
+['📊','쇼츠 생성기 기능 요약','표',C+'Se5TNwNYbxq2nFbyeGcH9H','c']]}
+];
+const OLD=['card.html','index (2).html','2 전자명함.html','전자명함_기능추가.html','AI 창작교실 만능 생성기.html','lyric.html','lyric.html 5.html','index.html 4.html','사진1장_짧은드라마_생성기.html','사진1장_짧은드라마_생성기_v2.html','사진1장_짧은드라마_생성기_v3.html','2사진1장_짧은드라마_생성기.html','원터치바로열기_큐알모음.html','큐알코드_16개.html','내 바로가기 탐색기.html'];
+const BD={g:['g','누구나 열림 · GitHub'],c:['c','Claude · 나만 열림'],p:['g','누구나 열림 · Claude 공개']};
+// 카드마다 다른 보석 색 [진한 색, 밝은 색, 카드 물빛]
+const J=[['#ff2e74','#ff9ac0','#ffd3e3'],['#ff7a1a','#ffd05c','#ffe6c2'],['#0fae74','#8ff0c0','#cdf7e2'],['#1c74ff','#82d2ff','#d0e8ff'],['#9436f2','#e0a2ff','#ecd7ff'],['#e8a100','#fff07a','#fff3b5'],['#00a5b8','#86f3f0','#c9f6f6']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const all=CATS.flatMap(c=>c.apps);
+$('stats').innerHTML=`<span>전체 ${all.length}개</span><span>누구나 열림 ${all.filter(a=>a[4]!=='c').length}개</span><span>${CATS.length}개 분야</span>`;
+$('chips').innerHTML=CATS.map(c=>`<a href="#${c.id}" style="--d:${c.d}">${c.t}</a>`).join('');
+let k=0;
+$('list').innerHTML=CATS.map(c=>`<section class="cat" id="${c.id}" style="--b:${c.b};--d:${c.d}"><div class="in"><h2><span>${c.t}</span><small>${c.apps.length}개</small></h2>${
+ c.apps.map(a=>{const j=J[k++%J.length];return `<a class="app" href="${esc(a[3])}" target="_blank" rel="noopener" data-k="${esc((a[1]+' '+a[2]).toLowerCase())}" style="--t:${j[2]};--i:linear-gradient(145deg,${j[1]},${j[0]})"><span class="ic" aria-hidden="true">${a[0]}</span><span class="tx"><b>${esc(a[1])}</b><span>${esc(a[2])}</span><em class="bd ${BD[a[4]][0]}">${BD[a[4]][1]}</em></span><span class="go">열기</span></a>`}).join('')}</div></section>`).join('');
+$('oldList').innerHTML=OLD.map(f=>`<li><a href="${esc(g(f))}" target="_blank" rel="noopener">${esc(f)}</a></li>`).join('');
+// 무지갯빛 부채
+{
+const cx=340,cy=338,n=13,a0=-172,st=164/n,R=312,r=118,rad=Math.PI/180;
+const P=(q,a)=>`${(cx+q*Math.cos(a*rad)).toFixed(1)} ${(cy+q*Math.sin(a*rad)).toFixed(1)}`;
+const seg=(a,b,f)=>`<path d="M${P(r,a)}L${P(R,a)}L${P(R,b)}L${P(r,b)}Z" fill="${f}"/>`;
+const col=['#e3176a','#ff4f5e','#ff7a2f','#ffa928','#ffd43b','#a6d93a','#2fc27a','#14b8b0','#23a3f5','#3b6cff','#6f4df5','#a53df0','#d92fc0'];
+const em=['📇','✏️','🖼️','📲','📚','🎤','🎬','🎵','🎼','🖌️','🏯','📖','🌟'];
+let s='';
+for(let i=0;i<n;i++){const a=a0+i*st,m=a+st/2;
+ s+=`<path d="M${cx} ${cy}L${P(r+4,m)}" stroke="#f3cc5c" stroke-width="9" stroke-linecap="round"/>`;
+ s+=seg(a,m,col[i])+seg(m,a+st,col[i])+seg(m,a+st,'#2a004022')+seg(a,m,'#ffffff2b');
+ s+=`<path d="M${P(r,a)}L${P(R,a)}" stroke="#ffe9a3" stroke-width="1.6"/>`;
+ const q=P(246,m).split(' ');
+ s+=`<circle cx="${q[0]}" cy="${q[1]}" r="25" fill="#fff" stroke="#f3cc5c" stroke-width="3"/><text x="${q[0]}" y="${+q[1]+9}" font-size="25" text-anchor="middle">${em[i]}</text>`}
+const arc=(q,w)=>`<path d="M${P(q,a0)}${Array.from({length:n*2},(_,i)=>'L'+P(q,a0+(i+1)*st/2)).join('')}" fill="none" stroke="#f3cc5c" stroke-width="${w}" stroke-linejoin="round"/>`;
+s+=arc(R,7)+arc(R-16,2)+arc(r+14,2)+arc(r,6)+`<circle cx="${cx}" cy="${cy-4}" r="17" fill="#f3cc5c" stroke="#fff6cf" stroke-width="4"/>`;
+$('fan').innerHTML=s;
+}
+$('chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const s=$(a.getAttribute('href').slice(1));if(s)s.scrollIntoView({behavior:'smooth',block:'start'})});
+$('q').addEventListener('input',()=>{const v=$('q').value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.cat').forEach(sec=>{let m=0;sec.querySelectorAll('.app').forEach(a=>{const ok=!v||a.dataset.k.includes(v);a.style.display=ok?'':'none';if(ok)m++});sec.style.display=m?'':'none';shown+=m});
+ $('empty').style.display=shown?'none':'block'});
+addEventListener('scroll',()=>{$('up').hidden=scrollY<600},{passive:true});
+$('up').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+}
+</script>
+</body>
+</html>
