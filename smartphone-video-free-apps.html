@@ -48,6 +48,7 @@ body:not(.stu) .sonly{display:none}
 .pos{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:.88em;font-weight:700;color:#c62828}
 .pos svg{width:64px;flex:none}
 #focus .pos svg{width:110px}#focus .pos{font-size:.6em}
+.star{display:block;color:#ef6c00;font-weight:800;font-size:.78em;letter-spacing:1px}
 .verb{display:inline-block;color:#fff;font-weight:800;border-radius:99px;padding:4px 14px;margin:0 0 12px}
 .gapbox{margin-top:14px;border:3px dashed #c62828;border-radius:14px;padding:10px 14px;background:light-dark(#fff5f5,#3a1f22)}
 .gapbox ul{margin:6px 0 0;padding-left:1.2em}
@@ -125,7 +126,7 @@ body:not(.stu) .sonly{display:none}
     <li><b>글이 필요할 때·막혔을 때</b> — 파란 <b>“제미나이 도움 받기”</b> 버튼을 누르면 질문이 복사되고 제미나이가 열립니다. 입력칸을 길게 눌러 붙여넣기만 하면 됩니다.</li>
     <li><b>다 만들면</b> — 카카오톡으로 가족에게 보내고, 아래에서 PPT와 비교·최종 점수를 확인합니다.</li>
    </ol>
-   <div class="jump"><a href="#apps">앱 따라하기 ▼</a><a href="#plan">시간표 ▼</a><a href="#theme">실습 주제 ▼</a><a href="#compare">PPT 비교·최종 점수 ▼</a></div>
+   <div class="jump"><a href="#photo">0단계 사진 준비 ▼</a><a href="#apps">앱 따라하기 ▼</a><a href="#plan">시간표 ▼</a><a href="#theme">실습 주제 ▼</a><a href="#compare">PPT 비교·최종 점수 ▼</a></div>
   </div>
  </div>
 </header>
@@ -172,6 +173,67 @@ body:not(.stu) .sonly{display:none}
   <h2 id="planTitle">2시간 강의 시간표</h2>
   <div class="rows" id="planRows"></div>
   <div class="prep" id="prep"></div>
+ </div>
+</section>
+
+<style>
+.prep0{background:#80cbc4;color:var(--ink)}
+.prep0 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.prep0 ol.st{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:z}
+.prep0 ol.st li{counter-increment:z;position:relative;padding:8px 10px 8px 46px;border:2px solid var(--line);border-radius:12px}
+.prep0 ol.st li::before{content:counter(z);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85em}
+.prep0 li i{font-style:normal;color:var(--red);font-weight:800}
+.prep0 .note2{font-size:.88em;background:light-dark(#fff8e1,#3a3320);border-radius:10px;padding:8px 12px;margin-top:10px}
+.flow5{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px;font-weight:800}
+.flow5 span{background:#fff;color:#1d1b26;border-radius:99px;padding:6px 14px}
+.flow5 b{color:#1d1b26}
+.anal{background:#ffe082;color:var(--ink)}
+.anal td,.anal th{font-size:.92em}
+.anal .st5{color:#ef6c00;font-weight:800;white-space:nowrap}
+</style>
+<section class="band prep0" id="photo">
+ <div class="wrap">
+  <h2>0단계 · 사진 준비하기</h2>
+  <p style="margin-top:0;font-weight:600">이 수업의 영상은 모두 같은 순서로 만듭니다.</p>
+  <div class="flow5"><span>① 사진 준비</span><b>→</b><span>② 앱에서 사진 불러오기</span><b>→</b><span>③ 움직임·장면 전환</span><b>→</b><span>④ 음악·글자</span><b>→</b><span>⑤ 저장·카톡 보내기</span></div>
+  <div class="cols">
+   <div class="card"><h3>방법 1 · 갤러리에 있는 사진 쓰기</h3>
+    <ol class="st">
+     <li>영상에 넣을 사진을 <b>5~10장</b> 정합니다. 가족·여행·꽃처럼 한 가지 주제로 고르면 영상이 자연스럽습니다.</li>
+     <li>갤러리에서 사진이 잘 보이는지 미리 확인합니다. 아래 앱에서 “사진 불러오기” 단계에 이 사진을 고릅니다.</li>
+    </ol>
+   </div>
+   <div class="card"><h3>방법 2 · 제미나이로 그림을 만들어 갤러리에 저장</h3>
+    <ol class="st">
+     <li><i>“Gemini”</i> 앱을 엽니다. 안드로이드는 Play 스토어(안드로이드 10 이상, 램 2GB 이상), 아이폰은 App Store에서 무료로 받습니다. 일부 휴대폰에는 이미 깔려 있습니다.</li>
+     <li>구글 계정으로 로그인합니다.</li>
+     <li>입력칸의 <i>도구</i> 메뉴에서 <i>“이미지 만들기”</i>(Create images)를 고릅니다.</li>
+     <li>만들 그림을 글로 설명하고 보냅니다. 아래 예시 버튼을 누르면 설명이 복사되고 제미나이가 열립니다.</li>
+     <li>그림이 나오면 그림을 <i>길게 누르고</i> <i>“저장”</i>(Save)을 누르면 휴대폰에 저장됩니다.</li>
+     <li>갤러리에서 저장된 그림을 확인합니다.</li>
+    </ol>
+    <div class="gl" style="margin-top:10px" id="imgPrompts"></div>
+    <div class="note2"><b>알아 둘 점</b> · 무료 사용자는 하루 사용 한도가 있습니다(정확한 장수는 공개되지 않음) · 무료로 내려받는 그림은 1K 크기 · 그림 편집은 만 18세 이상 · 사진을 바로 움직이는 영상으로 바꾸는 제미나이 기능은 주로 유료 구독용이라 이 수업에서는 다루지 않습니다.<br><b>확인하지 못한 부분</b> · “도구” 메뉴 버튼의 위치, 저장된 그림이 들어가는 갤러리 폴더 이름 → 강사가 먼저 확인해 주세요.</div>
+    <div class="srcs"><b>자료</b><ul><li><a href="https://support.google.com/gemini/answer/14286560" target="_blank" rel="noopener">Gemini 앱 고객센터 – 이미지 생성·수정</a></li><li><a href="https://www.ghacks.net/2025/05/28/google-gemini-is-testing-a-new-ui-for-android-tablets/" target="_blank" rel="noopener">gHacks – Gemini 사진 만들기·저장 안내 (2026.11 갱신)</a></li><li><a href="https://www.android.com/intl/en_uk/articles/gemini-android-app/" target="_blank" rel="noopener">Android – Gemini 앱 설치 조건</a></li><li><a href="https://blog.google/products/gemini/photo-to-video/" target="_blank" rel="noopener">Google 블로그 – 사진을 동영상으로 (유료 구독 기능)</a></li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band anal ionly" id="analysis">
+ <div class="wrap">
+  <span class="tagi" style="display:inline-block;background:#1d1b26;color:#ffe082;border-radius:99px;padding:3px 12px;font-weight:800;font-size:.85em;margin-bottom:10px">강사 전용 · 수강생용 화면에서는 보이지 않음</span>
+  <h2>사진으로 영상 만들기 · 앱별 시니어 난이도 분석</h2>
+  <p style="margin-top:0">기준: 사진 불러오기 → 움직임·장면 전환 → 음악 → 저장을 시니어가 혼자 따라 할 수 있는가. 별점은 공식 자료로 확인한 기능과 단계 수를 바탕으로 한 <b>강사 판단용 평가</b>입니다.</p>
+  <table class="stack"><thead><tr><th>앱</th><th>사진 움직임·애니메이션</th><th>장면 전환</th><th>음악</th><th>시니어 쉬움</th><th>권장</th></tr></thead><tbody id="analBody"></tbody></table>
+  <div class="card" style="margin-top:14px"><h3>권장 수업 구성 (시니어)</h3>
+   <ol style="margin:0;padding-left:1.3em;display:grid;gap:4px">
+    <li><b>0단계</b> 사진 고르기 (원하면 제미나이로 그림 1~2장 만들어 저장)</li>
+    <li><b>갤럭시</b> → 구글 포토 하이라이트 동영상(가장 쉬움, 자동 완성)으로 성공 경험 → 갤럭시 스튜디오로 직접 만들기(장면 전환 “모두”, 음악)</li>
+    <li><b>아이폰</b> → 아이무비 Magic Movie (사진에 움직임 자동)</li>
+    <li>카카오톡으로 가족에게 보내기</li>
+   </ol>
+   <p style="margin:8px 0 0">유튜브 크리에이트·캔바·캡컷·키네마스터는 기능이 많아 <b>전연령 반 또는 두 번째 수업</b>에 맞습니다. 에디츠·유컷·스쿰파·슬라이드메시지는 공식 단계 자료가 부족해 강사가 화면을 먼저 확인한 뒤 쓰기를 권합니다.</p></div>
  </div>
 </section>
 
@@ -369,9 +431,9 @@ const APPS=[
  caution:['갤럭시 One UI 6 이상에서 사용','휴대폰 기종·소프트웨어 버전에 따라 화면과 기능이 다를 수 있음','배경음악은 스튜디오 제공 음악·휴대폰에 저장된 음악만 가능 (음원 스트리밍 앱 음악은 안 됨)'],
  need:['갤럭시 휴대폰 (One UI 6 이상)','사진·동영상 (한 번에 최대 60개)'],time:'20~25분',
  open:[`${R('“갤러리”')} 앱을 엽니다.`,`화면 아래쪽 ${R('“메뉴”')}를 누르고 ${R('“스튜디오로 이동”')}(영문 화면: Go to Studio)을 누릅니다. 휴대폰에 따라 “스튜디오”로만 보일 수 있습니다.`],
- make:[`${R('“새 프로젝트 시작”')}(Start a new project)을 누릅니다.`,`넣을 사진·동영상을 고릅니다. 한 번에 최대 60개까지 고를 수 있습니다. 다 고르면 ${R('“완료”')}(Done)를 누릅니다.`,`편집을 시작하기 전에 ${R('점 3개 메뉴(⋮)')}에서 화면 비율을 정합니다. 나중에 바꾸면 자막이 잘릴 수 있습니다.`,`장면 순서는 아래 줄(타임라인)에서 장면을 끌어 옮겨 바꿉니다.`,`글자와 배경음악은 ${R('화면 아래 도구줄')}에서 넣습니다.`,`음악 소리 크기와 서서히 커지기·작아지기(페이드)는 ${R('스피커 아이콘')}에서 조절합니다. 말소리가 있으면 음악을 더 작게 합니다.`],
+ make:[`${R('“새 프로젝트 시작”')}(Start a new project)을 누릅니다.`,`넣을 사진·동영상을 고릅니다. 한 번에 최대 60개까지 고를 수 있습니다. 다 고르면 ${R('“완료”')}(Done)를 누릅니다.`,`편집을 시작하기 전에 ${R('점 3개 메뉴(⋮)')}에서 화면 비율을 정합니다. 나중에 바꾸면 자막이 잘릴 수 있습니다.`,`장면 순서는 아래 줄(타임라인)에서 장면을 끌어 옮겨 바꿉니다.`,`장면과 장면 사이의 ${R('표시')}를 누르고 장면 전환 효과를 고릅니다. ${R('“모두”')}(All)를 누르면 모든 장면 사이에 같은 효과가 한 번에 들어갑니다.`,`글자와 배경음악은 ${R('화면 아래 도구줄')}에서 넣습니다.`,`음악 소리 크기와 서서히 커지기·작아지기(페이드)는 ${R('스피커 아이콘')}에서 조절합니다. 말소리가 있으면 음악을 더 작게 합니다.`],
  exp:[`${R('“완료”')}(Done)를 누른 뒤 ${R('저장 버튼')}(영문 화면: Save movie)을 누릅니다. 완성 영상이 갤러리에 새로 저장됩니다.`,`갤러리에서 영상을 열고 화면을 위로 쓸어 올리면 파일 크기와 해상도를 볼 수 있습니다.`],
- gaps:['도구줄의 글자·음악 버튼의 정확한 한국어 이름'],
+ gaps:['도구줄의 글자·음악 버튼의 정확한 한국어 이름','사진 한 장이 보이는 시간을 바꾸는 방법','사진이 확대·이동하는 움직임 효과가 있는지'],
  faq:[['동영상 하나만 짧게 자르고 싶어요','갤러리에서 동영상을 열고 연필 아이콘을 누르면 간단 편집기가 열립니다. “자르기”(Trim)에서 흰 막대를 끌어 앞뒤를 자르고, “사본 저장”(Save copy)을 누르면 원본은 그대로 남습니다.'],['예전 휴대폰(One UI 5 이하)은요?','사진·동영상을 길게 눌러 고른 뒤 점 3개 메뉴 → “만들기” → “영화”로 만듭니다.'],['만들다 멈춘 영상을 이어서 하고 싶어요','스튜디오는 프로젝트 방식이라 프로젝트를 다시 불러와 이어서 편집할 수 있습니다.']],
  src:[['Galaxy Store – Samsung Studio 앱 소개','https://galaxystore.samsung.com/detail/com.sec.android.app.vepreload?langCd=ee'],['Samsung Photography Academy – Gallery·Studio 사용법 (One UI 8.5·9 기준)','https://www.samsungphotographyacademy.com/blog/samsung-video-editor-guide?coupon_code=FLASH'],['Samsung Members – 하이라이트 영상·영화 만들기가 스튜디오로 통합','https://r1.community.samsung.com/t5/%EC%86%90%EC%89%AC%EC%9A%B4-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EB%B2%95/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%9D%98-%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%98%81%EC%83%81-%EC%98%81%ED%99%94-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EA%B8%B0%EB%8A%A5%EC%9D%B4-%EB%B3%B4%EC%9D%B4%EC%A7%80-%EC%95%8A%EC%8A%B5%EB%8B%88%EB%8B%A4/ba-p/24338864']],
  ment:{all:'수강생 여러분, 첫 영상은 휴대폰에 원래 있는 갤럭시 스튜디오로 만듭니다. 갤러리 아래쪽 메뉴에서 스튜디오로 들어갑니다.',senior:'수강생 여러분, 새로 설치할 것 없이 갤러리 안의 스튜디오에서 바로 합니다. 갤러리 아래쪽 “메뉴”만 기억하시면 됩니다.'},
@@ -383,7 +445,7 @@ const APPS=[
  caution:['구글 계정 로그인 필요','새 기능은 단계적으로 배포되어 휴대폰마다 늦게 보일 수 있음','글자 넣기와 템플릿은 안드로이드 기능'],
  need:['구글 계정','사진·동영상 5~10개'],time:'15~20분',
  open:[`${R('“포토” 앱')}(4색 바람개비 모양 아이콘)을 엽니다. 처음이면 구글 계정으로 로그인합니다.`],
- make:[`사진 화면 위쪽의 ${R('“+” 아이콘')}을 누르거나 ${R('“만들기”')}(Create) 탭으로 갑니다.`,`${R('“하이라이트 동영상”')}(Highlight video)을 누릅니다.`,`안드로이드는 템플릿을 고를 수 있습니다. 사진을 직접 고르거나, 사람·장소·날짜 같은 단어로 검색해 고를 수 있습니다.`,`만들어진 영상은 편집기에서 음악 목록을 둘러보고 배경음악을 바꿀 수 있습니다.`,`안드로이드는 글꼴·색·배경을 골라 글자를 넣을 수 있습니다.`],
+ make:[`사진 화면 위쪽의 ${R('“+” 아이콘')}을 누르거나 ${R('“만들기”')}(Create) 탭으로 갑니다.`,`${R('“하이라이트 동영상”')}(Highlight video)을 누릅니다.`,`안드로이드는 템플릿을 고를 수 있습니다. 템플릿에는 음악·글자·장면 전환이 미리 들어 있어 사진만 고르면 움직이는 영상이 됩니다. 사진을 직접 고르거나, 사람·장소·날짜 같은 단어로 검색해 고를 수 있습니다.`,`만들어진 영상은 편집기에서 음악 목록을 둘러보고 배경음악을 바꿀 수 있습니다.`,`안드로이드는 글꼴·색·배경을 골라 글자를 넣을 수 있습니다.`],
  exp:[`편집을 마치면 ${R('“저장”')}(Save)을 누릅니다. (구글 도움말의 컴퓨터 화면 기준)`],
  gaps:['휴대폰 화면에서 저장 버튼의 정확한 위치','템플릿·글자 넣기 버튼의 한국어 이름'],
  faq:[['“+”나 “하이라이트 동영상”이 안 보여요','이 기능은 단계적으로 배포됩니다. 포토 앱을 최신으로 업데이트한 뒤 다시 확인하세요.']],
@@ -411,14 +473,15 @@ const APPS=[
  caution:['구글(유튜브) 계정 로그인 필요','라이선스 음악은 15초보다 긴 영상을 휴대폰에 내보내면 자동으로 빠짐','앱을 지우거나 휴대폰을 바꾸면 프로젝트가 사라짐 – 꼭 내보내 두기'],
  need:['구글 계정','사진·동영상 5~10개'],time:'30~35분',
  open:[`${R('“YouTube Create”')} 앱을 열고 내 유튜브(구글) 계정으로 로그인합니다.`,'PERM'],
- make:[`홈 화면에서 ${R('“+” 아이콘')}을 누릅니다.`,`갤러리에서 사진·동영상을 고르고 ${R('“가져오기”')}(Import)를 누릅니다. 한 프로젝트에 여러 개를 넣을 수 있습니다. 다른 앱의 파일은 위쪽 “갤러리” 옆 화살표를 눌러 고릅니다.`,`도구줄에서 ${R('“텍스트”')}(Text)를 누르고 ${R('“일반 텍스트”')}(Plain text) 또는 ${R('“텍스트 효과”')}(Text effects)를 고른 뒤 글을 쓰고 ${R('“완료”')}(Done)를 누릅니다.`,`글자를 누르면 도구줄의 ${R('“스타일”')}(Style)에서 크기·글꼴·색·배경·테두리·그림자를 바꿀 수 있습니다. 글자 위치는 손가락으로 끌어 옮깁니다.`,`도구줄에서 ${R('“사운드”')}(Sound)를 누릅니다. 위쪽 탭에서 오디오 보관함·효과음·내 휴대폰 음악 중 고르고, 노래를 검색하거나 장르로 찾아 넣습니다.`],
+ make:[`홈 화면에서 ${R('“+” 아이콘')}을 누릅니다.`,`갤러리에서 사진·동영상을 고르고 ${R('“가져오기”')}(Import)를 누릅니다. 한 프로젝트에 여러 개를 넣을 수 있습니다. 다른 앱의 파일은 위쪽 “갤러리” 옆 화살표를 눌러 고릅니다.`,`도구줄에서 ${R('“텍스트”')}(Text)를 누르고 ${R('“일반 텍스트”')}(Plain text) 또는 ${R('“텍스트 효과”')}(Text effects)를 고른 뒤 글을 쓰고 ${R('“완료”')}(Done)를 누릅니다.`,`글자를 누르면 도구줄의 ${R('“스타일”')}(Style)에서 크기·글꼴·색·배경·테두리·그림자를 바꿀 수 있습니다. 글자 위치는 손가락으로 끌어 옮깁니다.`,`도구줄에서 ${R('“사운드”')}(Sound)를 누릅니다. 위쪽 탭에서 오디오 보관함·효과음·내 휴대폰 음악 중 고르고, 노래를 검색하거나 장르로 찾아 넣습니다.`,`사진(영상) 조각을 누르고 도구줄의 ${R('“필터”')}(Filters)를 누릅니다. 필터를 고르고 막대로 세기를 조절한 뒤 ${R('“완료”')}(Done)를 누릅니다.`,`글자·그래픽을 누르고 도구줄의 ${R('“애니메이션”')}(Animation)을 누릅니다. 효과를 눌러 미리 보고, 막대로 길이를 정한 뒤 ${R('“완료”')}를 누릅니다. 끝날 때 효과는 ${R('“끝”')}(Finish) 탭에서 고릅니다.`],
  exp:[`편집 화면 오른쪽 모서리의 ${R('“더보기”')}(More)를 누르고 ${R('“내보내기”')}(Export)를 누릅니다.`,`${R('아래쪽 화살표')}를 눌러 화질을 고르고 ${R('“내보내기”')}(Export)를 누르면 휴대폰에 저장됩니다.`],
+ 
  extra:[`유튜브에 바로 올리려면 내보내기 후 ${R('“YouTube에 업로드”')}(Upload to YouTube)를 누르고, 제목·설명·썸네일을 넣은 뒤 공개 범위를 고르고 ${R('“다음”')}에서 시청자층을 고른 다음 ${R('“동영상 업로드”')}를 누릅니다.`],
  gaps:[],
  faq:[['내보낸 영상에서 음악이 사라졌어요','쇼츠 오디오 보관함의 라이선스 음악은 15초보다 긴 영상을 휴대폰에 내보내면 자동으로 빠집니다. 유튜브에 바로 올리면 최대 60초까지 쓸 수 있습니다.'],['내보내기가 실패해요','겹친 영상 층, 스티커, 효과, 장면 전환을 줄이거나 화질을 낮춰 다시 내보내세요.'],['유튜브 업로드가 안 돼요','인터넷 연결을 확인하고, 유튜브 크리에이트와 유튜브 앱에 같은 계정으로 로그인했는지 확인하세요.']],
  src:[['YouTube 고객센터 – 프로젝트 시작·관리','https://support.google.com/youtube/answer/13521789'],['YouTube 고객센터 – 동영상에 텍스트 추가','https://support.google.com/youtube/answer/13522598'],['YouTube 고객센터 – 오디오 추가·편집','https://support.google.com/youtube/answer/13521394'],['YouTube 고객센터 – 미리보기·업로드·저장','https://support.google.com/youtube/answer/13521602'],['YouTube 고객센터 – 업로드 오류 해결','https://support.google.com/youtube/answer/13521687']],
  ment:{all:'유튜브가 직접 만든 편집 앱입니다. 무료이고 편집 중 광고가 없습니다. 오늘의 핵심 실습입니다.',senior:'수강생 여러분, 이 앱이 오늘의 주인공입니다. 글자 넣기, 음악 넣기 두 가지만 해도 멋진 영상이 됩니다.'},
- mission:'제목 글자와 음악이 들어간 영상 만들어 휴대폰에 저장하기'},
+ mission:'제목 글자와 음악이 들어간 영상 만들어 휴대폰에 저장하기',gaps2:['사진과 사진 사이에 장면 전환을 넣는 정확한 버튼 위치 (공식 도움말에 없음)']},
 
 {id:'ytstudio',name:'유튜브 스튜디오',sub:'완성 영상 유튜브에 올리기·관리 · 무료',ico:'YS',col:'#b71c1c',senior:false,level:'more',pf:['g','i'],inst:'store',q:'YouTube Studio',dev:'Google LLC',ver:'part',preG:'최신 버전은 안드로이드 11 이상에서 작동합니다.',preI:'최신 버전은 iOS 17 이상에서 작동합니다.',
  secN:['설치하기','처음 열기','올릴 준비','업로드','공유'],
@@ -458,10 +521,10 @@ const APPS=[
  caution:['아이폰·아이패드 전용','처음 쓸 때 사진 보관함·음악 보관함 접근 허용 필요'],
  need:['아이폰','사진·동영상 5~10개'],time:'20~25분',
  open:[`${R('“iMovie”')} 앱을 엽니다. 사진 보관함과 음악 보관함 접근을 허용해야 쓸 수 있습니다.`],
- make:[`${R('“새 프로젝트 시작”')}(Start New Project)을 누르고 ${R('“Magic Movie”')}를 누릅니다. “새 프로젝트 시작”이 안 보이면 ${R('“프로젝트”')}(Projects)를 눌러 돌아갑니다.`,`“최근 항목”이나 “비디오” 앨범, 또는 내가 만든 앨범을 누르고 넣을 사진·동영상을 누릅니다. 누른 순서대로 들어가고, 오른쪽 아래에 순서 번호가 보입니다.`,`화면 아래쪽 ${R('“Magic Movie 생성”')}(Create Magic Movie)을 누릅니다.`,`만들어진 뒤에는 순서를 바꾸고 스타일·음악·텍스트·필터를 바꿀 수 있습니다.`],
+ make:[`${R('“새 프로젝트 시작”')}(Start New Project)을 누르고 ${R('“Magic Movie”')}를 누릅니다. “새 프로젝트 시작”이 안 보이면 ${R('“프로젝트”')}(Projects)를 눌러 돌아갑니다.`,`“최근 항목”이나 “비디오” 앨범, 또는 내가 만든 앨범을 누르고 넣을 사진·동영상을 누릅니다. 누른 순서대로 들어가고, 오른쪽 아래에 순서 번호가 보입니다.`,`화면 아래쪽 ${R('“Magic Movie 생성”')}(Create Magic Movie)을 누릅니다.`,`만들어진 뒤에는 순서를 바꾸고 스타일·음악·텍스트·필터를 바꿀 수 있습니다.`,`사진에는 ${R('켄 번스 효과')}(사진이 천천히 확대·이동하는 움직임)가 자동으로 들어갑니다. 사람이 있으면 얼굴이 화면 안에 있도록 맞춰 줍니다.`],
  exp:[`편집 중이면 ${R('왼쪽 위 “완료”')}(Done)를 누릅니다.`,`화면 아래쪽 ${R('공유 버튼')}을 누르고 ${R('“비디오 저장”')}(Save Video)을 누릅니다. 크기를 물으면 고릅니다.`,`사진 앱에 영상이 저장됩니다.`],
  gaps:[],
- faq:[['“새 프로젝트 시작”이 안 보여요','“프로젝트”를 눌러 프로젝트 목록으로 돌아가면 보입니다.']],
+ faq:[['“새 프로젝트 시작”이 안 보여요','“프로젝트”를 눌러 프로젝트 목록으로 돌아가면 보입니다.'],['사진 움직임을 직접 바꾸고 싶어요','일반 동영상 프로젝트에서 타임라인의 사진을 누르면, 미리보기 오른쪽 아래에 켄 번스 조절 단추가 나옵니다. 시작·끝 단추를 누르고 두 손가락으로 확대·축소, 끌어서 위치를 정합니다. “켄 번스 켜짐” 단추를 누르면 움직임이 꺼집니다. Magic Movie는 편집이 제한될 수 있습니다.'],['필터가 사진에는 안 들어가요','iMovie의 필터는 동영상 클립에만 들어갑니다. 사진에 필터를 주려면 사진 앱에서 먼저 필터를 넣은 뒤 다시 불러옵니다.']],
  src:[['Apple 지원 – Magic Movie 프로젝트 만들기','https://support.apple.com/guide/imovie-iphone/kna6ccbb607f/ios'],['Apple 지원 – iMovie 프로젝트 소개','https://support.apple.com/guide/imovie-iphone/kna4138a31a4/ios'],['Apple 지원 – 동영상 파일로 공유','https://support.apple.com/guide/imovie-iphone/kna4501dba9/ios'],['Apple 지원 – iMovie 동영상 공유·내보내기','https://support.apple.com/HT212142']],
  ment:{all:'아이폰 수강생 여러분은 iMovie의 Magic Movie로 같은 실습을 합니다.',senior:'아이폰을 쓰시는 수강생 여러분은 iMovie를 열고 “새 프로젝트 시작”부터 같이 갑니다.'},
  mission:'사진 6장으로 Magic Movie 만들어 사진 앱에 저장하기'},
@@ -540,11 +603,11 @@ const APPS=[
  caution:['유료 요소를 넣으면 워터마크가 붙거나 “결제 후 다운로드”가 나옴','무료는 MP4 최대 30분, 화질은 기본값(1080p)만 – 바꾸면 업그레이드 안내가 뜸'],
  need:['구글 계정 또는 이메일','사진 3~5장'],time:'25~30분',
  open:[`${R('“Canva”')} 앱을 열고 로그인합니다.`,'PERM'],
- make:[],
+ make:[`업로드한 사진을 디자인에 넣은 뒤, 움직이게 할 사진(또는 페이지)을 누르고 편집기 도구줄의 ${R('“애니메이트”')}(Animate)를 누릅니다.`,`페이지·사진·텍스트 탭에서 애니메이션을 골라 미리 봅니다. Pro 표시가 있는 것은 유료(Canva Pro)입니다.`,`바꾸려면 다른 애니메이션을 고르고, 없애려면 ${R('“애니메이션 제거”')}(Remove animation)를 누릅니다.`],
  exp:[`만든 디자인을 열고 ${R('“공유”')}(Share) → ${R('“다운로드”')}(Download)를 누릅니다.`,`파일 형식에서 ${R('“MP4 동영상”')}을 고릅니다. 무료 계정은 화질을 기본값 그대로 둡니다.`,`${R('“다운로드”')}를 누릅니다. 유료 요소를 썼다면 “결제 후 다운로드”로 바뀝니다.`,`다운로드가 끝나면 사진첩(또는 다운로드 폴더)에서 확인합니다. 앱을 열어 둔 채 기다리세요.`],
- gaps:['템플릿 고르기·사진 바꾸기 버튼 이름'],
+ gaps:['템플릿 고르기·사진 바꾸기 버튼 이름','휴대폰 앱에서 “애니메이트” 버튼의 위치 (캔바 도움말은 컴퓨터 화면 기준)'],
  faq:[['다운로드하려니 업그레이드하래요','무료 계정에서 화질을 기본값에서 바꾸면 나옵니다. 화질을 기본값으로 두고 다시 다운로드하세요.'],['“다운로드 한도”가 떴어요','24시간 단위로 다시 풀립니다.']],
- src:[['Canva 도움말 – 동영상·GIF로 다운로드','https://www.canva.com/help/download-as-video/'],['Canva 도움말 – 무료 계정 동영상 다운로드 한도','https://www.canva.com/en_in/help/download-as-video/'],['Canva – 무료 동영상 편집기 (워터마크 안내)','https://www.canva.com/video-editor/?utm_id=wp']],
+ src:[['Canva 도움말 – 애니메이션 적용·변경·제거','https://www.canva.com/help/animate-designs/'],['Canva 도움말 – 동영상·GIF로 다운로드','https://www.canva.com/help/download-as-video/'],['Canva 도움말 – 무료 계정 동영상 다운로드 한도','https://www.canva.com/en_in/help/download-as-video/'],['Canva – 무료 동영상 편집기 (워터마크 안내)','https://www.canva.com/video-editor/?utm_id=wp']],
  ment:{all:'캔바는 템플릿으로 빠르게 만들고, 무료 요소만 쓰면 워터마크가 없습니다. 다운로드 방법을 정확히 익힙니다.',senior:'예쁜 틀로 만드는 앱입니다. 내려받을 때 화질은 그대로 두세요.'},
  mission:'만든 디자인을 MP4 동영상으로 내려받기'},
 
@@ -554,11 +617,11 @@ const APPS=[
  caution:['PRO 기능을 넣으면 내보낼 때 결제를 요구함','긴 영상·복잡한 템플릿은 휴대폰에서 내보내기가 멈출 수 있음 – 화면을 끄거나 다른 앱으로 가지 말 것'],
  need:['사진·동영상 5~10개'],time:'30분',
  open:[`${R('“CapCut”')} 앱을 엽니다.`,'PERM'],
- make:[`새 프로젝트를 시작하고 갤러리에서 사진·동영상을 가져옵니다.`],
+ make:[`새 프로젝트를 시작하고 갤러리에서 사진·동영상을 가져옵니다.`,`타임라인의 사진 조각을 누르고 ${R('왼쪽 아래 “편집”')}(Edit) → ${R('“애니메이션”')}(Animation)을 누릅니다. ${R('“인”')}(In)·${R('“아웃”')}(Out)·${R('“콤보”')}(Combo) 중에서 골라 미리 봅니다. PRO 표시가 있는 것은 피합니다.`],
  exp:[`편집을 마치면 미리보기 아래 ${R('재생')}으로 확인한 뒤 ${R('“내보내기”')}(Export)를 누릅니다.`,`내보낸 영상이 갤러리에 안 보이면 저장 권한을 확인하고 다시 내보냅니다.`],
  gaps:['새 프로젝트·글자·음악 버튼의 위치와 한국어 이름'],
  faq:[['내보내기가 99%에서 멈춰요','휴대폰 저장 공간, 손상된 파일, 저장 권한을 확인하세요.']],
- src:[['CapCut 도움말 – 내보낸 영상이 갤러리에 안 보일 때','https://www.capcut.com/help/exported-video-not-showing-in-gallery'],['CapCut 도움말 – 내보내기 99%에서 멈출 때','https://www.capcut.com/help/export-stuck'],['CapCut – 내보내기·공유 방법','https://www.capcut.com/resource/how-to-post-on-capcut-export-and-share'],['BIGVU – CapCut 무료 vs Pro (2026)','https://bigvu.tv/blog/ko/2026년의-capcut-free-vs-pro-무료-286/']],
+ src:[['App Store 투데이 – CapCut 장면 전환·애니메이션 사용법','https://apps.apple.com/jo/story/id1665659859'],['CapCut 도움말 – 내보낸 영상이 갤러리에 안 보일 때','https://www.capcut.com/help/exported-video-not-showing-in-gallery'],['CapCut 도움말 – 내보내기 99%에서 멈출 때','https://www.capcut.com/help/export-stuck'],['CapCut – 내보내기·공유 방법','https://www.capcut.com/resource/how-to-post-on-capcut-export-and-share'],['BIGVU – CapCut 무료 vs Pro (2026)','https://bigvu.tv/blog/ko/2026년의-capcut-free-vs-pro-무료-286/']],
  ment:{all:'캡컷은 기본은 무료지만 PRO 표시 기능은 유료입니다. 오늘은 PRO 표시 없는 기능만 씁니다.',senior:'유료 표시(PRO)가 섞여 있어 헷갈릴 수 있습니다. 앞의 앱을 익힌 다음 도전하세요.'},
  mission:'PRO 없는 기능만으로 짧은 영상 내보내기'},
 
@@ -568,11 +631,11 @@ const APPS=[
  caution:['무료 버전은 워터마크·광고','처음 만들 때 화면 비율을 먼저 골라야 함'],
  need:['사진·동영상 5~10개','저장 공간 여유'],time:'30~40분',
  open:[`${R('“KineMaster”')} 앱을 엽니다.`,'PERM'],
- make:[`첫 화면에서 ${R('“만들기”')}(Create)를 누르고 새 프로젝트를 시작합니다.`,`화면 비율(유튜브용 가로·쇼츠용 세로 등)을 고릅니다.`],
+ make:[`첫 화면에서 ${R('“만들기”')}(Create)를 누르고 새 프로젝트를 시작합니다.`,`화면 비율(유튜브용 가로·쇼츠용 세로 등)을 고릅니다.`,`사진을 넣으면 사진이 천천히 확대·이동하는 ${R('“팬 & 줌”')} 움직임이 기본으로 들어갑니다. (설정의 “사진 클립 기본 팬 & 줌 모드”에서 바꿀 수 있음 – 참고 자료 기준)`],
  exp:[`편집을 마치면 저장(공유) 화면에서 해상도·프레임·비트레이트를 고릅니다. 잘 모르면 추천값 그대로 둡니다.`,`${R('“동영상으로 저장”')}(Save as Video)을 누릅니다.`],
  gaps:['미디어·레이어·오디오 버튼의 위치와 한국어 이름','저장(공유) 화면으로 들어가는 버튼 모양'],
  faq:[['동영상으로 저장이 안 돼요','다른 앱을 모두 닫고, 만들기 → 설정 → 기기 성능 정보에서 성능 분석을 한 뒤 다시 저장하세요. 그래도 안 되면 해상도·비트레이트를 낮춥니다.']],
- src:[['KineMaster 고객지원 – 동영상·.kine 파일로 저장','https://support.kinemaster.com/hc/en-us/articles/5771360469017-How-can-I-save-the-project-as-a-video-and-as-a-kine-file'],['KineMaster 고객지원 – 프로젝트 저장이 안 될 때','https://support.kinemaster.com/hc/en-us/articles/5766284165145-I-can-t-save-one-of-my-projects-as-a-video-How-can-I-fix-this'],['KineMaster 블로그 – 편집 앱 가격 비교 (2026.6)','https://kinemaster.com/blog/Video-app-price-comparison'],['Alphr – 키네마스터 영상 저장 방법','https://www.alphr.com/how-to-save-a-kinemaster-video/']],
+ src:[['참고 – 키네마스터 팬 & 줌 사용법','https://cycookery.com/article/how-to-pan-and-zoom-in-kinemaster'],['KineMaster 고객지원 – 동영상·.kine 파일로 저장','https://support.kinemaster.com/hc/en-us/articles/5771360469017-How-can-I-save-the-project-as-a-video-and-as-a-kine-file'],['KineMaster 고객지원 – 프로젝트 저장이 안 될 때','https://support.kinemaster.com/hc/en-us/articles/5766284165145-I-can-t-save-one-of-my-projects-as-a-video-How-can-I-fix-this'],['KineMaster 블로그 – 편집 앱 가격 비교 (2026.6)','https://kinemaster.com/blog/Video-app-price-comparison'],['Alphr – 키네마스터 영상 저장 방법','https://www.alphr.com/how-to-save-a-kinemaster-video/']],
  ment:{all:'키네마스터는 편집 도구가 모두 무료지만, 무료 버전으로 저장하면 워터마크가 들어갑니다.',senior:'더 해 보고 싶은 수강생 여러분을 위한 앱입니다. 오늘은 새 프로젝트와 저장만 익혀도 충분합니다.'},
  mission:'새 프로젝트 만들어 동영상으로 저장해 보기'}
 ];
@@ -585,10 +648,14 @@ const POS={
  flow:{'1-1':['topright','오른쪽 위 프로필 사진']},
  imovie:{'2-2':['bottom','화면 아래쪽 “Magic Movie 생성”'],'3-0':['topleft','왼쪽 위 “완료”'],'3-1':['bottom','화면 아래쪽 공유 버튼']},
  vn:{'2-0':['bottom','화면 아래쪽 “+”'],'3-0':['topright','오른쪽 위 “내보내기”']},
- vllo:{'2-0':['bottom','앱 아래쪽 “+ 새 프로젝트”']}
+ vllo:{'2-0':['bottom','앱 아래쪽 “+ 새 프로젝트”']},
+ capcut:{'2-1':['bottomleft','왼쪽 아래 “편집”']}
 };
 const PXY={top:[50,18],topright:[80,18],topleft:[20,18],bottom:[50,150],bottomleft:[20,150],bottomright:[80,150]};
 function posSVG(p){const c=PXY[p[0]];return `<figure class="pos"><svg viewBox="0 0 100 168" aria-hidden="true"><rect x="3" y="3" width="94" height="162" rx="14" fill="#1d1b26"/><rect x="9" y="9" width="82" height="150" rx="6" fill="#fff"/><rect x="9" y="9" width="82" height="20" fill="#e3e0ef"/><rect x="9" y="139" width="82" height="20" fill="#e3e0ef"/><rect x="16" y="38" width="68" height="92" rx="4" fill="#f4f1fb"/><circle cx="${c[0]}" cy="${c[1]}" r="11" fill="none" stroke="#e53935" stroke-width="4"/></svg><figcaption>${p[1]}</figcaption></figure>`}
+const EASE={"gallery": 4, "gphotos": 5, "slidemsg": 4, "ytcreate": 3, "ytstudio": 0, "flow": 2, "imovie": 5, "vn": 2, "edits": 1, "vllo": 2, "scoompa": 2, "youcut": 1, "canva": 3, "capcut": 2, "kine": 2};
+const IMGP=[['가족 나들이 그림','봄날 벚꽃이 핀 공원에서 50~60대 한국인 부부와 손주가 함께 웃으며 걷는 모습, 따뜻한 수채화 느낌, 세로 그림'],['고향 풍경 그림','노을 지는 시골 마을, 논과 초가지붕, 굴뚝 연기, 정겨운 수채화 느낌, 세로 그림'],['꽃 그림','이슬 맺힌 분홍 장미 꽃다발, 밝고 화사한 색, 사진처럼 선명하게, 세로 그림']];
+const ANAL=[['갤럭시 스튜디오','확인 못 함','있음 (“모두” 한 번에)','있음 (제공 음악·내 음악)','gallery','갤럭시 시니어 1순위'],['구글 포토','템플릿에 자동 포함 (안드로이드)','자동','있음','gphotos','가장 쉬운 첫 실습'],['아이무비','사진에 자동 움직임 (켄 번스)','Magic Movie 자동','있음','imovie','아이폰 1순위'],['슬라이드메시지','자동 슬라이드쇼','자료 없음','무료 음악 (앱 소개)','slidemsg','저장 방법 확인 후 사용'],['유튜브 크리에이트','필터·효과, 글자 애니메이션','있음 (위치 자료 부족)','있음','ytcreate','전연령 핵심'],['캔바','애니메이트 (무료는 일부)','페이지 전환','무료 요소','canva','템플릿 좋아하는 반'],['캡컷','애니메이션 인·아웃·콤보','있음','있음','capcut','PRO 주의'],['키네마스터','팬 & 줌 기본 적용','있음','있음','kine','복잡·워터마크'],['VN','키프레임 (어려움)','자료 부족','자료 부족','vn','전연령 도전'],['블로','자료 부족','있음 (앱 소개)','있음','vllo','전연령 도전'],['구글 플로우','사진(프레임)으로 AI 장면','-','-','flow','체험용'],['스쿰파','스타일 자동','자동','있음','scoompa','광고·워터마크'],['에디츠','자료 없음','자료 없음','자료 없음','edits','비추천 (자료 없음)'],['유컷','자료 없음','자료 없음','자료 없음','youcut','비추천 (자료 없음)'],['유튜브 스튜디오','-','-','-','ytstudio','올리기 전용']];
 const FEAT={
  gallery:[['스튜디오로 이동','갤러리 아래쪽 “메뉴” 안','프로젝트 방식 편집기(스튜디오)를 엽니다.',''],['새 프로젝트 시작','스튜디오 첫 화면','새 영상을 시작합니다. 사진·동영상을 최대 60개까지 고릅니다.',''],['점 3개 메뉴 (⋮) → 화면 비율','스튜디오 편집 화면','영상의 화면 비율을 정합니다.','편집 전에 정하세요. 나중에 바꾸면 자막이 잘릴 수 있습니다.'],['장면 전환','두 장면 사이 표시를 누름','장면이 바뀔 때 효과를 넣습니다.','“모두”(All)를 고르면 모든 장면 사이에 같은 효과가 들어갑니다.'],['속도 (계기판 아이콘)','스튜디오 편집 화면','영상을 빠르게·느리게 합니다.','갤럭시 S24 이후·One UI 6.1 MR 이상은 영상 안의 최대 2구간만 따로 속도를 바꿀 수 있습니다.'],['자동 잘라내기 (가위 아이콘)','스튜디오 왼쪽 아래 가위 → “자동 잘라내기”(Auto trim)','긴 동영상에서 주요 구간을 찾아 자동으로 잘라 줍니다.','“원하는 길이”(Custom length) 막대로 길이를 정합니다.'],['스피커 아이콘','음악을 고른 뒤','음악 소리 크기와 페이드를 조절합니다.',''],['연필 아이콘 (간단 편집기)','갤러리에서 동영상 하나를 열었을 때','영상 하나를 간단히 고칩니다: 자르기(Trim), 변형(회전·뒤집기), 필터, 꾸미기(텍스트·스티커·그리기), 오디오(배경음악 추가, 지원 모델은 오디오 지우개).','자르기는 흰 막대를 끌어서 합니다. “사본 저장”으로 저장하면 원본이 남습니다.']],
  gphotos:[['“+” (만들기)','사진 화면 위쪽','앨범·콜라주·시네마틱 사진·애니메이션·하이라이트 동영상을 만드는 메뉴입니다.',''],['템플릿 (안드로이드)','하이라이트 동영상 시작 화면','음악·글자·장면이 미리 짜인 틀로 영상을 만듭니다.',''],['음악','하이라이트 동영상 편집기','음악 목록을 둘러보고 배경음악을 고릅니다.',''],['글자 (안드로이드)','하이라이트 동영상 편집기','글꼴·색·배경을 골라 글자를 넣습니다.','']],
@@ -687,10 +754,10 @@ function sections(a){
 }
 function count(a){let t=0,d=0;sections(a).forEach(sec=>sec.s.forEach((_,i)=>{t++;if(st.ck[`${a.id}-${sec.k}-${i}`])d++}));return[d,t]}
 function grid(){
- const list=st.aud==='senior'?[...APPS.filter(a=>a.senior),...APPS.filter(a=>!a.senior)]:APPS;
+ const list=st.aud==='senior'?[...APPS].sort((x,y)=>(EASE[y.id]||0)-(EASE[x.id]||0)):APPS;
  $('#agrid').innerHTML=list.map(a=>{const[d,t]=count(a),off=!a.pf.includes(st.ph);
   const b=(a.senior?'<span class="badge s">시니어 추천</span>':'')+(a.level==='more'?'<span class="badge c">도전</span>':'')+(off?'<span class="badge">'+(st.ph==='g'?'아이폰용':'갤럭시용')+'</span>':'');
-  return `<button data-app="${a.id}" aria-pressed="${a.id===st.app}" class="${off?'off':''}"><span class="ico" style="background:${a.col}">${a.ico}</span><span class="an">${a.name}<small>${d?d+'/'+t+' 단계':a.sub}</small><span>${b}</span></span></button>`}).join('');
+  return `<button data-app="${a.id}" aria-pressed="${a.id===st.app}" class="${off?'off':''}"><span class="ico" style="background:${a.col}">${a.ico}</span><span class="an">${a.name}<small>${d?d+'/'+t+' 단계':a.sub}</small><span class="star">${EASE[a.id]?'쉬움 '+'★'.repeat(EASE[a.id])+'☆'.repeat(5-EASE[a.id]):'올리기 전용'}</span><span>${b}</span></span></button>`}).join('');
 }
 function detail(){
  const a=APPS.find(x=>x.id===st.app),[d,t]=count(a);let n=0;
@@ -705,7 +772,7 @@ function detail(){
  <div class="go"><b>강사님이 말한 단계 번호</b><input type="number" inputmode="numeric" min="1" max="${t}" id="goN" placeholder="예: 7" aria-label="단계 번호"><button data-go>이동</button><button data-focus style="background:#1d1b26">한 단계씩 크게 보기</button><button data-applink class="ionly" style="background:#7e57c2">이 앱 바로가기 링크 복사</button></div>
  <div class="prog"><b>이 앱 진행</b><div class="track"><div class="fill" style="width:${t?d/t*100:0}%"></div></div><span class="pct">${d} / ${t} 단계</span></div>
  ${sections(a).map((sec,j)=>`<div class="sec" style="--sc:${SC[sec.k]}"><h4><span>${j+1}</span>${sec.t}</h4><ul class="steps">${sec.s.map((x,i)=>{n++;const k=`${a.id}-${sec.k}-${i}`,on=st.ck[k];return `<li id="s-${n}"><label class="${on?'done':''}"><input type="checkbox" data-k="${k}" ${on?'checked':''}><span class="n">${n}단계</span><span class="txt">${x}${(POS[a.id]||{})[sec.k+'-'+i]?posSVG(POS[a.id][sec.k+'-'+i]):''}</span></label></li>`}).join('')}</ul>${sec.k===2&&a.prompts?`<div class="faq"><b>예시 문장 (눌러서 복사)</b>${a.prompts.map((p,i)=>`<div class="arow" style="margin-top:6px"><button data-pr="${i}" style="text-align:left;font-weight:600">${p}</button></div>`).join('')}</div>`:''}</div>`).join('')}
- ${a.gaps&&a.gaps.length?`<div class="gapbox"><b>공식 자료에서 확인하지 못한 부분</b> — 강사가 수업 전에 직접 화면으로 확인해 주세요.<ul>${a.gaps.map(g=>`<li>${g}</li>`).join('')}</ul></div>`:''}
+ ${(a.gaps||[]).concat(a.gaps2||[]).length?`<div class="gapbox"><b>공식 자료에서 확인하지 못한 부분</b> — 강사가 수업 전에 직접 화면으로 확인해 주세요.<ul>${(a.gaps||[]).concat(a.gaps2||[]).map(g=>`<li>${g}</li>`).join('')}</ul></div>`:''}
  ${gemHTML(a)}
  ${featHTML(a)}
  <div class="ment"><b>강사 멘트</b><br>${a.ment[st.aud]}</div>
@@ -781,6 +848,7 @@ function reset(){
  render();window.scrollTo({top:0});toast('초기화했습니다');
 }
 document.addEventListener('click',e=>{
+ const gi=e.target.closest('a[data-gemimg]');if(gi){copySync(IMGP[+gi.dataset.gemimg][1]+' 그림을 만들어 주세요.');toast('설명을 복사했어요. 제미나이 입력칸을 길게 눌러 “붙여넣기” 하세요');return}
  const g=e.target.closest('a[data-gem],a[data-gemh],a[data-gemth]');
  if(g){const a=APPS.find(x=>x.id===st.app);let q;
   if(g.dataset.gem!==undefined)q=fillT(gemList(a)[+g.dataset.gem][1]);
@@ -819,6 +887,8 @@ document.addEventListener('change',e=>{
 });
 const H=['앱','쓸 수 있는 폰','무료 저장 시 워터마크','주의할 점','난이도','추천'];
 $('#allBody').innerHTML=ALLAPPS.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${H[i]}"${i===2&&c==='없음'?' style="color:#2e7d32;font-weight:800"':i===2&&c==='있음'?' style="color:#c62828;font-weight:800"':''}>${c}</td>`).join('')}</tr>`).join('');
+$('#imgPrompts').innerHTML=IMGP.map((p,i)=>`<a href="${GEMURL}" target="_blank" rel="noopener" data-gemimg="${i}">예시 · ${p[0]} 설명 복사하고 제미나이 열기 ↗<small>${p[1]}</small></a>`).join('');
+{const AH=['앱','사진 움직임·애니메이션','장면 전환','음악','시니어 쉬움','권장'];$('#analBody').innerHTML=ANAL.map(r=>`<tr><td>${r[0]}</td><td data-l="${AH[1]}">${r[1]}</td><td data-l="${AH[2]}">${r[2]}</td><td data-l="${AH[3]}">${r[3]}</td><td data-l="${AH[4]}" class="st5">${EASE[r[4]]?'★'.repeat(EASE[r[4]])+'☆'.repeat(5-EASE[r[4]]):'-'}</td><td data-l="${AH[5]}">${r[5]}</td></tr>`).join('')}
 $('#cmpBody').innerHTML=CMP.map(r=>`<tr><td>${r[0]}</td><td data-l="PPT 슬라이드" class="${r[3]?'':'win'}">${r[1]}</td><td data-l="PPT 점수" class="sc" style="color:#e64a19">${r[4]}점</td><td data-l="이 생성기" class="${r[3]?'win':''}">${r[2]}</td><td data-l="생성기 점수" class="sc" style="color:#5e35b1">${r[5]}점</td></tr>`).join('');
 {const P=CMP.reduce((s,r)=>s+r[4],0),G=CMP.reduce((s,r)=>s+r[5],0),M=CMP.length*10,pw=CMP.filter(r=>r[4]>r[5]).length,gw=CMP.filter(r=>r[5]>r[4]).length;
 $('#scBars').innerHTML=CMP.map(r=>`<div class="sb"><b>${r[0]}</b><div class="r"><div style="width:${r[4]*9}%;background:#ff8a65"></div><span>${r[4]}</span></div><div class="r"><div style="width:${r[5]*9}%;background:#5e35b1"></div><span>${r[5]}</span></div></div>`).join('');
