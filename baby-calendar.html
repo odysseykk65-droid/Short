@@ -86,8 +86,8 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:#ff8ab0;
   </section>
 
 <style>
-.addrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
-@media(max-width:520px){.addrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addrow .btn{grid-column:1/-1}}
+.addrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media(max-width:640px){.addrow{grid-template-columns:minmax(0,1fr)}.addrow .btn{width:100%}}
 .addrow label{margin-top:0}
 .days{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .days li{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--t),#fff);border-left:6px solid var(--c);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
@@ -153,7 +153,9 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:#ff8ab0;
 <style>
 .capbox{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#fff7e6,#ffeef5);border:2px solid #ffe0b8}
 .capbox label{margin-top:0}
-.caprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.caprow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+@media(min-width:700px){.caprow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}}
+#cdate{font-size:17px;padding:10px 12px}
 .caprow label{font-size:14px}
 </style>
     <div class="capbox">
