@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아기 사진 탁상 달력 만들기</title>
+<meta name="claude:search" content="아기 사진을 골라 넣으면 표지와 1월부터 12월까지 13장의 2027년 탁상 달력이 자동으로 만들어지는 생성기입니다. 달마다 다른 밝은 색에 링 달린 탁상 달력 모양이며, 아기 생일과 가족 기념일을 하트로 표시하고 각 장을 이미지로 저장해 휴대폰으로 공유하거나, A4 종이에 자르는 선과 함께 탁상용 크기로 인쇄할 수 있습니다. 사진 아래에 사진 날짜와 한마디를 넣을 수 있고, 각 장을 누르면 나레이션을 읽어 주고, 내 목소리 파일을 넣을 수도 있습니다. 포토 캘린더, 사진 달력 만들기.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#33264a;--soft:#6f6386;--pink:#ff5d8f;--violet:#7c4dff;--line:#eadff5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(60% 40% at 0% 0%,#ffc8dc 0%,transparent 70%),radial-gradient(60% 40% at 100% 10%,#ffe2a8 0%,transparent 70%),radial-gradient(60% 50% at 0% 90%,#bff0e0 0%,transparent 70%),radial-gradient(60% 50% at 100% 100%,#cdd6ff 0%,transparent 70%),#fff7fb fixed;color:var(--ink);font:16px/1.6 "Gowun Dodum",sans-serif;overflow-x:clip}
+button,input{font:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 80px}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--ink);cursor:pointer;font-size:16px;box-shadow:0 4px 14px rgba(51,38,74,.12)}
+.btn.main{background:linear-gradient(100deg,#ff4f8b,#ff8a5c 50%,#ffb347);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(255,79,139,.35)}
+.btn.alt{background:linear-gradient(100deg,#7c4dff,#3d8bff);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(124,77,255,.3)}
+.gold{background:linear-gradient(100deg,#b8862b,#f3d98d 45%,#c9973a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hd{text-align:center;margin-bottom:18px}
+.hd .tag{display:inline-block;padding:4px 16px;border-radius:999px;background:linear-gradient(90deg,#ff4f8b,#ffb347,#2bc4a0,#5c8dff,#9b6bff);color:#fff;font-family:"Jua",sans-serif;font-size:16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(155,107,255,.3)}
+.hd h1{font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(34px,8.5vw,50px);line-height:1.1;margin:0}
+.hd h1 span{background:linear-gradient(90deg,#ff4f8b,#ff8a5c 40%,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd p{margin:6px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.view{position:sticky;top:16px}}
+.panel{position:relative;background:#fff;border-radius:24px;padding:24px 18px 20px;box-shadow:0 14px 36px rgba(51,38,74,.1);overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--band,linear-gradient(90deg,#ff4f8b,#ffb347))}
+.p1{--band:linear-gradient(90deg,#ff4f8b,#ff8a5c);background:linear-gradient(180deg,#fff0f5,#fff 40%)}
+.p2{--band:linear-gradient(90deg,#ff9f1c,#ffd23f);background:linear-gradient(180deg,#fff6e6,#fff 40%)}
+.p3{--band:linear-gradient(90deg,#1fd1b9,#2bb673);background:linear-gradient(180deg,#e9fbf5,#fff 40%)}
+.p4{--band:linear-gradient(90deg,#7c4dff,#3d8bff);background:linear-gradient(180deg,#f1edff,#fff 35%)}
+.step{display:flex;align-items:center;gap:10px;font-family:"Jua",sans-serif;font-size:21px;margin:0 0 12px}
+.step b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:400;font-size:18px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.15),inset 0 0 0 2px rgba(255,255,255,.5)}
+.panel+.panel{margin-top:16px}
+label{display:block;font-size:15px;font-weight:700;margin:10px 0 6px}
+input[type=text],input[type=date]{width:100%;min-height:48px;padding:10px 14px;font-size:16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,input[type=date]:focus{outline:none;border-color:#ff8ab0;box-shadow:0 0 0 4px rgba(255,79,139,.15)}
+.help{font-size:14px;color:var(--soft);margin:8px 0 0}
+</style>
+<header class="hd">
+  <span class="tag">2027 포토 캘린더</span>
+  <h1>아기 사진 <span>탁상 달력</span></h1>
+  <p>사진만 고르면 2027년 달력 13장(표지 + 12달)이 바로 만들어져요</p>
+</header>
+
+<div class="grid">
+<div>
+  <section class="panel p1">
+    <h2 class="step"><b style="background:linear-gradient(135deg,#ff4f8b,#ff8a5c)">1</b>달력 이름 정하기</h2>
+    <label for="title">표지 제목</label>
+    <input type="text" id="title" maxlength="18" value="우리 아기 2027" placeholder="예: 사랑이의 첫 달력">
+    <label for="baby">아기 이름 (표지 아래에 작게 나와요)</label>
+    <input type="text" id="baby" maxlength="14" placeholder="예: 김사랑">
+  </section>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:14px}
+.sc{background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.07);border-left:6px solid var(--c);display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:10px;row-gap:5px;align-items:center}
+.sc .slot{width:96px;grid-row:1/4}
+.sc input{width:100%;min-height:40px;padding:4px 8px;font-size:15px;border-radius:12px;border:2px solid var(--t);background:#fff;color:var(--ink)}
+.sc input:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px var(--t)}
+.sc .lb{font-size:13px;font-weight:700;color:var(--c);margin:2px 2px -2px}
+.slot{position:relative;aspect-ratio:1;border-radius:16px;border:2px dashed var(--c);background:var(--t) center/cover no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.06);cursor:pointer;padding:0;overflow:hidden;color:var(--soft);font-size:13px}
+.slot.has{border:3px solid #fff;box-shadow:0 0 0 2px var(--c),0 6px 16px rgba(0,0,0,.12)}
+.slot span{position:absolute;left:6px;top:6px;padding:1px 9px;border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:700}
+.slot em{font-style:normal;position:absolute;inset:auto 0 8px;text-align:center;color:var(--c);font-weight:700}
+.slot.has em{display:none}
+.slot:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+  <section class="panel p2">
+    <h2 class="step"><b style="background:linear-gradient(135deg,#ff9f1c,#ffd23f)">2</b>아기 사진 넣기</h2>
+    <div class="btns">
+      <button class="btn main" id="pickAll">사진 여러 장 한꺼번에 고르기</button>
+      <button class="btn alt" id="clearAll" style="background:#fff;color:#7c4dff;box-shadow:0 0 0 2px #d9ccff inset">사진 모두 빼기</button>
+    </div>
+    <p class="help">고른 순서대로 표지 → 1월 → 2월 … 에 들어갑니다. 한 칸만 바꾸려면 그 사진을 누르세요.<br>사진 바로 밑 칸에 <b>사진 날짜</b>와 <b>한마디</b>를 넣으면 달력 사진 아래에 나와요. 사진을 넣으면 날짜가 자동으로 들어가니 틀리면 고쳐 주세요.</p>
+    <div class="slots" id="slots"></div>
+    <input type="file" id="fileAll" accept="image/*" multiple hidden>
+    <input type="file" id="fileOne" accept="image/*" hidden>
+  </section>
+
+<style>
+.addrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media(max-width:640px){.addrow{grid-template-columns:minmax(0,1fr)}.addrow .btn{width:100%}}
+.addrow label{margin-top:0}
+.days{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.days li{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--t),#fff);border-left:6px solid var(--c);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.days li b{color:var(--c);flex:none}
+.days li span{flex:1}
+.days li button{min-height:40px;min-width:44px;border-radius:10px;border:0;background:#fff;color:var(--soft);cursor:pointer}
+.days .empty{background:none;padding:0;color:var(--soft);font-size:14px}
+</style>
+  <section class="panel p3">
+    <h2 class="step"><b style="background:linear-gradient(135deg,#1fd1b9,#2bb673)">3</b>생일·기념일 넣기</h2>
+    <div class="addrow">
+      <div><label for="dDate">날짜</label><input type="date" id="dDate" min="2027-01-01" max="2027-12-31" value="2027-01-01"></div>
+      <div><label for="dName">이름</label><input type="text" id="dName" maxlength="8" placeholder="예: 아기 생일"></div>
+      <button class="btn main" id="dAdd">추가</button>
+    </div>
+    <p class="help">달력에 하트와 이름이 표시됩니다. 일요일은 빨간색, 토요일은 파란색이에요.</p>
+    <ul class="days" id="days"></ul>
+  </section>
+</div>
+
+<style>
+.view .panel{padding:16px 14px}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.pages::-webkit-scrollbar{display:none}
+.pages canvas{flex:0 0 100%;width:100%;height:auto;scroll-snap-align:center;display:block;border-radius:16px}
+.pages{box-shadow:0 18px 40px rgba(60,40,110,.22)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0}
+.nav .btn{min-width:46px;padding:0 14px}
+.nav strong{font-family:"Jua",sans-serif;font-weight:400;font-size:21px;background:linear-gradient(90deg,#7c4dff,#ff4f8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav .btn{background:linear-gradient(135deg,#7c4dff,#3d8bff);color:#fff;font-size:20px}
+.save{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+</style>
+<aside class="view">
+  <section class="panel p4">
+    <h2 class="step"><b style="background:linear-gradient(135deg,#7c4dff,#3d8bff)">4</b>달력 보기와 저장</h2>
+<style>
+.vbox{position:relative}
+.tapme{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#7c4dff;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12);pointer-events:none;white-space:nowrap}
+.cap{position:absolute;left:12px;right:12px;bottom:14px;z-index:2;padding:12px 16px;border-radius:16px;background:rgba(40,20,70,.82);color:#fff;font-size:17px;line-height:1.55;text-align:center;opacity:0;transform:translateY(10px);transition:.35s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.speaking .tapme{background:linear-gradient(90deg,#ff5f96,#9b5cff);color:#fff}
+.narr{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#fff0f7,#f1ecff);border:2px solid #eadcff}
+.narr label{margin-top:0}
+.narr textarea{width:100%;min-height:84px;padding:10px 14px;font:16px/1.6 "Gowun Dodum",sans-serif;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+.narr textarea:focus{outline:none;border-color:#b48cff;box-shadow:0 0 0 4px rgba(124,77,255,.15)}
+.narr .btns{margin-top:10px;justify-content:center}
+.narr .opt{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:10px;font-size:15px}
+.narr .opt label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;cursor:pointer}
+.narr .opt input{width:20px;height:20px;accent-color:#9b5cff}
+.vtag[hidden]{display:none}
+.vtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#2bb673;color:#fff;font-size:12px;vertical-align:middle}
+</style>
+    <div class="vbox" id="vbox">
+      <div class="pages" id="pages" aria-live="polite"></div>
+      <div class="tapme" id="tapme">달력을 누르면 이야기를 들려줘요</div>
+      <div class="cap" id="cap" role="status"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev" aria-label="이전 장">‹</button>
+      <strong id="pname">표지</strong>
+      <button class="btn" id="next" aria-label="다음 장">›</button>
+    </div>
+    <div class="narr">
+      <label for="ntext"><span id="nlabel">표지</span> 나레이션 <span class="vtag" id="vtag" hidden>내 목소리</span></label>
+      <textarea id="ntext" maxlength="120"></textarea>
+      <div class="btns">
+        <button class="btn main" id="nplay">▶ 들어 보기</button>
+        <button class="btn" id="nvoice">내 목소리 파일 넣기</button>
+        <button class="btn" id="nreset">기본 문구로</button>
+      </div>
+      <div class="opt">
+        <label><input type="checkbox" id="nauto" checked> ‹ › 로 넘기면 자동으로 읽기</label>
+        <label><input type="checkbox" id="nslow"> 천천히 읽기</label>
+      </div>
+      <p class="help" style="text-align:center">휴대폰으로 녹음한 목소리 파일을 넣으면 그 장은 내 목소리로 나와요.</p>
+      <input type="file" id="vfile" accept="audio/*" hidden>
+    </div>
+    <div class="save">
+      <button class="btn main" id="saveOne">이 장 이미지로 저장</button>
+      <button class="btn alt" id="saveAll">13장 모두 저장</button>
+    </div>
+    <p class="help" style="text-align:center">저장한 이미지는 카카오톡으로 가족에게 보내거나, 휴대폰 배경화면으로 쓸 수 있어요.</p>
+  </section>
+
+<style>
+.p5{--band:linear-gradient(90deg,#ff5f96,#9b5cff,#2a8fe0);background:linear-gradient(180deg,#fff0fa,#fff 35%);margin-top:16px}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sizes label{margin:0;cursor:pointer}
+.sizes input{position:absolute;opacity:0}
+.sizes span{display:block;text-align:center;padding:10px 4px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;line-height:1.35}
+.sizes span small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.sizes input:checked+span{border-color:transparent;background:linear-gradient(135deg,#ff5f96,#9b5cff);color:#fff;box-shadow:0 6px 16px rgba(155,92,255,.3)}
+.sizes input:checked+span small{color:#fff}
+.sizes input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;margin:14px 0 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:#9b5cff}
+.how{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:h}
+.how li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 3px 10px rgba(0,0,0,.05);font-size:15px}
+.how li::before{counter-increment:h;content:counter(h);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;background:linear-gradient(135deg,#ff5f96,#9b5cff)}
+</style>
+  <section class="panel p5">
+    <h2 class="step"><b style="background:linear-gradient(135deg,#ff5f96,#9b5cff)">5</b>탁상 달력으로 인쇄하기</h2>
+    <label>인쇄 크기 (A4 종이에 한 장씩, 자르는 선 표시)</label>
+    <div class="sizes">
+      <label><input type="radio" name="psize" id="ps12" value="12"><span>작게<small>12×15cm</small></span></label>
+      <label><input type="radio" name="psize" id="ps148" value="14.8" checked><span>보통<small>14.8×18.5cm</small></span></label>
+      <label><input type="radio" name="psize" id="ps16" value="16"><span>크게<small>16×20cm</small></span></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="noring"> 그림 속 금색 링 빼기 (실제 링으로 제본할 때)</label>
+    <div class="save"><button class="btn main" id="printBtn">인쇄하기 (13장)</button></div>
+    <ol class="how">
+      <li><span>두꺼운 종이(200g 안팎 아트지·스노우지)를 프린터에 넣으세요.</span></li>
+      <li><span>인쇄 창에서 용지 A4, 배율은 <b>실제 크기(100%)</b>, 여백은 <b>없음</b>을 고르세요.</span></li>
+      <li><span>네 귀퉁이의 자르는 선을 따라 자르세요.</span></li>
+      <li><span>문구점·복사집에서 ‘탁상 달력 링 제본’을 맡기거나, 탁상 달력 거치대에 끼우면 완성입니다.</span></li>
+    </ol>
+  </section>
+</aside>
+</div>
+</div>
+
+<style>
+#ov{position:fixed;inset:0;z-index:20;background:rgba(30,20,45,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px}
+#ov.on{display:flex}
+#ov img{max-width:100%;max-height:72vh;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#ov p{color:#fff;margin:0;text-align:center}
+#ov .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.35s;z-index:30;pointer-events:none;font-size:15px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="ov" role="dialog" aria-modal="true" aria-label="저장할 달력 이미지">
+  <img id="ovImg" alt="저장할 달력 이미지">
+  <p>사진을 <b>길게 눌러 ‘이미지 저장’</b>을 고르세요</p>
+  <div class="row">
+    <a class="btn main" id="ovDown" style="display:inline-flex;align-items:center;text-decoration:none">파일로 내려받기</a>
+    <button class="btn" id="ovClose">닫기</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<div id="printArea" aria-hidden="true"></div>
+<style>
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  .pp{width:210mm;height:297mm;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page}
+  .pp:last-child{page-break-after:auto;break-after:auto}
+  .pp .cut{position:relative}
+  .pp img{display:block}
+  .pp .m{position:absolute;width:8mm;height:8mm;border:0 solid #999}
+  .pp .tl{left:-10mm;top:-10mm;border-right-width:.3mm;border-bottom-width:.3mm}
+  .pp .tr{right:-10mm;top:-10mm;border-left-width:.3mm;border-bottom-width:.3mm}
+  .pp .bl{left:-10mm;bottom:-10mm;border-right-width:.3mm;border-top-width:.3mm}
+  .pp .br{right:-10mm;bottom:-10mm;border-left-width:.3mm;border-top-width:.3mm}
+}
+</style>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const Y=2027,W=1080,H=1350;
+const PAL=[['#ff5f96','#ffb347'],['#ff5f7e','#ff9a76'],['#ff8f1f','#ffd166'],['#f5b700','#ff7a3d'],['#5fcf4a','#1fae7a'],['#12c7b0','#2a8fe0'],['#2fb4f5','#5c6bff'],['#5c7dff','#9a5cff'],['#9b5cff','#e050c0'],['#ff4f97','#ff8a55'],['#ff6a3d','#f2b134'],['#b84fd8','#5f5cff'],['#e8394f','#1faa6e']];
+const COL=PAL.map(p=>p[0]);
+const EN=['','JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const NAMES=['표지',...Array.from({length:12},(_,i)=>(i+1)+'월')];
+const photos=Array(13).fill(null);
+const tint=(hex,a)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return`rgb(${Math.round(r+(255-r)*a)},${Math.round(g+(255-g)*a)},${Math.round(b+(255-b)*a)})`};
+let days=[];
+try{days=JSON.parse(localStorage.getItem('babycal-days')||'[]')}catch(e){}
+let cur=0,oneIdx=0,NORING=false;
+
+/* slots */
+const drawSlots=()=>{
+  $('slots').innerHTML=NAMES.map((n,i)=>`<div class="sc" style="--c:${COL[i]};--t:${tint(COL[i],.85)}">
+    <button class="slot${photos[i]?' has':''}" data-i="${i}" style="${photos[i]?`background-image:url(${photos[i].src})`:''}" aria-label="${n} 사진 ${photos[i]?'바꾸기':'넣기'}"><span>${n}</span><em>+ 사진</em></button>
+    <label class="lb" for="sd${i}">${n} 사진 날짜</label>
+    <input type="date" id="sd${i}" data-k="d" data-i="${i}" value="${CAP[i].d||''}">
+    <input type="text" id="st${i}" data-k="t" data-i="${i}" maxlength="14" placeholder="한마디 (예: 첫 걸음마)" value="${esc(CAP[i].t||'')}" aria-label="${n} 한마디">
+  </div>`).join('');
+};
+$('slots').addEventListener('input',e=>{const el=e.target;if(!el.dataset.k)return;CAP[+el.dataset.i][el.dataset.k]=el.value;saveCap();renderAll()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button.slot');if(!b)return;oneIdx=+b.dataset.i;$('fileOne').value='';$('fileOne').click()});
+let CAP=Array.from({length:13},()=>({d:'',t:''}));try{const v=JSON.parse(localStorage.getItem('babycal-cap')||'null');if(Array.isArray(v)&&v.length===13)CAP=v}catch(e){}
+const saveCap=()=>{try{localStorage.setItem('babycal-cap',JSON.stringify(CAP))}catch(e){}};
+const fdate=f=>{if(!f.lastModified)return'';const d=new Date(f.lastModified);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const load=f=>new Promise(r=>{const img=new Image();img.onload=()=>r(img);img.onerror=()=>r(null);img.src=URL.createObjectURL(f)});
+$('pickAll').addEventListener('click',()=>{$('fileAll').value='';$('fileAll').click()});
+$('fileAll').addEventListener('change',async e=>{
+  const fs=[...e.target.files].slice(0,13);if(!fs.length)return;
+  toast('사진을 넣고 있어요…');
+  let start=photos.findIndex(p=>!p);if(start<0||fs.length>=13)start=0;
+  for(let k=0;k<fs.length;k++){const img=await load(fs[k]);if(img){const j=(start+k)%13;photos[j]=img;CAP[j].d=fdate(fs[k])}}saveCap();if(typeof showN==='function')showN(cur);
+  drawSlots();renderAll();toast(fs.length+'장을 넣었어요');
+});
+$('fileOne').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const img=await load(f);if(img){photos[oneIdx]=img;CAP[oneIdx].d=fdate(f);saveCap();drawSlots();renderAll();go(oneIdx)}});
+$('clearAll').addEventListener('click',()=>{photos.fill(null);drawSlots();renderAll()});
+
+/* anniversaries */
+const saveDays=()=>{try{localStorage.setItem('babycal-days',JSON.stringify(days))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drawDays=()=>{
+  $('days').innerHTML=days.length?days.map((d,i)=>`<li style="--c:${COL[d.m]};--t:${tint(COL[d.m],.85)}"><b>${d.m}월 ${d.d}일</b><span>${esc(d.t)}</span><button data-i="${i}" aria-label="${esc(d.t)} 지우기">지우기</button></li>`).join(''):'<li class="empty">아직 넣은 날이 없어요</li>';
+};
+$('dAdd').addEventListener('click',()=>{
+  const v=$('dDate').value,t=$('dName').value.trim();
+  if(!v){toast('날짜를 골라 주세요');return}
+  if(!t){toast('이름을 적어 주세요');$('dName').focus();return}
+  const [,m,d]=v.split('-').map(Number);
+  days.push({m,d,t});days.sort((a,b)=>a.m-b.m||a.d-b.d);
+  $('dName').value='';saveDays();drawDays();renderAll();go(m);
+});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;days.splice(+b.dataset.i,1);saveDays();drawDays();renderAll()});
+
+/* canvas drawing */
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const goldG=(c,x1,y1,x2,y2)=>{const g=c.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,'#b8862b');g.addColorStop(.3,'#f7e39b');g.addColorStop(.55,'#c9973a');g.addColorStop(.8,'#f3d98d');g.addColorStop(1,'#a7771f');return g};
+const sparkle=(c,x,y,r,col)=>{c.save();c.translate(x,y);c.beginPath();for(let k=0;k<4;k++){c.rotate(Math.PI/2);c.moveTo(0,0);c.quadraticCurveTo(r*.12,r*.12,0,r)}c.lineTo(0,0);c.restore();c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x+r*.15,y-r*.15,x+r,y);c.quadraticCurveTo(x+r*.15,y+r*.15,x,y+r);c.quadraticCurveTo(x-r*.15,y+r*.15,x-r,y);c.quadraticCurveTo(x-r*.15,y-r*.15,x,y-r);c.fillStyle=col;c.fill()};
+const photo=(c,img,x,y,w,h,r,p,label)=>{
+  c.save();c.shadowColor='rgba(60,30,90,.28)';c.shadowBlur=40;c.shadowOffsetY=16;rr(c,x-18,y-18,w+36,h+36,r+14);c.fillStyle='#fff';c.fill();c.restore();
+  rr(c,x-8,y-8,w+16,h+16,r+6);c.lineWidth=4;c.strokeStyle=goldG(c,x,y,x+w,y+h);c.stroke();
+  c.save();rr(c,x,y,w,h,r);c.clip();
+  if(img){const s=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;c.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+  else{
+    const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,tint(p[0],.6));g.addColorStop(1,tint(p[1],.6));c.fillStyle=g;c.fillRect(x,y,w,h);
+    c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<7;i++){c.beginPath();c.arc(x+w*((i*0.37)%1),y+h*((i*0.61)%1),60+i*14,0,6.283);c.fill()}
+    c.fillStyle='#fff';c.font='58px Jua';c.textAlign='center';c.fillText(label+' 사진을 넣어 주세요',x+w/2,y+h/2+20);
+  }
+  c.restore();
+};
+const rings=c=>{
+  for(let i=0;i<10;i++){const x=120+i*93;
+    c.fillStyle='rgba(60,30,90,.18)';c.beginPath();c.arc(x,60,13,0,6.283);c.fill();
+    c.fillStyle=goldG(c,x-9,0,x+9,0);rr(c,x-8,8,16,56,8);c.fill()}
+};
+const heart=(c,x,y,s,col)=>{c.save();c.translate(x,y);c.scale(s/30,s/30);c.beginPath();c.moveTo(0,10);c.bezierCurveTo(-30,-12,-12,-34,0,-16);c.bezierCurveTo(12,-34,30,-12,0,10);c.fillStyle=col;c.fill();c.restore()};
+const bg=(c,p)=>{
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,tint(p[0],.8));g.addColorStop(1,tint(p[1],.78));c.fillStyle=g;c.fillRect(0,0,W,H);
+  const blob=(x,y,r,col,a)=>{const rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(255,255,255,0)');c.globalAlpha=a;c.fillStyle=rg;c.beginPath();c.arc(x,y,r,0,6.283);c.fill();c.globalAlpha=1};
+  blob(W-40,H-60,420,p[1],.45);blob(30,700,300,p[0],.35);blob(W*.8,120,260,'#ffffff',.6);
+  c.lineWidth=3;c.strokeStyle=goldG(c,0,0,W,H);rr(c,22,22,W-44,H-44,34);c.stroke();
+  c.lineWidth=1.2;rr(c,32,32,W-64,H-64,28);c.stroke();
+  [[60,100,16],[1025,96,20],[1030,780,14],[52,1290,12],[1000,1300,16]].forEach(([x,y,r])=>sparkle(c,x,y,r,goldG(c,x-r,y-r,x+r,y+r)));
+};
+
+const capPill=(c,i,yb,p)=>{
+  const o=CAP[i];if(!o||(!o.d&&!o.t))return;
+  let d='';if(o.d){const[a,b,e]=o.d.split('-');d=`${a}. ${+b}. ${+e}.`}
+  const t=[d,(o.t||'').trim()].filter(Boolean).join('  ·  ');
+  c.save();c.font='36px Jua';c.textAlign='center';c.textBaseline='middle';
+  const w=Math.min(c.measureText(t).width+70,880),x=W/2-w/2,y=yb-30;
+  c.shadowColor='rgba(60,30,90,.25)';c.shadowBlur=16;c.shadowOffsetY=5;
+  c.fillStyle=goldG(c,x,y,x+w,y+60);rr(c,x,y,w,60,30);c.fill();c.shadowColor='transparent';
+  c.fillStyle='#fff';rr(c,x+4,y+4,w-8,52,26);c.fill();
+  const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);
+  c.fillStyle=g;c.fillText(t,W/2,y+32,w-40);c.restore();
+};
+const drawPage=(cv,i)=>{
+  const c=cv.getContext('2d'),p=PAL[i],col=p[0];
+  c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+  c.clearRect(0,0,W,H);bg(c,p);if(!NORING)rings(c);
+  c.textAlign='left';c.textBaseline='alphabetic';
+  if(i===0){
+    photo(c,photos[0],80,120,920,850,44,p,'표지');capPill(c,0,970,p);
+    c.textAlign='center';
+    c.font='180px Jua';const yg=c.createLinearGradient(W/2-220,0,W/2+220,0);yg.addColorStop(0,p[0]);yg.addColorStop(1,p[1]);
+    c.lineWidth=10;c.strokeStyle='#fff';c.strokeText(String(Y),W/2,1180);c.fillStyle=yg;c.fillText(String(Y),W/2,1180);
+    const t=$('title').value.trim()||'우리 아기 2027';c.font='62px Jua';const tw=c.measureText(t).width+80;
+    c.fillStyle=goldG(c,W/2-tw/2,0,W/2+tw/2,0);rr(c,W/2-tw/2,1206,tw,82,41);c.fill();
+    c.fillStyle='#fff';rr(c,W/2-tw/2+4,1210,tw-8,74,37);c.fill();
+    c.fillStyle='#3a2357';c.fillText(t,W/2,1268);
+    const b=$('baby').value.trim();if(b){c.font='34px "Gowun Dodum"';c.fillStyle='#5a4774';c.fillText('— '+b+' —',W/2,1322)}
+    return;
+  }
+  photo(c,photos[i],80,120,920,600,44,p,i+'월');capPill(c,i,720,p);
+  c.font='160px Jua';const ng=c.createLinearGradient(80,760,320,900);ng.addColorStop(0,p[0]);ng.addColorStop(1,p[1]);
+  c.lineWidth=10;c.strokeStyle='#fff';c.strokeText(String(i),80,900);c.fillStyle=ng;c.fillText(String(i),80,900);
+  const mw=c.measureText(String(i)).width;
+  c.fillStyle='#3a2357';c.font='48px Jua';c.fillText('월',80+mw+12,898);
+  c.font='30px "Gowun Dodum"';c.fillStyle=goldG(c,80+mw+80,860,80+mw+320,900);c.fillText(EN[i],80+mw+80,898);
+  c.textAlign='right';c.font='50px Jua';c.fillStyle='#fff';rr(c,850,840,160,70,35);c.fill();c.fillStyle=ng;c.textAlign='center';c.fillText(String(Y),930,893);
+  const top=935,gx=80,gw=920,cw=gw/7;
+  c.save();c.shadowColor='rgba(60,30,90,.18)';c.shadowBlur=24;c.shadowOffsetY=8;rr(c,gx-12,top,gw+24,H-top-50,30);c.fillStyle='#fff';c.fill();c.restore();
+  c.save();rr(c,gx-12,top,gw+24,H-top-50,30);c.clip();
+  const hg=c.createLinearGradient(gx,0,gx+gw,0);hg.addColorStop(0,p[0]);hg.addColorStop(1,p[1]);c.fillStyle=hg;c.fillRect(gx-12,top,gw+24,68);c.restore();
+  const wd=['일','월','화','수','목','금','토'];
+  c.textAlign='center';c.font='32px Jua';c.fillStyle='#fff';
+  wd.forEach((w,k)=>c.fillText(w,gx+cw*k+cw/2,top+46));
+  const first=new Date(Y,i-1,1).getDay(),n=new Date(Y,i,0).getDate(),weeks=Math.ceil((first+n)/7);
+  const gy=top+76,rh=(H-50-gy-10)/weeks;
+  for(let d=1;d<=n;d++){
+    const q=first+d-1,k=q%7,r=Math.floor(q/7),x=gx+cw*k+cw/2,y=gy+rh*r;
+    const ev=days.filter(e=>e.m===i&&e.d===d);
+    if(ev.length){const eg=c.createLinearGradient(x-40,y,x+40,y+rh);eg.addColorStop(0,tint(p[0],.55));eg.addColorStop(1,tint(p[1],.55));c.fillStyle=eg;rr(c,x-cw*.44,y+rh*.06,cw*.88,rh*.88,18);c.fill();heart(c,x+cw*.3,y+rh*.2,22,'#ff2f73')}
+    c.fillStyle=k===0?'#e5304a':k===6?'#1f7ae0':'#3a2357';
+    c.font=(ev.length?'bold ':'')+Math.round(Math.min(44,rh*.5))+'px "Gowun Dodum"';
+    c.fillText(String(d),x,y+rh*(ev.length?.5:.62));
+    if(ev.length){c.fillStyle='#b0124f';c.font=Math.round(Math.min(22,rh*.27))+'px Jua';let t=ev.map(e=>e.t).join('·');if(t.length>6)t=t.slice(0,6)+'…';c.fillText(t,x,y+rh*.84)}
+  }
+};
+
+const cvs=NAMES.map((n,i)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.setAttribute('role','img');cv.setAttribute('aria-label',n+' 달력');$('pages').appendChild(cv);return cv});
+let rT=null;
+const renderAll=()=>{clearTimeout(rT);rT=setTimeout(()=>cvs.forEach((cv,i)=>drawPage(cv,i)),60)};
+
+/* navigation */
+const pages=$('pages');
+/* narration */
+const DEF_N=['','새해 첫 달, 우리 아기의 새로운 한 해가 시작됩니다.','따뜻한 사랑을 듬뿍 받으며 무럭무럭 자라요.','봄바람처럼 살랑살랑, 웃음이 피어나는 달이에요.','꽃처럼 활짝 웃는 우리 아기, 오늘도 사랑해.','가정의 달 5월, 온 가족이 함께라서 행복해요.','초록빛 여름, 쑥쑥 자라는 우리 아기를 응원해요.','뜨거운 여름에도 해맑은 웃음은 그대로예요.','시원한 물놀이처럼 즐거운 추억을 만들어요.','풍성한 가을, 사랑도 가득 익어 가요.','알록달록 단풍처럼 예쁜 하루하루를 보내요.','포근한 품에서 달콤한 꿈을 꾸어요.','한 해 동안 건강하게 자라 줘서 고마워. 사랑해.'];
+const defN=i=>{if(i)return DEF_N[i];const b=$('baby').value.trim();return b?`${b}의 2027년 달력이에요. 한 장씩 눌러 보세요.`:'우리 아기의 2027년 달력이에요. 한 장씩 눌러 보세요.'};
+let NT=Array(13).fill(null);try{const v=JSON.parse(localStorage.getItem('babycal-narr')||'null');if(Array.isArray(v)&&v.length===13)NT=v}catch(e){}
+const voices=Array(13).fill(null);
+const textOf=i=>{let t=(NT[i]??defN(i)).trim();if(i){const ev=days.filter(e=>e.m===i);if(ev.length)t+=' 이번 달 기념일은 '+ev.map(e=>`${e.m}월 ${e.d}일, ${e.t}`).join(', ')+'입니다.'}return t};
+let audio=null,capT=null;
+const stopSpeak=()=>{sid++;try{speechSynthesis.cancel()}catch(e){}if(audio){audio.pause();audio=null}$('vbox').classList.remove('speaking');$('cap').classList.remove('on')};
+const showCap=t=>{$('cap').textContent=t;$('cap').classList.add('on');$('vbox').classList.add('speaking')};
+const endSpeak=()=>{clearTimeout(capT);capT=setTimeout(()=>{$('cap').classList.remove('on');$('vbox').classList.remove('speaking')},700)};
+let UTT=null,sid=0;
+const sayNow=(t,my)=>{
+  if(my!==sid)return;
+  const ss=speechSynthesis;
+  const u=new SpeechSynthesisUtterance(t);UTT=u;
+  u.lang='ko-KR';u.rate=$('nslow').checked?.8:1;u.pitch=1.1;u.volume=1;
+  const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;
+  let started=false;
+  u.onstart=()=>{started=true};
+  u.onend=()=>{if(my===sid)endSpeak()};
+  u.onerror=()=>{if(my===sid)endSpeak()};
+  try{ss.resume()}catch(e){}
+  ss.speak(u);
+  setTimeout(()=>{if(my===sid&&!started&&!ss.speaking){try{ss.cancel();ss.resume()}catch(e){}ss.speak(u)}},900);
+};
+const speak=i=>{
+  const my=++sid;
+  if(audio){audio.pause();audio=null}
+  const t=textOf(i);showCap(t);
+  if(voices[i]){try{speechSynthesis.cancel()}catch(e){}audio=new Audio(voices[i].url);audio.onended=endSpeak;audio.play().catch(()=>toast('소리를 켜고 다시 눌러 주세요'));return}
+  if(!('speechSynthesis' in window)){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');endSpeak();return}
+  const ss=speechSynthesis;
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>sayNow(t,my),150)}
+  else sayNow(t,my);
+};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+const showN=i=>{$('nlabel').textContent=NAMES[i];$('ntext').value=NT[i]??defN(i);$('vtag').hidden=!voices[i];$('nvoice').textContent=voices[i]?'목소리 빼기':'내 목소리 파일 넣기'};
+const saveN=()=>{try{localStorage.setItem('babycal-narr',JSON.stringify(NT))}catch(e){}};
+$('ntext').addEventListener('input',e=>{NT[cur]=e.target.value;saveN()});
+$('nreset').addEventListener('click',()=>{NT[cur]=null;saveN();showN(cur)});
+$('nplay').addEventListener('click',()=>speak(cur));
+$('nvoice').addEventListener('click',()=>{if(voices[cur]){URL.revokeObjectURL(voices[cur].url);voices[cur]=null;showN(cur);return}$('vfile').value='';$('vfile').click()});
+$('vfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;voices[cur]={url:URL.createObjectURL(f)};showN(cur);toast(NAMES[cur]+'에 목소리를 넣었어요')});
+$('pages').addEventListener('click',()=>speak(cur));
+$('baby').addEventListener('input',()=>{if(NT[cur]==null)showN(cur)});
+
+const setCur=i=>{if(i!==cur)stopSpeak();cur=i;$('pname').textContent=NAMES[i]+' ('+(i+1)+'/13)';showN(i)};
+const go=i=>{i=Math.max(0,Math.min(12,i));pages.scrollTo({left:i*pages.clientWidth,behavior:'auto'});setCur(i)};
+pages.addEventListener('scroll',()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);if(i!==cur)setCur(i)},{passive:true});
+$('prev').addEventListener('click',()=>{go(cur-1);if($('nauto').checked)speak(cur)});
+$('next').addEventListener('click',()=>{go(cur+1);if($('nauto').checked)speak(cur)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+/* save */
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+const fname=i=>`2027_달력_${i===0?'00_표지':String(i).padStart(2,'0')+'월'}.png`;
+const blobOf=i=>new Promise(r=>cvs[i].toBlob(r,'image/png'));
+let lastUrl=null;
+$('saveOne').addEventListener('click',async()=>{
+  drawPage(cvs[cur],cur);
+  const b=await blobOf(cur);if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(b);
+  $('ovDown').style.display='';$('ov').querySelector('p').innerHTML='사진을 <b>길게 눌러 ‘이미지 저장’</b>을 고르세요';$('ovImg').src=lastUrl;$('ovDown').href=lastUrl;$('ovDown').download=fname(cur);$('ov').classList.add('on');
+});
+$('ovClose').addEventListener('click',()=>$('ov').classList.remove('on'));
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').classList.remove('on')});
+$('saveAll').addEventListener('click',async()=>{
+  toast('13장을 차례로 내려받아요');
+  for(let i=0;i<13;i++){drawPage(cvs[i],i);const b=await blobOf(i),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname(i);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);await new Promise(r=>setTimeout(r,450))}
+});
+
+for(const id of ['title','baby'])$(id).addEventListener('input',renderAll);
+$('noring').addEventListener('change',e=>{NORING=e.target.checked;renderAll()});
+$('printBtn').addEventListener('click',async()=>{
+  const w=parseFloat(document.querySelector('input[name=psize]:checked').value),h=w*1.25;
+  toast('인쇄용 13장을 만들고 있어요…');
+  const big=document.createElement('canvas');big.width=W*2;big.height=H*2;
+  let html='';
+  for(let i=0;i<13;i++){drawPage(big,i);html+=`<div class="pp"><div class="cut" style="width:${w}cm;height:${h}cm"><img src="${big.toDataURL('image/jpeg',.93)}" style="width:${w}cm;height:${h}cm" alt=""><i class="m tl"></i><i class="m tr"></i><i class="m bl"></i><i class="m br"></i></div></div>`}
+  $('printArea').innerHTML=html;
+  const imgs=[...$('printArea').querySelectorAll('img')];
+  await Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):0));
+  if(!/github\.io$/.test(location.hostname)){
+    $('ovImg').src=imgs[cur].src;$('ovDown').style.display='none';
+    $('ov').querySelector('p').innerHTML='인쇄는 <b>GitHub 주소</b>에서 열었을 때 됩니다.<br>지금은 미리 보기만 보여 드려요.';
+    $('ov').classList.add('on');return;
+  }
+  try{window.print()}catch(e){toast('인쇄 창을 열 수 없어요')}
+});
+
+drawSlots();drawDays();cur=-1;setCur(0);
+renderAll();
+document.fonts&&Promise.all([document.fonts.load('60px Jua'),document.fonts.load('40px "Gowun Dodum"'),document.fonts.load('bold 40px "Gowun Dodum"')]).then(renderAll,renderAll);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
