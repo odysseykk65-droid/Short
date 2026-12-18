@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>아기 사진 탁상 달력 만들기</title>
-<meta name="claude:search" content="아기 사진을 골라 넣으면 표지와 1월부터 12월까지 13장의 2027년 탁상 달력이 자동으로 만들어지는 생성기입니다. 달마다 다른 밝은 색에 링 달린 탁상 달력 모양이며, 아기 생일과 가족 기념일을 하트로 표시하고 각 장을 이미지로 저장해 휴대폰으로 공유하거나, A4 종이에 자르는 선과 함께 탁상용 크기로 인쇄할 수 있습니다. 포토 캘린더, 사진 달력 만들기.">
+<meta name="claude:search" content="아기 사진을 골라 넣으면 표지와 1월부터 12월까지 13장의 2027년 탁상 달력이 자동으로 만들어지는 생성기입니다. 달마다 다른 밝은 색에 링 달린 탁상 달력 모양이며, 아기 생일과 가족 기념일을 하트로 표시하고 각 장을 이미지로 저장해 휴대폰으로 공유하거나, A4 종이에 자르는 선과 함께 탁상용 크기로 인쇄할 수 있습니다. 사진 아래에 사진 날짜와 한마디를 넣을 수 있고, 각 장을 누르면 나레이션을 읽어 주고, 내 목소리 파일을 넣을 수도 있습니다. 포토 캘린더, 사진 달력 만들기.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -123,11 +123,62 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:#ff8ab0;
 <aside class="view">
   <section class="panel p4">
     <h2 class="step"><b style="background:linear-gradient(135deg,#7c4dff,#3d8bff)">4</b>달력 보기와 저장</h2>
-    <div class="pages" id="pages" aria-live="polite"></div>
+<style>
+.vbox{position:relative}
+.tapme{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#7c4dff;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12);pointer-events:none;white-space:nowrap}
+.cap{position:absolute;left:12px;right:12px;bottom:14px;z-index:2;padding:12px 16px;border-radius:16px;background:rgba(40,20,70,.82);color:#fff;font-size:17px;line-height:1.55;text-align:center;opacity:0;transform:translateY(10px);transition:.35s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.speaking .tapme{background:linear-gradient(90deg,#ff5f96,#9b5cff);color:#fff}
+.narr{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#fff0f7,#f1ecff);border:2px solid #eadcff}
+.narr label{margin-top:0}
+.narr textarea{width:100%;min-height:84px;padding:10px 14px;font:16px/1.6 "Gowun Dodum",sans-serif;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+.narr textarea:focus{outline:none;border-color:#b48cff;box-shadow:0 0 0 4px rgba(124,77,255,.15)}
+.narr .btns{margin-top:10px;justify-content:center}
+.narr .opt{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:10px;font-size:15px}
+.narr .opt label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;cursor:pointer}
+.narr .opt input{width:20px;height:20px;accent-color:#9b5cff}
+.vtag[hidden]{display:none}
+.vtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#2bb673;color:#fff;font-size:12px;vertical-align:middle}
+</style>
+    <div class="vbox" id="vbox">
+      <div class="pages" id="pages" aria-live="polite"></div>
+      <div class="tapme" id="tapme">달력을 누르면 이야기를 들려줘요</div>
+      <div class="cap" id="cap" role="status"></div>
+    </div>
     <div class="nav">
       <button class="btn" id="prev" aria-label="이전 장">‹</button>
       <strong id="pname">표지</strong>
       <button class="btn" id="next" aria-label="다음 장">›</button>
+    </div>
+<style>
+.capbox{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#fff7e6,#ffeef5);border:2px solid #ffe0b8}
+.capbox label{margin-top:0}
+.caprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.caprow label{font-size:14px}
+</style>
+    <div class="capbox">
+      <label><span id="clabel">표지</span> 사진 아래 날짜·한마디</label>
+      <div class="caprow">
+        <div><label for="cdate">사진 날짜</label><input type="date" id="cdate"></div>
+        <div><label for="ctext">한마디 (짧게)</label><input type="text" id="ctext" maxlength="14" placeholder="예: 첫 걸음마"></div>
+      </div>
+      <div class="btns" style="margin-top:10px;justify-content:center"><button class="btn" id="cclear">이 장 날짜·한마디 지우기</button></div>
+      <p class="help" style="text-align:center">사진을 넣으면 사진 파일의 날짜가 자동으로 들어가요. 틀리면 고쳐 주세요.</p>
+    </div>
+    <div class="narr">
+      <label for="ntext"><span id="nlabel">표지</span> 나레이션 <span class="vtag" id="vtag" hidden>내 목소리</span></label>
+      <textarea id="ntext" maxlength="120"></textarea>
+      <div class="btns">
+        <button class="btn main" id="nplay">▶ 들어 보기</button>
+        <button class="btn" id="nvoice">내 목소리 파일 넣기</button>
+        <button class="btn" id="nreset">기본 문구로</button>
+      </div>
+      <div class="opt">
+        <label><input type="checkbox" id="nauto" checked> ‹ › 로 넘기면 자동으로 읽기</label>
+        <label><input type="checkbox" id="nslow"> 천천히 읽기</label>
+      </div>
+      <p class="help" style="text-align:center">휴대폰으로 녹음한 목소리 파일을 넣으면 그 장은 내 목소리로 나와요.</p>
+      <input type="file" id="vfile" accept="audio/*" hidden>
     </div>
     <div class="save">
       <button class="btn main" id="saveOne">이 장 이미지로 저장</button>
@@ -230,16 +281,19 @@ const drawSlots=()=>{
   $('slots').innerHTML=NAMES.map((n,i)=>`<button class="slot${photos[i]?' has':''}" data-i="${i}" style="--c:${COL[i]};--t:${tint(COL[i],.88)};${photos[i]?`background-image:url(${photos[i].src})`:''}" aria-label="${n} 사진 ${photos[i]?'바꾸기':'넣기'}"><span>${n}</span><em>+ 사진</em></button>`).join('');
 };
 $('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;oneIdx=+b.dataset.i;$('fileOne').value='';$('fileOne').click()});
+let CAP=Array.from({length:13},()=>({d:'',t:''}));try{const v=JSON.parse(localStorage.getItem('babycal-cap')||'null');if(Array.isArray(v)&&v.length===13)CAP=v}catch(e){}
+const saveCap=()=>{try{localStorage.setItem('babycal-cap',JSON.stringify(CAP))}catch(e){}};
+const fdate=f=>{if(!f.lastModified)return'';const d=new Date(f.lastModified);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const load=f=>new Promise(r=>{const img=new Image();img.onload=()=>r(img);img.onerror=()=>r(null);img.src=URL.createObjectURL(f)});
 $('pickAll').addEventListener('click',()=>{$('fileAll').value='';$('fileAll').click()});
 $('fileAll').addEventListener('change',async e=>{
   const fs=[...e.target.files].slice(0,13);if(!fs.length)return;
   toast('사진을 넣고 있어요…');
   let start=photos.findIndex(p=>!p);if(start<0||fs.length>=13)start=0;
-  for(let k=0;k<fs.length;k++){const img=await load(fs[k]);if(img)photos[(start+k)%13]=img}
+  for(let k=0;k<fs.length;k++){const img=await load(fs[k]);if(img){const j=(start+k)%13;photos[j]=img;CAP[j].d=fdate(fs[k])}}saveCap();if(typeof showN==='function')showN(cur);
   drawSlots();renderAll();toast(fs.length+'장을 넣었어요');
 });
-$('fileOne').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const img=await load(f);if(img){photos[oneIdx]=img;drawSlots();renderAll();go(oneIdx)}});
+$('fileOne').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const img=await load(f);if(img){photos[oneIdx]=img;CAP[oneIdx].d=fdate(f);saveCap();drawSlots();renderAll();go(oneIdx)}});
 $('clearAll').addEventListener('click',()=>{photos.fill(null);drawSlots();renderAll()});
 
 /* anniversaries */
@@ -289,13 +343,25 @@ const bg=(c,p)=>{
   [[60,100,16],[1025,96,20],[1030,780,14],[52,1290,12],[1000,1300,16]].forEach(([x,y,r])=>sparkle(c,x,y,r,goldG(c,x-r,y-r,x+r,y+r)));
 };
 
+const capPill=(c,i,yb,p)=>{
+  const o=CAP[i];if(!o||(!o.d&&!o.t))return;
+  let d='';if(o.d){const[a,b,e]=o.d.split('-');d=`${a}. ${+b}. ${+e}.`}
+  const t=[d,(o.t||'').trim()].filter(Boolean).join('  ·  ');
+  c.save();c.font='36px Jua';c.textAlign='center';c.textBaseline='middle';
+  const w=Math.min(c.measureText(t).width+70,880),x=W/2-w/2,y=yb-30;
+  c.shadowColor='rgba(60,30,90,.25)';c.shadowBlur=16;c.shadowOffsetY=5;
+  c.fillStyle=goldG(c,x,y,x+w,y+60);rr(c,x,y,w,60,30);c.fill();c.shadowColor='transparent';
+  c.fillStyle='#fff';rr(c,x+4,y+4,w-8,52,26);c.fill();
+  const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);
+  c.fillStyle=g;c.fillText(t,W/2,y+32,w-40);c.restore();
+};
 const drawPage=(cv,i)=>{
   const c=cv.getContext('2d'),p=PAL[i],col=p[0];
   c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   c.clearRect(0,0,W,H);bg(c,p);if(!NORING)rings(c);
   c.textAlign='left';c.textBaseline='alphabetic';
   if(i===0){
-    photo(c,photos[0],80,120,920,850,44,p,'표지');
+    photo(c,photos[0],80,120,920,850,44,p,'표지');capPill(c,0,970,p);
     c.textAlign='center';
     c.font='180px Jua';const yg=c.createLinearGradient(W/2-220,0,W/2+220,0);yg.addColorStop(0,p[0]);yg.addColorStop(1,p[1]);
     c.lineWidth=10;c.strokeStyle='#fff';c.strokeText(String(Y),W/2,1180);c.fillStyle=yg;c.fillText(String(Y),W/2,1180);
@@ -306,7 +372,7 @@ const drawPage=(cv,i)=>{
     const b=$('baby').value.trim();if(b){c.font='34px "Gowun Dodum"';c.fillStyle='#5a4774';c.fillText('— '+b+' —',W/2,1322)}
     return;
   }
-  photo(c,photos[i],80,120,920,600,44,p,i+'월');
+  photo(c,photos[i],80,120,920,600,44,p,i+'월');capPill(c,i,720,p);
   c.font='160px Jua';const ng=c.createLinearGradient(80,760,320,900);ng.addColorStop(0,p[0]);ng.addColorStop(1,p[1]);
   c.lineWidth=10;c.strokeStyle='#fff';c.strokeText(String(i),80,900);c.fillStyle=ng;c.fillText(String(i),80,900);
   const mw=c.measureText(String(i)).width;
@@ -339,11 +405,60 @@ const renderAll=()=>{clearTimeout(rT);rT=setTimeout(()=>cvs.forEach((cv,i)=>draw
 
 /* navigation */
 const pages=$('pages');
-const setCur=i=>{cur=i;$('pname').textContent=NAMES[i]+' ('+(i+1)+'/13)'};
-const go=i=>{i=Math.max(0,Math.min(12,i));pages.scrollTo({left:i*pages.clientWidth,behavior:'smooth'});setCur(i)};
+/* narration */
+const DEF_N=['','새해 첫 달, 우리 아기의 새로운 한 해가 시작됩니다.','따뜻한 사랑을 듬뿍 받으며 무럭무럭 자라요.','봄바람처럼 살랑살랑, 웃음이 피어나는 달이에요.','꽃처럼 활짝 웃는 우리 아기, 오늘도 사랑해.','가정의 달 5월, 온 가족이 함께라서 행복해요.','초록빛 여름, 쑥쑥 자라는 우리 아기를 응원해요.','뜨거운 여름에도 해맑은 웃음은 그대로예요.','시원한 물놀이처럼 즐거운 추억을 만들어요.','풍성한 가을, 사랑도 가득 익어 가요.','알록달록 단풍처럼 예쁜 하루하루를 보내요.','포근한 품에서 달콤한 꿈을 꾸어요.','한 해 동안 건강하게 자라 줘서 고마워. 사랑해.'];
+const defN=i=>{if(i)return DEF_N[i];const b=$('baby').value.trim();return b?`${b}의 2027년 달력이에요. 한 장씩 눌러 보세요.`:'우리 아기의 2027년 달력이에요. 한 장씩 눌러 보세요.'};
+let NT=Array(13).fill(null);try{const v=JSON.parse(localStorage.getItem('babycal-narr')||'null');if(Array.isArray(v)&&v.length===13)NT=v}catch(e){}
+const voices=Array(13).fill(null);
+const textOf=i=>{let t=(NT[i]??defN(i)).trim();if(i){const ev=days.filter(e=>e.m===i);if(ev.length)t+=' 이번 달 기념일은 '+ev.map(e=>`${e.m}월 ${e.d}일, ${e.t}`).join(', ')+'입니다.'}return t};
+let audio=null,capT=null;
+const stopSpeak=()=>{sid++;try{speechSynthesis.cancel()}catch(e){}if(audio){audio.pause();audio=null}$('vbox').classList.remove('speaking');$('cap').classList.remove('on')};
+const showCap=t=>{$('cap').textContent=t;$('cap').classList.add('on');$('vbox').classList.add('speaking')};
+const endSpeak=()=>{clearTimeout(capT);capT=setTimeout(()=>{$('cap').classList.remove('on');$('vbox').classList.remove('speaking')},700)};
+let UTT=null,sid=0;
+const sayNow=(t,my)=>{
+  if(my!==sid)return;
+  const ss=speechSynthesis;
+  const u=new SpeechSynthesisUtterance(t);UTT=u;
+  u.lang='ko-KR';u.rate=$('nslow').checked?.8:1;u.pitch=1.1;u.volume=1;
+  const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;
+  let started=false;
+  u.onstart=()=>{started=true};
+  u.onend=()=>{if(my===sid)endSpeak()};
+  u.onerror=()=>{if(my===sid)endSpeak()};
+  try{ss.resume()}catch(e){}
+  ss.speak(u);
+  setTimeout(()=>{if(my===sid&&!started&&!ss.speaking){try{ss.cancel();ss.resume()}catch(e){}ss.speak(u)}},900);
+};
+const speak=i=>{
+  const my=++sid;
+  if(audio){audio.pause();audio=null}
+  const t=textOf(i);showCap(t);
+  if(voices[i]){try{speechSynthesis.cancel()}catch(e){}audio=new Audio(voices[i].url);audio.onended=endSpeak;audio.play().catch(()=>toast('소리를 켜고 다시 눌러 주세요'));return}
+  if(!('speechSynthesis' in window)){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');endSpeak();return}
+  const ss=speechSynthesis;
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>sayNow(t,my),150)}
+  else sayNow(t,my);
+};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+const showN=i=>{$('clabel').textContent=NAMES[i];$('cdate').value=CAP[i].d||'';$('ctext').value=CAP[i].t||'';$('nlabel').textContent=NAMES[i];$('ntext').value=NT[i]??defN(i);$('vtag').hidden=!voices[i];$('nvoice').textContent=voices[i]?'목소리 빼기':'내 목소리 파일 넣기'};
+const saveN=()=>{try{localStorage.setItem('babycal-narr',JSON.stringify(NT))}catch(e){}};
+$('cdate').addEventListener('input',e=>{CAP[cur].d=e.target.value;saveCap();renderAll()});
+$('ctext').addEventListener('input',e=>{CAP[cur].t=e.target.value;saveCap();renderAll()});
+$('cclear').addEventListener('click',()=>{CAP[cur]={d:'',t:''};saveCap();showN(cur);renderAll()});
+$('ntext').addEventListener('input',e=>{NT[cur]=e.target.value;saveN()});
+$('nreset').addEventListener('click',()=>{NT[cur]=null;saveN();showN(cur)});
+$('nplay').addEventListener('click',()=>speak(cur));
+$('nvoice').addEventListener('click',()=>{if(voices[cur]){URL.revokeObjectURL(voices[cur].url);voices[cur]=null;showN(cur);return}$('vfile').value='';$('vfile').click()});
+$('vfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;voices[cur]={url:URL.createObjectURL(f)};showN(cur);toast(NAMES[cur]+'에 목소리를 넣었어요')});
+$('pages').addEventListener('click',()=>speak(cur));
+$('baby').addEventListener('input',()=>{if(NT[cur]==null)showN(cur)});
+
+const setCur=i=>{if(i!==cur)stopSpeak();cur=i;$('pname').textContent=NAMES[i]+' ('+(i+1)+'/13)';showN(i)};
+const go=i=>{i=Math.max(0,Math.min(12,i));pages.scrollTo({left:i*pages.clientWidth,behavior:'auto'});setCur(i)};
 pages.addEventListener('scroll',()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);if(i!==cur)setCur(i)},{passive:true});
-$('prev').addEventListener('click',()=>go(cur-1));
-$('next').addEventListener('click',()=>go(cur+1));
+$('prev').addEventListener('click',()=>{go(cur-1);if($('nauto').checked)speak(cur)});
+$('next').addEventListener('click',()=>{go(cur+1);if($('nauto').checked)speak(cur)});
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 
 /* save */
@@ -382,7 +497,7 @@ $('printBtn').addEventListener('click',async()=>{
   try{window.print()}catch(e){toast('인쇄 창을 열 수 없어요')}
 });
 
-drawSlots();drawDays();setCur(0);
+drawSlots();drawDays();cur=-1;setCur(0);
 renderAll();
 document.fonts&&Promise.all([document.fonts.load('60px Jua'),document.fonts.load('40px "Gowun Dodum"'),document.fonts.load('bold 40px "Gowun Dodum"')]).then(renderAll,renderAll);
 }
