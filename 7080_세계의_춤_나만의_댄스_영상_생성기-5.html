@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>7080·세계의 춤 나만의 댄스 영상 생성기</title>
+<style>
+  :root {
+    --bg1: #16092b;
+    --bg2: #2b1055;
+    --bg3: #0b2c4d;
+    --card: #ffffff;
+    --ink: #12182b;
+    --muted: #4b5563;
+    --gold: #f59e0b;
+    --gold2: #fde047;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --teal: #0d9488;
+    --sky: #0284c7;
+    --border: #e5e7eb;
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: linear-gradient(150deg, #fff5fb 0%, #f0f4ff 42%, #fffbeb 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    line-height: 1.5;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1b0a38 0%, #6d28d9 48%, #be185d 100%);
+    color: #fff;
+    border-radius: 26px;
+    padding: 28px 22px;
+    text-align: center;
+    border: 3px solid rgba(253, 224, 71, 0.8);
+    box-shadow: 0 18px 40px rgba(76, 29, 149, 0.28);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Jua', 'Pretendard', 'Malgun Gothic', sans-serif;
+    font-size: clamp(1.65rem, 4.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.28;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .hero h1 .hl {
+    display: inline-block;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #271300;
+    padding: 2px 12px;
+    border-radius: 14px;
+    margin: 2px 2px;
+  }
+  .hero p {
+    font-size: 1.02rem;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .safety-strip {
+    margin-top: 14px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .safety-pill {
+    background: rgba(15, 23, 42, 0.38);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    color: #fef08a;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* SECTION COLORFUL THEMES */
+  .section {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    border: 2.5px solid rgba(124, 58, 237, 0.18);
+    border-top: 7px solid var(--sec-accent, #7c3aed);
+    box-shadow: var(--shadow);
+  }
+  .section:nth-of-type(1) { --sec-accent: #f97316; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 38%); border-color: #fed7aa; }
+  .section:nth-of-type(2) { --sec-accent: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 38%); border-color: #bae6fd; }
+  .section:nth-of-type(3) { --sec-accent: #10b981; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 38%); border-color: #a7f3d0; }
+  .section:nth-of-type(4) { --sec-accent: #db2777; background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 38%); border-color: #fbcfe8; }
+  .section:nth-of-type(5) { --sec-accent: #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 38%); border-color: #ddd6fe; }
+  .section:nth-of-type(6) { --sec-accent: #eab308; background: linear-gradient(180deg, #fefce8 0%, #ffffff 38%); border-color: #fde68a; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-num {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: var(--sec-accent, linear-gradient(135deg, #7c3aed, #db2777));
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.08rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.2);
+  }
+  .sec-head h2 {
+    font-size: 1.26rem;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .sec-sub {
+    font-size: 0.94rem;
+    color: #334155;
+    margin-bottom: 12px;
+  }
+
+  /* TABS */
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cat-tab {
+    min-height: 52px;
+    padding: 10px 8px;
+    border-radius: 15px;
+    border: 2px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 0.98rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+  .cat-tab[data-cat="7080"] { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .cat-tab[data-cat="world"] { background: #ecfeff; border-color: #67e8f9; color: #155e75; }
+  .cat-tab[data-cat="custom"] { background: #f5f3ff; border-color: #c4b5fd; color: #5b21b6; }
+  .cat-tab.active[data-cat="7080"] {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    border-color: #c2410c;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.34);
+  }
+  .cat-tab.active[data-cat="world"] {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #fff;
+    border-color: #0f766e;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.34);
+  }
+  .cat-tab.active[data-cat="custom"] {
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #fff;
+    border-color: #a21caf;
+    box-shadow: 0 6px 16px rgba(162, 28, 175, 0.34);
+  }
+
+  /* DANCE / OUTFIT / PARTNER JEWEL CHIPS */
+  .dance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .dance-chip {
+    min-height: 68px;
+    padding: 11px 12px;
+    border-radius: 17px;
+    border: 2px solid var(--c-border, #e2e8f0);
+    border-left: 6px solid var(--c-accent, #7c3aed);
+    background: var(--c-bg, #f9fafb);
+    color: #111827;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+  }
+  .dance-chip:nth-child(6n+1) { --c-bg: linear-gradient(135deg, #fff1f2, #ffe4e6); --c-border: #fda4af; --c-accent: #e11d48; --c-ink: #881337; }
+  .dance-chip:nth-child(6n+2) { --c-bg: linear-gradient(135deg, #fffbeb, #fef3c7); --c-border: #fcd34d; --c-accent: #d97706; --c-ink: #78350f; }
+  .dance-chip:nth-child(6n+3) { --c-bg: linear-gradient(135deg, #ecfdf5, #d1fae5); --c-border: #6ee7b7; --c-accent: #059669; --c-ink: #064e3b; }
+  .dance-chip:nth-child(6n+4) { --c-bg: linear-gradient(135deg, #eff6ff, #dbeafe); --c-border: #93c5fd; --c-accent: #2563eb; --c-ink: #1e3a8a; }
+  .dance-chip:nth-child(6n+5) { --c-bg: linear-gradient(135deg, #f5f3ff, #ede9fe); --c-border: #c4b5fd; --c-accent: #7c3aed; --c-ink: #4c1d95; }
+  .dance-chip:nth-child(6n+6) { --c-bg: linear-gradient(135deg, #ecfeff, #cffafe); --c-border: #67e8f9; --c-accent: #0891b2; --c-ink: #164e63; }
+
+  .dance-chip:active { transform: scale(0.97); }
+  .dance-chip .d-name { font-size: 1.06rem; font-weight: 900; color: var(--c-ink, #111827); }
+  .dance-chip .d-desc { font-size: 0.83rem; color: #334155; font-weight: 600; line-height: 1.3; }
+  .dance-chip.active {
+    background: linear-gradient(135deg, var(--c-accent, #db2777), #1e1b4b);
+    border: 2.5px solid #fde047;
+    border-left: 7px solid #fde047;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.24);
+    transform: translateY(-2px);
+  }
+  .dance-chip.active .d-name { color: #fef08a; }
+  .dance-chip.active .d-desc { color: #f8fafc; }
+
+  .custom-box {
+    display: none;
+    background: #f5f3ff;
+    border: 2px dashed #8b5cf6;
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .custom-box.show { display: block; }
+  .text-input {
+    width: 100%;
+    min-height: 48px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    background: #fff;
+  }
+  .text-input:focus { outline: none; border-color: #7c3aed; }
+
+  /* PHOTO UPLOAD */
+  .photo-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .photo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 22px;
+    border: 3px solid #f59e0b;
+    background: linear-gradient(135deg, #fef3c7, #ede9fe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #6b21a8;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-controls { flex: 1; min-width: 220px; }
+  .file-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+    margin-bottom: 10px;
+  }
+  .file-input { display: none; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+  .toggle-row input { width: 22px; height: 22px; accent-color: #db2777; }
+  .photo-note {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: #78350f;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+
+  /* OPTION GRIDS */
+  .opt-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .opt-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .opt-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .opt-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  }
+  .opt-btn {
+    min-height: 70px;
+    padding: 12px 10px;
+    border-radius: 17px;
+    border: 2px solid var(--o-border, #e2e8f0);
+    border-top: 5px solid var(--o-accent, #7c3aed);
+    background: var(--o-bg, #f8fafc);
+    color: #0f172a;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .opt-btn:nth-child(4n+1) { --o-bg: linear-gradient(135deg, #fff7ed, #ffedd5); --o-border: #fdba74; --o-accent: #ea580c; --o-ink: #9a3412; }
+  .opt-btn:nth-child(4n+2) { --o-bg: linear-gradient(135deg, #ecfdf5, #d1fae5); --o-border: #6ee7b7; --o-accent: #059669; --o-ink: #065f46; }
+  .opt-btn:nth-child(4n+3) { --o-bg: linear-gradient(135deg, #eff6ff, #dbeafe); --o-border: #93c5fd; --o-accent: #2563eb; --o-ink: #1e40af; }
+  .opt-btn:nth-child(4n+4) { --o-bg: linear-gradient(135deg, #fdf2f8, #fce7f3); --o-border: #f9a8d4; --o-accent: #db2777; --o-ink: #9d174d; }
+  .opt-btn:active { transform: scale(0.97); }
+  .opt-btn .o-main { font-size: 1.16rem; font-weight: 900; color: var(--o-ink, #0f172a); }
+  .opt-btn .o-sub { font-size: 0.84rem; color: #334155; font-weight: 700; }
+  .opt-btn.active {
+    background: linear-gradient(135deg, var(--o-accent, #7c3aed), #1e1b4b);
+    border: 2.5px solid #fde047;
+    border-top: 6px solid #fde047;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.24);
+    transform: translateY(-2px);
+  }
+  .opt-btn.active .o-main { color: #fef08a; }
+  .opt-btn.active .o-sub { color: #f8fafc; }
+
+  /* SUMMARY + CTA */
+  .summary-box {
+    background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #831843 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 18px;
+    border: 3px solid rgba(253, 224, 71, 0.78);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.26);
+    margin-bottom: 16px;
+  }
+  .summary-box h2 {
+    font-size: 1.28rem;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: #fef08a;
+  }
+  .sum-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 640px) {
+    .sum-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .sum-item {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-top: 4px solid var(--s-acc, #fde047);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .sum-item:nth-child(6n+1) { --s-acc: #fb923c; }
+  .sum-item:nth-child(6n+2) { --s-acc: #34d399; }
+  .sum-item:nth-child(6n+3) { --s-acc: #60a5fa; }
+  .sum-item:nth-child(6n+4) { --s-acc: #f472b6; }
+  .sum-item:nth-child(6n+5) { --s-acc: #a78bfa; }
+  .sum-item:nth-child(6n+6) { --s-acc: #fde047; }
+  .sum-label { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); font-weight: 700; }
+  .sum-val { font-size: 1.02rem; font-weight: 900; color: #fff; margin-top: 2px; word-break: keep-all; }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #1f1200;
+    font-size: 1.18rem;
+    font-weight: 900;
+    text-decoration: none;
+    border: 2px solid #fff7ed;
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.4);
+    margin-bottom: 10px;
+  }
+  .cta-btn:active { transform: scale(0.98); }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .sub-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .reset-confirm {
+    display: none;
+    margin-top: 12px;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 2px solid #fca5a5;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .reset-confirm.show { display: block; }
+  .reset-confirm .rc-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .rc-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .rc-yes { background: #dc2626; color: #fff; }
+  .rc-no { background: #e5e7eb; color: #1f2937; }
+
+  .last-done {
+    background: #ecfdf5;
+    border: 2px solid #6ee7b7;
+    border-radius: 18px;
+    padding: 14px 16px;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #111827;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* WIZARD STEP-BY-STEP */
+  .wizard-bar {
+    background: #fff;
+    border-radius: 20px;
+    padding: 14px 14px 12px;
+    margin-bottom: 14px;
+    border: 2px solid #e9d5ff;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
+  }
+  .wb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .wb-label {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #4c1d95;
+  }
+  .mode-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid #a855f7;
+    background: #f5f3ff;
+    color: #5b21b6;
+    font-size: 0.88rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .progress-track {
+    height: 12px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 14.3%;
+    background: linear-gradient(90deg, #f97316, #eab308, #10b981, #0284c7, #7c3aed, #db2777);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .step-dots {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .s-dot {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.86rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+    padding: 4px 2px;
+  }
+  .s-dot.done {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+  .s-dot.active {
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    border-color: #fde047;
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(124, 58, 237, 0.28);
+  }
+  .wiz-step.hidden { display: none; }
+  .wiz-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 2px dashed rgba(15, 23, 42, 0.12);
+  }
+  .nav-btn {
+    flex: 1;
+    min-height: 52px;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.04rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .nav-prev {
+    background: #f1f5f9;
+    color: #334155;
+    border: 2px solid #cbd5e1;
+  }
+  .nav-next {
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: default; }
+  .wiz-all .wiz-nav { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-badge">💃 피클 나만의 댄스 스튜디오</div>
+    <h1><span class="hl">7080 · 세계의 춤</span><br>나만의 댄스 영상 생성기</h1>
+    <p>원하는 춤과 내 사진, 영상 길이(10초·20초·30초·1분)를 고르면<br>내가 직접 주인공으로 춤추는 신나는 영상을 만들어 드립니다!</p>
+    <div class="safety-strip">
+      <span class="safety-pill">🛡️ 실존 인물·연예인 닮은꼴 제외</span>
+      <span class="safety-pill">✨ 안경 미착용 기본</span>
+      <span class="safety-pill">🎵 춤과 음악 중심 제작</span>
+    </div>
+  </header>
+
+  <!-- WIZARD PROGRESS BAR -->
+  <div class="wizard-bar">
+    <div class="wb-top">
+      <div class="wb-label" id="wizLabel">📍 1 / 7단계 · 춤 고르기</div>
+      <button type="button" class="mode-btn" id="modeToggleBtn" onclick="toggleViewMode()">📋 전체 한눈에 보기</button>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="wizFill"></div>
+    </div>
+    <div class="step-dots" id="stepDots">
+      <button type="button" class="s-dot active" onclick="goStep(1)"><span>1</span><span>춤</span></button>
+      <button type="button" class="s-dot" onclick="goStep(2)"><span>2</span><span>사진</span></button>
+      <button type="button" class="s-dot" onclick="goStep(3)"><span>3</span><span>길이</span></button>
+      <button type="button" class="s-dot" onclick="goStep(4)"><span>4</span><span>의상</span></button>
+      <button type="button" class="s-dot" onclick="goStep(5)"><span>5</span><span>비율</span></button>
+      <button type="button" class="s-dot" onclick="goStep(6)"><span>6</span><span>제목</span></button>
+      <button type="button" class="s-dot" onclick="goStep(7)"><span>7</span><span>완성</span></button>
+    </div>
+  </div>
+
+  <!-- STEP 1: DANCE CHOICE -->
+  <section class="section wiz-step" data-step="1">
+    <div class="sec-head">
+      <div class="step-num">1</div>
+      <h2>어떤 춤을 출까요?</h2>
+    </div>
+    <div class="cat-tabs">
+      <button type="button" class="cat-tab active" data-cat="7080" onclick="selectCategory('7080')">🕺 7080 그 시절 춤</button>
+      <button type="button" class="cat-tab" data-cat="world" onclick="selectCategory('world')">🌍 세계의 춤</button>
+      <button type="button" class="cat-tab" data-cat="custom" onclick="selectCategory('custom')">✨ 직접 입력</button>
+    </div>
+    <div id="danceGrid" class="dance-grid"></div>
+    <div id="customBox" class="custom-box">
+      <p class="sec-sub" style="margin-bottom:8px;"><b>원하는 춤 이름</b>을 편하게 적어 주세요 (예: 소고춤, 라인댄스, 7080 나이트 메들리)</p>
+      <input type="text" id="customDanceInput" class="text-input" placeholder="춤 이름을 입력해 주세요" oninput="onCustomDanceInput()">
+    </div>
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" disabled>← 이전</button>
+      <button type="button" class="nav-btn nav-next" onclick="goStep(2)">다음: 2단계 사진 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: PHOTO -->
+  <section class="section wiz-step" data-step="2">
+    <div class="sec-head">
+      <div class="step-num">2</div>
+      <h2>내 사진 올리기 (선택)</h2>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo-preview" id="photoPreview">
+        <span>사진 미리보기<br>(선택)</span>
+      </div>
+      <div class="photo-controls">
+        <label class="file-label" for="photoFile">📷 내 사진 골라서 미리보기</label>
+        <input type="file" id="photoFile" class="file-input" accept="image/*" onchange="onPhotoSelected(event)">
+        <label class="toggle-row">
+          <input type="checkbox" id="usePhotoCheck" checked onchange="onToggleUsePhoto()">
+          <span>내 사진 속 얼굴을 살려 주인공으로 춤추기</span>
+        </label>
+        <div class="photo-note">
+          💡 <b>안내</b>: 이 화면에서 사진이 잘 보이는지 미리 확인하신 뒤, 실제 영상 제작 요청 시 <b>피클 채팅에 사진(또는 얼굴 영상)을 한 번 올려 주시면</b> 그 얼굴 그대로 만들어 드려요!
+        </div>
+      </div>
+    </div>
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" onclick="goStep(1)">← 1단계 춤</button>
+      <button type="button" class="nav-btn nav-next" onclick="goStep(3)">다음: 3단계 길이 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: LENGTH -->
+  <section class="section wiz-step" data-step="3">
+    <div class="sec-head">
+      <div class="step-num">3</div>
+      <h2>영상 길이를 고르세요</h2>
+    </div>
+    <div class="opt-grid-4" id="lengthGrid">
+      <button type="button" class="opt-btn" data-val="10초" onclick="selectLength('10초')">
+        <span class="o-main">10초</span>
+        <span class="o-sub">1장면 · 가볍고 빠르게</span>
+      </button>
+      <button type="button" class="opt-btn" data-val="20초" onclick="selectLength('20초')">
+        <span class="o-main">20초</span>
+        <span class="o-sub">2장면 · 딱 좋은 하이라이트</span>
+      </button>
+      <button type="button" class="opt-btn" data-val="30초" onclick="selectLength('30초')">
+        <span class="o-main">30초</span>
+        <span class="o-sub">3장면 · 블로그·릴스용</span>
+      </button>
+      <button type="button" class="opt-btn active" data-val="1분" onclick="selectLength('1분')">
+        <span class="o-main">1분</span>
+        <span class="o-sub">6장면 · 풀 댄스 쇼츠</span>
+      </button>
+    </div>
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" onclick="goStep(2)">← 2단계 사진</button>
+      <button type="button" class="nav-btn nav-next" onclick="goStep(4)">다음: 4단계 의상·파트너 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: OUTFIT & PARTNER -->
+  <section class="section wiz-step" data-step="4">
+    <div class="sec-head">
+      <div class="step-num">4</div>
+      <h2>의상 · 파트너 고르기</h2>
+    </div>
+    <p class="sec-sub"><b>👗 의상 선택</b></p>
+    <div class="dance-grid" id="outfitGrid" style="margin-bottom:16px;">
+      <button type="button" class="dance-chip active" data-val="7080 반짝이 복고 의상" onclick="selectOutfit('7080 반짝이 복고 의상')">
+        <span class="d-name">✨ 7080 반짝이 복고</span>
+        <span class="d-desc">나팔바지·화려한 복고 무대 룩</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="클래식 정장·드레스" onclick="selectOutfit('클래식 정장·드레스')">
+        <span class="d-name">🎩 클래식 정장·드레스</span>
+        <span class="d-desc">우아한 턱시도·이브닝 드레스</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="정열의 레드 댄스 의상" onclick="selectOutfit('정열의 레드 댄스 의상')">
+        <span class="d-name">🌹 정열의 레드 의상</span>
+        <span class="d-desc">탱고·플라멩코 강렬한 레드 룩</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="화려한 스팽글 무대 의상" onclick="selectOutfit('화려한 스팽글 무대 의상')">
+        <span class="d-name">💎 스팽글 무대 의상</span>
+        <span class="d-desc">조명 아래 반짝이는 골드·실버</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="편안한 청바지·캐주얼" onclick="selectOutfit('편안한 청바지·캐주얼')">
+        <span class="d-name">👕 편안한 캐주얼</span>
+        <span class="d-desc">경쾌한 청바지·자켓 복장</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="각 나라 전통·민속 의상" onclick="selectOutfit('각 나라 전통·민속 의상')">
+        <span class="d-name">👘 나라별 전통 의상</span>
+        <span class="d-desc">선택한 춤에 맞춘 현지 의상</span>
+      </button>
+    </div>
+
+    <p class="sec-sub"><b>🤝 파트너 선택</b> (실존 인물·연예인 닮음 · 안경 자동 제외)</p>
+    <div class="dance-grid" id="partnerGrid">
+      <button type="button" class="dance-chip" data-val="혼자 솔로 무대" onclick="selectPartner('혼자 솔로 무대')">
+        <span class="d-name">🌟 혼자 솔로</span>
+        <span class="d-desc">나 혼자 무대 주인공</span>
+      </button>
+      <button type="button" class="dance-chip active" data-val="가상 파트너 1명과 함께" onclick="selectPartner('가상 파트너 1명과 함께')">
+        <span class="d-name">💃 파트너 1명과</span>
+        <span class="d-desc">호흡 맞는 가상 댄스 파트너</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="우아한 커플 댄스" onclick="selectPartner('우아한 커플 댄스')">
+        <span class="d-name">💞 커플 댄스</span>
+        <span class="d-desc">남녀 커플 호흡 강조</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="친구·그룹 여러 명과 함께" onclick="selectPartner('친구·그룹 여러 명과 함께')">
+        <span class="d-name">🎉 그룹 군무</span>
+        <span class="d-desc">여러 명과 흥겨운 단체 춤</span>
+      </button>
+      <button type="button" class="dance-chip" data-val="밴드·관객 포함 풀 무대" onclick="selectPartner('밴드·관객 포함 풀 무대')">
+        <span class="d-name">🎺 풀 무대·관객</span>
+        <span class="d-desc">배경 연주·환호까지 화려하게</span>
+      </button>
+    </div>
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" onclick="goStep(3)">← 3단계 길이</button>
+      <button type="button" class="nav-btn nav-next" onclick="goStep(5)">다음: 5단계 비율·분위기 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: RATIO & STYLE -->
+  <section class="section wiz-step" data-step="5">
+    <div class="sec-head">
+      <div class="step-num">5</div>
+      <h2>화면 비율 · 분위기 선택</h2>
+    </div>
+    <p class="sec-sub"><b>화면 비율 (사이즈)</b></p>
+    <div class="opt-grid-3" id="ratioGrid" style="margin-bottom:14px;">
+      <button type="button" class="opt-btn active" data-val="9:16 세로" onclick="selectRatio('9:16 세로')">
+        <span class="o-main">📱 9:16</span>
+        <span class="o-sub">세로 · 쇼츠·릴스</span>
+      </button>
+      <button type="button" class="opt-btn" data-val="16:9 가로" onclick="selectRatio('16:9 가로')">
+        <span class="o-main">📺 16:9</span>
+        <span class="o-sub">가로 · 블로그·유튜브</span>
+      </button>
+      <button type="button" class="opt-btn" data-val="1:1 정사각형" onclick="selectRatio('1:1 정사각형')">
+        <span class="o-main">⬜ 1:1</span>
+        <span class="o-sub">정사각형 · 카톡·SNS</span>
+      </button>
+    </div>
+    <p class="sec-sub"><b>음악 · 자막 스타일</b></p>
+    <div class="opt-grid-2" id="styleGrid">
+      <button type="button" class="opt-btn active" data-val="신나는 음악 + 춤 집중" onclick="selectStyle('신나는 음악 + 춤 집중')">
+        <span class="o-main">🎶 춤과 음악 집중</span>
+        <span class="o-sub">대사 최소 · 댄스 동작 강조</span>
+      </button>
+      <button type="button" class="opt-btn" data-val="큰 한글 자막 + 짧은 추임새" onclick="selectStyle('큰 한글 자막 + 짧은 추임새')">
+        <span class="o-main">✨ 큰 자막 + 추임새</span>
+        <span class="o-sub">시원한 한글 제목·박자 자막</span>
+      </button>
+    </div>
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" onclick="goStep(4)">← 4단계 의상·파트너</button>
+      <button type="button" class="nav-btn nav-next" onclick="goStep(6)">다음: 6단계 제목 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 6: TITLE -->
+  <section class="section wiz-step" data-step="6">
+    <div class="sec-head">
+      <div class="step-num">6</div>
+      <h2>영상 제목 (원하면 수정하세요)</h2>
+    </div>
+    <input type="text" id="titleInput" class="text-input" placeholder="예: 나의 7080 디스코 1분 댄스" oninput="onTitleInput()">
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" onclick="goStep(5)">← 5단계 비율·분위기</button>
+      <button type="button" class="nav-btn nav-next" onclick="goStep(7)">다음: 7단계 완성·만들기 →</button>
+    </div>
+  </section>
+
+  <!-- SUMMARY & CTA -->
+  <section class="summary-box wiz-step" data-step="7">
+    <h2>🎬 선택한 댄스 영상 확인</h2>
+    <div class="sum-grid">
+      <div class="sum-item">
+        <div class="sum-label">춤 분류</div>
+        <div class="sum-val" id="sumCat">7080 그 시절 춤</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">선택한 춤</div>
+        <div class="sum-val" id="sumDance">디스코</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">영상 길이</div>
+        <div class="sum-val" id="sumLen">1분 (6장면)</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">화면 비율</div>
+        <div class="sum-val" id="sumRatio">9:16 세로</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">내 사진 사용</div>
+        <div class="sum-val" id="sumPhoto">사용함 (채팅 첨부)</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">의상</div>
+        <div class="sum-val" id="sumOutfit">7080 반짝이 복고 의상</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">파트너</div>
+        <div class="sum-val" id="sumPartner">가상 파트너 1명과 함께</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-label">분위기</div>
+        <div class="sum-val" id="sumStyle">신나는 음악 + 춤 집중</div>
+      </div>
+    </div>
+
+    <a class="cta-btn" href="prompt:댄스 영상 생성기에서 고른 춤·사진·길이로 내 댄스 영상 만들어 줘">💃 이 설정으로 댄스 영상 만들기</a>
+
+    <div class="btn-row">
+      <button type="button" class="sub-btn" onclick="togglePromptPreview()">📋 설정 문구 보기</button>
+      <button type="button" class="sub-btn" onclick="askReset()">↺ 처음부터 다시</button>
+    </div>
+
+    <div id="promptPreviewBox" style="display:none; margin-top:12px; background:rgba(255,255,255,0.97); color:#111827; border-radius:16px; padding:12px 14px; border:2px solid #fde047;">
+      <textarea id="promptTextarea" readonly style="width:100%; min-height:92px; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px; font-family:inherit; font-size:0.95rem; line-height:1.5; color:#111827; background:#f8fafc; resize:vertical;"></textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
+        <button type="button" onclick="copyPromptFromBox()" style="min-height:44px; padding:8px 16px; border-radius:12px; border:none; background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; font-size:0.96rem; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,0.28);">📋 전체 선택 · 복사하기</button>
+        <span id="copyHint" style="font-size:0.84rem; color:#475569; font-weight:700;">버튼을 누르면 복사됩니다 (안 될 경우 Ctrl+C / 길게 눌러 복사)</span>
+      </div>
+    </div>
+
+    <div id="resetConfirm" class="reset-confirm">
+      선택한 내용을 처음 상태로 되돌릴까요?
+      <div class="rc-btns">
+        <button type="button" class="rc-btn rc-yes" onclick="doReset()">네, 초기화</button>
+        <button type="button" class="rc-btn rc-no" onclick="cancelReset()">취소</button>
+      </div>
+    </div>
+    <div class="wiz-nav">
+      <button type="button" class="nav-btn nav-prev" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" onclick="goStep(6)">← 6단계 제목 수정</button>
+      <button type="button" class="nav-btn nav-next" style="background:rgba(255,255,255,0.22); color:#fef08a;" onclick="goStep(1)">↺ 1단계부터 다시 보기</button>
+    </div>
+  </section>
+
+  <section class="last-done" id="lastDoneBox">
+    🏆 <b>최근 만든 댄스 영상</b>: 아직 여기서 만든 영상이 없어요. 위에서 고르고 버튼을 눌러 시작해 보세요!
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DANCES = {
+  "7080": [
+    { name: "디스코", desc: "미러볼 아래 신나는 복고 디스코" },
+    { name: "고고 댄스", desc: "7080 고고장 경쾌한 흔들기" },
+    { name: "트위스트", desc: "허리·발끝 신나게 비틀기" },
+    { name: "허슬", desc: "70년대 화려한 손동작·스텝" },
+    { name: "지르박", desc: "경쾌한 발놀림 파트너 스윙" },
+    { name: "블루스", desc: "부드럽고 우아한 느린 춤" },
+    { name: "챠챠챠", desc: "톡톡 튀는 리듬 7080 스텝" },
+    { name: "로큰롤", desc: "에너지 넘치는 복고 점프 댄스" },
+    { name: "스윙", desc: "통통 튀는 빅밴드 리듬 댄스" },
+    { name: "뽕짝 셔플", desc: "누구나 어깨 들썩이는 흥겨운 춤" },
+    { name: "막춤", desc: "박자 따라 자유롭게 신나게" },
+    { name: "7080 6가지 메들리", desc: "트위스트·고고·디스코 등 한 번에" }
+  ],
+  "world": [
+    { name: "탱고", desc: "아르헨티나 정열의 드라마틱 댄스" },
+    { name: "플라멩코", desc: "스페인 손뼉·구두 굽 강렬한 리듬" },
+    { name: "살사", desc: "라틴 카리브 경쾌한 힙 리듬" },
+    { name: "삼바", desc: "브라질 카니발 화려한 축제 댄스" },
+    { name: "왈츠", desc: "유럽 궁전처럼 우아한 3박자 춤" },
+    { name: "차차차", desc: "쿠바 밝고 재치 있는 스텝" },
+    { name: "룸바", desc: "감성적이고 매끄러운 라틴 댄스" },
+    { name: "맘보", desc: "경쾌한 황금기 라틴 재즈 스텝" },
+    { name: "훌라", desc: "하와이 부드러운 손짓과 파도 리듬" },
+    { name: "탭댄스", desc: "경쾌한 구두 박자 쇼 댄스" },
+    { name: "캉캉", desc: "프랑스 파리 화려하고 활기찬 댄스" },
+    { name: "밸리댄스", desc: "중동 이국적이고 유연한 리듬" },
+    { name: "아일랜드 댄스", desc: "발끝으로 치는 경쾌한 스텝" },
+    { name: "세계 춤 6가지 메들리", desc: "탱고·플라멩코·살사 등 한 번에" }
+  ]
+};
+
+const LEN_DESC = {
+  "10초": "10초 (1장면)",
+  "20초": "20초 (2장면)",
+  "30초": "30초 (3장면)",
+  "1분": "1분 (6장면)"
+};
+
+const KEYS = {
+  cat: "dance_category",
+  name: "dance_name",
+  len: "dance_length",
+  ratio: "dance_ratio",
+  photo: "dance_use_photo",
+  outfit: "dance_outfit",
+  partner: "dance_partner",
+  style: "dance_style",
+  title: "dance_title",
+  done: "dance_last_done"
+};
+
+let state = {
+  cat: localStorage.getItem(KEYS.cat) || "7080",
+  name: localStorage.getItem(KEYS.name) || "디스코",
+  len: localStorage.getItem(KEYS.len) || "1분",
+  ratio: localStorage.getItem(KEYS.ratio) || "9:16 세로",
+  photo: localStorage.getItem(KEYS.photo) !== "false",
+  outfit: localStorage.getItem(KEYS.outfit) || "7080 반짝이 복고 의상",
+  partner: localStorage.getItem(KEYS.partner) || "가상 파트너 1명과 함께",
+  style: localStorage.getItem(KEYS.style) || "신나는 음악 + 춤 집중",
+  title: localStorage.getItem(KEYS.title) || "나의 7080 디스코 1분 댄스",
+  done: localStorage.getItem(KEYS.done) || ""
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function autoTitle() {
+  const d = state.name || "댄스";
+  const prefix = state.cat === "7080" ? "7080 " : (state.cat === "world" ? "세계의 춤 " : "");
+  return `나의 ${prefix}${d} ${state.len} 댄스`.replace(/\s+/g, " ").trim();
+}
+
+function renderDanceGrid() {
+  document.querySelectorAll(".cat-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === state.cat);
+  });
+  const grid = document.getElementById("danceGrid");
+  const customBox = document.getElementById("customBox");
+
+  if (state.cat === "custom") {
+    grid.innerHTML = "";
+    customBox.classList.add("show");
+    document.getElementById("customDanceInput").value = state.name;
+    return;
+  }
+  customBox.classList.remove("show");
+  const list = DANCES[state.cat] || DANCES["7080"];
+  grid.innerHTML = list.map(item => `
+    <button type="button" class="dance-chip ${state.name === item.name ? "active" : ""}"
+            onclick="selectDance('${item.name.replace(/'/g, "\\'")}')">
+      <span class="d-name">${item.name}</span>
+      <span class="d-desc">${item.desc}</span>
+    </button>
+  `).join("");
+}
+
+function renderOptions() {
+  document.querySelectorAll("#outfitGrid .dance-chip").forEach(b => b.classList.toggle("active", b.dataset.val === state.outfit));
+  document.querySelectorAll("#partnerGrid .dance-chip").forEach(b => b.classList.toggle("active", b.dataset.val === state.partner));
+  document.querySelectorAll("#lengthGrid .opt-btn").forEach(b => b.classList.toggle("active", b.dataset.val === state.len));
+  document.querySelectorAll("#ratioGrid .opt-btn").forEach(b => b.classList.toggle("active", b.dataset.val === state.ratio));
+  document.querySelectorAll("#styleGrid .opt-btn").forEach(b => b.classList.toggle("active", b.dataset.val === state.style));
+  document.getElementById("usePhotoCheck").checked = state.photo;
+  document.getElementById("titleInput").value = state.title;
+}
+
+function renderSummary() {
+  const catText = state.cat === "7080" ? "7080 그 시절 춤" : (state.cat === "world" ? "세계의 춤" : "직접 입력");
+  document.getElementById("sumCat").textContent = catText;
+  document.getElementById("sumDance").textContent = state.name || "미입력";
+  document.getElementById("sumLen").textContent = LEN_DESC[state.len] || state.len;
+  document.getElementById("sumRatio").textContent = state.ratio;
+  document.getElementById("sumPhoto").textContent = state.photo ? "사용함 (채팅 첨부)" : "가상 인물 사용";
+  document.getElementById("sumOutfit").textContent = state.outfit;
+  document.getElementById("sumPartner").textContent = state.partner;
+  document.getElementById("sumStyle").textContent = state.style;
+
+  const doneBox = document.getElementById("lastDoneBox");
+  if (state.done) {
+    doneBox.innerHTML = `🏆 <b>최근 만든 댄스 영상</b>: ${state.done}`;
+  } else {
+    doneBox.innerHTML = `🏆 <b>최근 만든 댄스 영상</b>: 아직 여기서 만든 영상이 없어요. 위에서 고르고 버튼을 눌러 시작해 보세요!`;
+  }
+
+  // Keep prompt preview box live in sync whenever it is open
+  const previewBox = document.getElementById("promptPreviewBox");
+  const ta = document.getElementById("promptTextarea");
+  if (previewBox && previewBox.style.display === "block" && ta) {
+    ta.value = getPromptText();
+  }
+}
+
+function selectCategory(cat) {
+  state.cat = cat;
+  localStorage.setItem(KEYS.cat, cat);
+  if (cat !== "custom") {
+    const first = DANCES[cat][0].name;
+    state.name = first;
+    localStorage.setItem(KEYS.name, first);
+    state.title = autoTitle();
+    localStorage.setItem(KEYS.title, state.title);
+  }
+  renderDanceGrid();
+  renderOptions();
+  renderSummary();
+}
+
+function selectDance(name) {
+  state.name = name;
+  localStorage.setItem(KEYS.name, name);
+  state.title = autoTitle();
+  localStorage.setItem(KEYS.title, state.title);
+  renderDanceGrid();
+  renderOptions();
+  renderSummary();
+  showToast(`'${name}' 선택 완료!`);
+}
+
+function onCustomDanceInput() {
+  const val = document.getElementById("customDanceInput").value.trim();
+  state.name = val;
+  localStorage.setItem(KEYS.name, val);
+  state.title = autoTitle();
+  localStorage.setItem(KEYS.title, state.title);
+  document.getElementById("titleInput").value = state.title;
+  renderSummary();
+}
+
+function selectLength(len) {
+  state.len = len;
+  localStorage.setItem(KEYS.len, len);
+  state.title = autoTitle();
+  localStorage.setItem(KEYS.title, state.title);
+  renderOptions();
+  renderSummary();
+  showToast(`길이 '${len}' 선택!`);
+}
+
+function selectOutfit(outfit) {
+  state.outfit = outfit;
+  localStorage.setItem(KEYS.outfit, outfit);
+  renderOptions();
+  renderSummary();
+  showToast(`의상 '${outfit}' 선택!`);
+}
+
+function selectPartner(partner) {
+  state.partner = partner;
+  localStorage.setItem(KEYS.partner, partner);
+  renderOptions();
+  renderSummary();
+  showToast(`파트너 '${partner}' 선택!`);
+}
+
+function selectRatio(ratio) {
+  state.ratio = ratio;
+  localStorage.setItem(KEYS.ratio, ratio);
+  renderOptions();
+  renderSummary();
+}
+
+function selectStyle(style) {
+  state.style = style;
+  localStorage.setItem(KEYS.style, style);
+  renderOptions();
+  renderSummary();
+}
+
+function onToggleUsePhoto() {
+  state.photo = document.getElementById("usePhotoCheck").checked;
+  localStorage.setItem(KEYS.photo, String(state.photo));
+  renderSummary();
+}
+
+function onTitleInput() {
+  state.title = document.getElementById("titleInput").value;
+  localStorage.setItem(KEYS.title, state.title);
+  const previewBox = document.getElementById("promptPreviewBox");
+  const ta = document.getElementById("promptTextarea");
+  if (previewBox && previewBox.style.display === "block" && ta) {
+    ta.value = getPromptText();
+  }
+}
+
+function onPhotoSelected(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById("photoPreview").innerHTML = `<img src="${e.target.result}" alt="선택한 사진 미리보기">`;
+    state.photo = true;
+    localStorage.setItem(KEYS.photo, "true");
+    document.getElementById("usePhotoCheck").checked = true;
+    renderSummary();
+    showToast("사진 미리보기 적용 완료!");
+  };
+  reader.readAsDataURL(file);
+}
+
+function getPromptText() {
+  const catText = state.cat === "7080" ? "7080 그 시절 춤" : (state.cat === "world" ? "세계의 춤" : "직접 입력");
+  return `[댄스 영상 요청] 제목: ${state.title} / 분류: ${catText} / 춤: ${state.name} / 의상: ${state.outfit} / 파트너: ${state.partner} / 길이: ${state.len} / 비율: ${state.ratio} / 내 사진 사용: ${state.photo ? "예" : "아니오"} / 스타일: ${state.style} (실존 인물·연예인 닮은꼴 제외, 안경 미착용)`;
+}
+
+function togglePromptPreview() {
+  const box = document.getElementById("promptPreviewBox");
+  const ta = document.getElementById("promptTextarea");
+  if (box.style.display === "block") {
+    box.style.display = "none";
+    return;
+  }
+  ta.value = getPromptText();
+  box.style.display = "block";
+  const hint = document.getElementById("copyHint");
+  if (hint) hint.textContent = "버튼을 누르면 복사됩니다 (안 될 경우 Ctrl+C / 길게 눌러 복사)";
+}
+
+function copyPromptFromBox() {
+  const ta = document.getElementById("promptTextarea");
+  const hint = document.getElementById("copyHint");
+  ta.value = getPromptText();
+  ta.focus();
+  ta.select();
+  try { ta.setSelectionRange(0, 99999); } catch (e) {}
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  if (ok) {
+    if (hint) hint.textContent = "✅ 복사 완료! 피클 채팅창에 붙여 넣으세요.";
+    showToast("✅ 복사 완료! 채팅창에 붙여 넣으세요.");
+  } else {
+    if (hint) hint.textContent = "전체 선택했어요! Ctrl+C 또는 길게 눌러 [복사]하세요.";
+    showToast("전체 선택됨! Ctrl+C 또는 길게 눌러 복사하세요.");
+  }
+}
+
+function askReset() {
+  document.getElementById("resetConfirm").classList.add("show");
+}
+function cancelReset() {
+  document.getElementById("resetConfirm").classList.remove("show");
+}
+function doReset() {
+  state.cat = "7080";
+  state.name = "디스코";
+  state.len = "1분";
+  state.ratio = "9:16 세로";
+  state.photo = true;
+  state.outfit = "7080 반짝이 복고 의상";
+  state.partner = "가상 파트너 1명과 함께";
+  state.style = "신나는 음악 + 춤 집중";
+  state.title = "나의 7080 디스코 1분 댄스";
+  Object.keys(KEYS).forEach(k => {
+    if (k !== "done") localStorage.removeItem(KEYS[k]);
+  });
+  document.getElementById("photoPreview").innerHTML = "<span>사진 미리보기<br>(선택)</span>";
+  document.getElementById("photoFile").value = "";
+  const customInp = document.getElementById("customDanceInput");
+  if (customInp) customInp.value = "";
+  const previewBox = document.getElementById("promptPreviewBox");
+  const ta = document.getElementById("promptTextarea");
+  if (ta) ta.value = "";
+  if (previewBox) previewBox.style.display = "none";
+  cancelReset();
+  renderDanceGrid();
+  renderOptions();
+  renderSummary();
+  curStep = 1;
+  showAllMode = false;
+  sessionStorage.removeItem("dance_step");
+  sessionStorage.removeItem("dance_view_all");
+  renderWizard();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast("↺ 전체 초기화 완료! 1단계부터 다시 시작해요.");
+}
+
+// Wizard step-by-step state (device-local sessionStorage)
+const STEP_NAMES = ["", "춤 고르기", "내 사진 올리기", "영상 길이 고르기", "의상 · 파트너 고르기", "화면 비율 · 분위기", "영상 제목 적기", "완성 · 영상 만들기"];
+let curStep = parseInt(sessionStorage.getItem("dance_step") || "1", 10);
+if (isNaN(curStep) || curStep < 1 || curStep > 7) curStep = 1;
+let showAllMode = sessionStorage.getItem("dance_view_all") === "true";
+
+function renderWizard() {
+  const wrap = document.querySelector(".wrap");
+  const modeBtn = document.getElementById("modeToggleBtn");
+  const label = document.getElementById("wizLabel");
+  const fill = document.getElementById("wizFill");
+  const dots = document.querySelectorAll("#stepDots .s-dot");
+
+  wrap.classList.toggle("wiz-all", showAllMode);
+  modeBtn.textContent = showAllMode ? "🪜 단계별로 보기" : "📋 전체 한눈에 보기";
+
+  document.querySelectorAll(".wiz-step").forEach(sec => {
+    const s = parseInt(sec.dataset.step, 10);
+    sec.classList.toggle("hidden", !showAllMode && s !== curStep);
+  });
+
+  if (showAllMode) {
+    label.textContent = "📋 전체 1~7단계 한눈에 보기";
+    fill.style.width = "100%";
+    dots.forEach(d => { d.classList.remove("active"); d.classList.add("done"); });
+  } else {
+    label.textContent = `📍 ${curStep} / 7단계 · ${STEP_NAMES[curStep]}`;
+    fill.style.width = `${Math.round((curStep / 7) * 100)}%`;
+    dots.forEach((d, idx) => {
+      const n = idx + 1;
+      d.classList.toggle("active", n === curStep);
+      d.classList.toggle("done", n < curStep);
+    });
+  }
+}
+
+function goStep(n) {
+  curStep = n;
+  showAllMode = false;
+  sessionStorage.setItem("dance_step", String(n));
+  sessionStorage.setItem("dance_view_all", "false");
+  renderWizard();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleViewMode() {
+  showAllMode = !showAllMode;
+  sessionStorage.setItem("dance_view_all", String(showAllMode));
+  renderWizard();
+}
+
+// Initial render only (never writes defaults to localStorage on load)
+renderDanceGrid();
+renderOptions();
+renderSummary();
+renderWizard();
+</script>
+</body>
+</html>
