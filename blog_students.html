@@ -24,6 +24,9 @@ iframe{display:block;width:100%;border:0;min-height:80vh}
 .slbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#fff;font-size:18px}.slbar button,.slnav button{font:inherit;font-weight:900;font-size:18px;border:0;border-radius:12px;padding:10px 18px;min-height:48px;cursor:pointer;background:#fff;color:#14263a}
 .slimg{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 8px}.slimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:pointer}
 .slnav{display:flex;gap:10px;justify-content:center;padding:10px}.slnav #slNx{background:#03c75a;color:#fff;min-width:140px}.slnav button:disabled{opacity:.4}
+.mn.se summary{background:#e3f6ec;border-color:#2fa36b}
+.mn.se summary span{color:#1e7a4c}
+.mn.se .mnin,.mn.se .mncl{border-color:#2fa36b}
 </style></head><body>
 <div id="kkBar" style="display:none;background:#ffe500;color:#14263a;padding:14px;text-align:center;font-size:18px;font-weight:800">💬 카카오톡 안에서 열렸어요. 복사와 파일 고르기가 잘 되도록 인터넷 앱으로 여세요.<br><a id="kkGo" href="#" style="display:inline-block;margin-top:10px;background:#14263a;color:#fff;border-radius:12px;padding:12px 22px;text-decoration:none">🌐 인터넷 앱으로 열기</a></div>
 <div class="hd0" style="background:#fff;padding:10px 12px 2px"><h1 style="margin:0 0 8px;font-size:20px;text-align:center">📱 네이버 블로그 강의 도구</h1><a class="my" id="myBtn" href="#" target="_blank" rel="noopener">🏠 내 블로그 열기 <span id="myTxt">처음이면 눌러서 내 블로그 아이디를 넣어 주세요</span></a></div><div id="hiV" style="max-width:860px;margin:0 auto;padding:4px 12px 8px;background:#fff">
@@ -142,6 +145,67 @@ var x0=null;v.addEventListener('touchstart',function(e){x0=e.touches[0].clientX}
 <li><b>처음부터 바로:</b> 내 강의·작품·상품 소개 글을 써요.</li></ol>
 <p class="mnno">※ 조건과 숫자는 네이버가 바꿀 수 있어요. 신청할 때 공식 화면에서 다시 확인하세요. (2026년 12월 확인)</p>
 <button type="button" class="mncl" onclick="document.getElementById('mnBox').open=false;scrollTo({top:0,behavior:'smooth'})">▲ 접기</button>
+</div></details>
+
+<details id="seBox" class="mn se"><summary>🔎 내 블로그가 검색에 잘 나오게 · 해시태그 · 타일형 보기 <span>눌러서 보기 ▼</span></summary>
+<div class="mnin">
+<h3># 1. 해시태그(#)는 왜 붙이나요?</h3>
+<div class="mnc"><ul>
+<li>단어 앞의 <b>#</b>는 그 단어를 <b>검색 꼬리표</b>로 만들어요. 예: <b>#스마트폰강의</b></li>
+<li>누가 그 단어를 검색하거나 누르면, 같은 태그를 단 글이 <b>한곳에 모여</b> 보여요.</li>
+<li>글의 주제를 한눈에 알려 주고, <b>나를 모르는 사람도</b> 검색하다 내 블로그에 와요.</li></ul></div>
+<div class="mnc"><b>✍ 쓸 때 지킬 점</b><ul>
+<li><b>띄어쓰기 없이</b> 붙여 써요. '#AI 강사'는 '#AI'까지만 태그가 돼요 → <span class="mnex">#AI강사</span></li>
+<li>#와 단어 사이도 띄우지 않아요. '# 강사' ✗ → <span class="mnex">#강사</span> ✔</li>
+<li>글 내용과 맞는 것만 <b>10개 안팎</b>으로 붙여요. 너무 많으면 광고처럼 보여요.</li>
+<li>네이버 블로그는 글쓰기 맨 아래 <b>태그 입력 칸</b>에 단어만 쓰고 <b>엔터</b>를 누르면 #가 저절로 붙어요.</li></ul></div>
+
+<h3>📺 2. 유튜브에 #를 붙이면 내 블로그도 검색되나요?</h3>
+<div class="mnc"><ul>
+<li><b>아니요.</b> 해시태그는 <b>그 사이트 안에서만</b> 작동해요. 유튜브 #는 유튜브 영상만, 네이버 블로그 #는 네이버 글만 모아요.</li>
+<li>유튜브를 보는 사람이 블로그로 오게 하려면 <b>링크를 서로 걸어요.</b>
+<ol class="mnst">
+<li>유튜브 <b>영상 설명란</b>에 내 블로그 주소를 넣어요.<br><span class="mnex">📝 블로그에서 자세히 보기: https://blog.naver.com/내아이디</span></li>
+<li>유튜브 <b>채널 정보</b>(유튜브 스튜디오 → 맞춤설정 → 기본 정보 → 링크)에 블로그 링크를 넣어요.</li>
+<li>블로그 글에 내 <b>유튜브 영상</b>을 넣어요.</li>
+<li>유튜브와 블로그에 <b>똑같은 이름 태그</b>를 붙여요. 예: <span class="mnex">#홍길동강사</span></li></ol></li></ul></div>
+
+<h3>🔍 3. 네이버에서 #강사를 검색하면 내 글도 나오나요?</h3>
+<div class="mnc"><b>네, 아래 3가지가 맞으면 검색돼요.</b>
+<ol class="mnst">
+<li>글쓰기 맨 아래 <b>태그 칸</b>에 그 단어(예: 강사)를 넣어요.</li>
+<li>오른쪽 위 <b>발행</b>을 누르고 공개 설정을 <b>전체공개</b>로 해요. (이웃공개·비공개는 다른 사람 검색에 안 나와요)</li>
+<li>같은 발행 창에서 <b>검색허용</b>에 체크가 되어 있는지 확인해요.</li></ol>
+<p class="mnno" style="margin:6px 0 0">※ '강사'처럼 <b>흔한 단어</b>는 글이 아주 많아서 내 글이 뒤쪽에 나와요. 새로 만든 블로그는 검색에 나오기까지 며칠 걸리기도 해요.</p></div>
+
+<h3>🗝 4. 내 블로그를 쉽게 찾게 하는 키워드</h3>
+<div class="mnc"><b>흔한 말 + 나만의 말을 섞어 쓰세요.</b><ul>
+<li><b>① 내 이름 키워드</b> (모든 글에): <span class="mnex">이름강사, 이름AI강사</span> — 나만 쓰는 말이라 검색하면 맨 위에 나와요.</li>
+<li><b>② 지역 키워드</b>: <span class="mnex">의정부스마트폰강의, 의정부AI강의</span> — 우리 동네 사람에게 잘 보여요.</li>
+<li><b>③ 주제 키워드</b>: <span class="mnex">스마트폰활용법, 카카오톡사용법, 시니어스마트폰교육, 제미나이사용법</span></li>
+<li><b>④ 흔한 키워드</b> 1~2개: <span class="mnex">강사, 스마트폰</span></li></ul></div>
+<div class="mnc"><b>📍 키워드를 넣을 곳 (중요한 순서)</b>
+<ol class="mnst">
+<li><b>글 제목</b> 맨 앞: <span class="mnex">의정부 스마트폰 강의 | 카카오톡 사진 보내는 방법</span></li>
+<li><b>본문 첫 문장</b>: <span class="mnex">안녕하세요, 의정부에서 스마트폰을 배우는 ○○○입니다.</span></li>
+<li><b>태그 칸</b>: ①~④를 섞어 10개 안팎</li>
+<li><b>블로그 이름 · 소개글</b>: 내 블로그 → 관리 → 기본 설정 → 블로그 정보</li></ol>
+<p class="mnno" style="margin:6px 0 0">💡 글 생성기에서 만든 태그에 <b>내 이름 키워드와 지역 키워드</b>를 한두 개 더해 넣으세요.</p></div>
+
+<h3>🧱 5. 내 글을 타일형(앨범형)으로 보이게 하기 — PC</h3>
+<div class="mnc"><p style="margin:0 0 6px">네이버에서는 사진이 바둑판처럼 보이는 방식을 <b>'앨범형'</b>이라고 해요.</p>
+<ol class="mnst">
+<li>컴퓨터에서 네이버에 로그인하고 <b>내 블로그</b>로 들어가요.</li>
+<li>프로필 아래 <b>관리</b>를 눌러요.</li>
+<li>위쪽 메뉴에서 <b>메뉴·글·동영상 관리</b>를 눌러요.</li>
+<li>왼쪽 <b>메뉴 관리</b> 아래 <b>블로그</b>를 눌러요.</li>
+<li>가운데 목록에서 타일형으로 볼 <b>카테고리</b>를 눌러요. (모든 글은 맨 위 <b>전체보기</b>)</li>
+<li>오른쪽 <b>글보기</b>에서 <b>앨범형</b>을 골라요. (처음에는 '블로그형')</li>
+<li>맨 아래 <b>확인</b>을 눌러요.</li>
+<li>내 블로그에서 그 카테고리를 눌러 타일로 보이는지 확인해요.</li></ol>
+<p class="mnno" style="margin:6px 0 0">💡 타일에는 글의 <b>대표 사진</b>이 보여요. 글마다 보기 좋은 사진을 넣으세요.<br>⚠ 네이버 화면이 바뀌어 메뉴 이름이 다르게 보이면 강사에게 손을 들어 주세요.<br>📱 휴대폰 블로그 앱에서는 글 목록 위쪽 <b>보기 방식 아이콘</b>으로 모양을 바꿔 볼 수 있어요.</p></div>
+<p class="mnno">※ 네이버·유튜브 화면은 업데이트로 바뀔 수 있어요. (2026년 12월 정리)</p>
+<button type="button" class="mncl" onclick="document.getElementById('seBox').open=false;scrollTo({top:0,behavior:'smooth'})">▲ 접기</button>
 </div></details>
 
 <div id="introBox" style="max-width:1100px;margin:10px auto 0;padding:0 10px">
