@@ -44,6 +44,15 @@ td img{display:block;margin:auto;max-width:100%;height:42px;object-fit:contain}
 #chips button{min-height:44px;border:1px solid #8a919c;font-weight:400}#chips button[aria-pressed=true]{background:#1652c9;border-color:#1652c9;color:#fff;font-weight:700}
 .pv{display:none}
 [hidden]{display:none!important}
+#guide{max-width:860px;margin:0 auto;background:#fff;border-bottom:6px solid #1652c9;padding:14px clamp(16px,4vw,44px);word-break:keep-all}
+#guide h2{margin:0;font-size:24px}#guide p{margin:10px 0}#guide p b{color:#1652c9}
+#guide details{border:2px solid #14181f;border-radius:10px;margin:8px 0;overflow:hidden}
+#guide summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:50px;padding:8px 14px;font-weight:700;font-size:18px;cursor:pointer;background:#fff3bf}
+#guide summary::-webkit-details-marker{display:none}#guide summary::after{content:"펴기 ▼";flex:none;font-size:15px}#guide details[open]>summary::after{content:"접기 ▲"}
+#guide ol,#guide ul{margin:0;padding:10px 16px 12px 38px}#guide li{margin:7px 0}
+.ref{display:inline;min-height:0;padding:1px 6px;border:0;border-radius:5px;background:#e3ecff;color:#1652c9;text-decoration:underline}
+#gMsg:not(:empty){background:#ffe3e3;border:2px solid #c92a2a;border-radius:8px;padding:10px 14px;font-weight:700}
+.hit{outline:5px solid #d6186b!important;outline-offset:3px}
 #tel{max-width:860px;margin:0 auto 16px;background:#fff;padding:clamp(16px,4vw,44px);scroll-margin-top:12px;word-break:keep-all}
 #tel h2{margin:0;font-size:32px}#tel h3{margin:18px 0 6px;font-size:23px}#tel p{margin:0 0 10px}#tel ol{margin:0 0 12px;padding-left:26px}#tel li{margin:6px 0}
 #tel b{background:#fff3bf;padding:0 4px}
@@ -82,7 +91,7 @@ textarea{width:100%;height:230px;padding:10px;border:2px solid #14181f;border-ra
 @page{size:A4 portrait;margin:14mm 13mm}
 @media print{
  body{background:#fff;font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .bar,dialog,.mark,#fold,#tel,body:not(.st) #stat,body.st #sheet{display:none!important}
+ .bar,dialog,.mark,#fold,#tel,#guide,body:not(.st) #stat,body.st #sheet{display:none!important}
  #stat{max-width:none;margin:0;padding:0}#stat h3{break-after:avoid}.r{break-inside:avoid}
  #sheet{max-width:none;margin:0;padding:0}
  h1{font-size:26pt;margin-bottom:6mm}
@@ -100,6 +109,17 @@ textarea{width:100%;height:230px;padding:10px;border:2px solid #14181f;border-ra
  tr{break-inside:avoid}thead{display:table-header-group}
 }
 </style></head><body>
+<section id="guide"><div class="top"><h2>단계별 사용 설명</h2><button id="gFold" aria-controls="gBody"></button></div>
+<div id="gBody"><p>궁금한 제목을 누르면 펴지고, 다시 누르면 접힙니다. <b>파란 글자</b>를 누르면 그 버튼이나 칸이 있는 곳으로 데려다줍니다.</p>
+<details><summary>1. 처음 한 번만: 구글 시트 연결하기</summary><ol><li>PC 크롬에서 강사님 구글 계정으로 로그인합니다.</li><li><button type="button" class="ref" data-to="telGo">수강생 휴대폰으로 받기</button>를 누릅니다.</li><li>화면에 나오는 1단계부터 7단계까지 차례대로 따라 합니다.</li><li>QR코드가 나오면 연결된 것입니다. 이미 QR코드가 보이면 이 단계는 넘어가세요.</li></ol></details>
+<details open><summary>2. 수업 시작하기: 출석 받기</summary><ol><li>맨 위 표에 <button type="button" class="ref" data-to="title">강의명</button>과 <button type="button" class="ref" data-to="date">강의일자</button>를 씁니다. 이 두 가지는 꼭 써야 합니다.</li><li><button type="button" class="ref" data-to="place">강의장소</button>, <button type="button" class="ref" data-to="from">강의시간</button>, <button type="button" class="ref" data-to="teacher">강사</button>, <button type="button" class="ref" data-to="helper">보조강사</button>를 씁니다. 없는 것은 비워 둡니다.</li><li><button type="button" class="ref" data-to="telGo">수강생 휴대폰으로 받기</button>를 누릅니다.</li><li><button type="button" class="ref" data-to="cOpen">출석 받기 시작</button>을 누릅니다. 노란 칸이 ‘출석 받는 중’으로 바뀝니다.</li><li><button type="button" class="ref" data-to="qrGo">QR 크게 보기</button>를 눌러 수강생에게 보여 줍니다. 단체방에는 <button type="button" class="ref" data-to="linkCopy">링크 복사</button>로 복사한 주소를 보냅니다.</li></ol></details>
+<details><summary>3. 수강생이 휴대폰에서 하는 일</summary><ol><li>휴대폰 카메라로 QR을 찍고, 나오는 주소를 누릅니다.</li><li>이름을 쓰고 성별과 연령대를 누릅니다.</li><li>네모 칸에 손가락으로 서명합니다.</li><li>동의에 표시하고 맨 아래의 [출석 제출하기]를 누릅니다. 이 버튼은 수강생 화면에만 있습니다.</li><li>15초쯤 지나면 이 출석부에 이름과 서명이 자동으로 들어옵니다.</li></ol></details>
+<details><summary>4. 휴대폰이 없는 수강생: 직접 서명받기</summary><ol><li>표의 빈 줄에 <button type="button" class="ref" data-to="name0">수강생 이름</button>을 씁니다. 여러 명이면 <button type="button" class="ref" data-to="many">이름·번호 한꺼번에 넣기</button>를 누릅니다.</li><li>성별을 누르고 연령대를 고릅니다.</li><li><button type="button" class="ref" data-to="sign0">서명 칸</button>을 눌러 이 화면에 서명받습니다.</li><li>종이에 받을 때는 <button type="button" class="ref" data-to="print">인쇄하기</button>를 누릅니다. 서명받은 뒤 <button type="button" class="ref" data-to="go">통계 보기</button>에서 참석한 사람의 이름을 누릅니다.</li></ol></details>
+<details><summary>5. 수업 끝내기: 마감과 통계</summary><ol><li><button type="button" class="ref" data-to="cClose">출석 마감</button>을 누릅니다. 그다음부터는 제출할 수 없습니다.</li><li><button type="button" class="ref" data-to="go">통계 보기</button>를 눌러 참석 인원, 남녀 비율, 연령대를 봅니다.</li><li>출석부는 <button type="button" class="ref" data-to="print">인쇄하기</button>, 통계는 <button type="button" class="ref" data-to="pstat">통계 인쇄하기</button>로 뽑습니다.</li></ol></details>
+<details><summary>6. 다음 수업 준비하기</summary><ol><li>지난 출석부와 통계를 먼저 인쇄합니다. 지운 내용은 되돌릴 수 없습니다.</li><li>같은 수강생이면 <button type="button" class="ref" data-to="next">서명만 지우기</button>를 누릅니다. 명단은 남습니다.</li><li>새 수강생이면 <button type="button" class="ref" data-to="clear">초기화</button>를 누릅니다.</li><li>강의명, 강의일자, 장소, 강사를 새로 쓰고 2번부터 다시 합니다. QR은 그대로 씁니다.</li></ol></details>
+<details><summary>7. 수강생 화면의 글이나 질문 바꾸기</summary><ol><li><button type="button" class="ref" data-to="telGo">수강생 휴대폰으로 받기</button>를 누르고 <button type="button" class="ref" data-to="edFold">수강생 화면 항목 편집</button>을 폅니다.</li><li>질문 글을 고치거나 <button type="button" class="ref" data-to="edAdd">질문 추가</button>를 누릅니다.</li><li><button type="button" class="ref" data-to="edView">미리보기</button>로 확인합니다.</li><li>출석을 받는 중이면 <button type="button" class="ref" data-to="edApply">지금 수업에 적용하기</button>를 누릅니다. 시작하기 전이면 [출석 받기 시작]을 누를 때 저절로 적용됩니다.</li></ol></details>
+<details><summary>꼭 지켜 주세요</summary><ul><li>출석부는 크롬 탭 하나에서만 여세요. 두 개를 열면 쓴 내용이 지워질 수 있습니다.</li><li>이 출석부 주소는 강사님만 쓰세요. 수강생에게는 QR이나 [링크 복사]로 복사한 주소만 보냅니다.</li><li>[연결 끊기]와 Apps Script의 [새 배포]는 누르지 마세요. 새로 배포하면 QR이 바뀝니다.</li><li>여럿이 쓰는 컴퓨터에서는 수업이 끝난 뒤 [초기화]로 명단을 지우세요.</li></ul></details>
+<p id="gMsg" role="status"></p></div></section>
 <div class="bar">
  <button class="main" id="print">인쇄하기</button>
  <button id="go">통계 보기</button>
@@ -434,6 +454,16 @@ $('telGo').onclick=()=>{telFold(false);scrollTo(0,$('tel').getBoundingClientRect
 addEventListener('compositionstart',()=>ime=true);addEventListener('compositionend',()=>ime=false);
 setInterval(()=>{if(C.auto&&!ime&&!document.hidden&&!document.querySelector('dialog[open]:not(#dQr)'))pull(true)},15000);
 telFold(C.shut);live();if(C.auto)pull(true);
+// 단계별 사용 설명
+function gFold(c){$('gBody').hidden=c;$('gFold').textContent=c?'펴기 ▼':'접기 ▲';$('gFold').setAttribute('aria-expanded',!c);try{localStorage.setItem(KEY+'-guide',c?'1':'')}catch(e){}}
+$('gFold').onclick=()=>gFold(!$('gBody').hidden);
+let gc=false;try{gc=!!localStorage.getItem(KEY+'-guide')}catch(e){}gFold(gc);
+const NOW={cOpen:'지금은 출석을 받는 중이라 [출석 받기 시작]이 보이지 않습니다. 새로 시작하려면 [출석 마감]을 먼저 누르세요.',cClose:'지금은 출석을 받지 않아서 [출석 마감]이 보이지 않습니다.',edApply:'[지금 수업에 적용하기]는 출석을 받는 중일 때만 보입니다.'};
+for(const b of document.querySelectorAll('.ref'))b.onclick=()=>{
+  const t=$(b.dataset.to);$('gMsg').textContent='';if(!t)return;
+  if(t.closest('#telBody'))telFold(false);if(t.closest('#edBody'))edFold(false);if(t.closest('#sbody'))fold(false);
+  if(!t.getClientRects().length){$('gMsg').textContent=C.id?NOW[t.id]||'지금은 보이지 않는 버튼입니다.':'먼저 구글 시트를 연결해야 보이는 버튼입니다. 1번 설명을 보세요.';$('gBody').append($('gMsg'));const m=$('gMsg').getBoundingClientRect();if(m.bottom>innerHeight||m.top<0)scrollTo(0,m.top+scrollY-innerHeight/2);return}
+  const q=t.getBoundingClientRect();scrollTo({top:q.top+scrollY-innerHeight/2+q.height/2});t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),4000)};
 draw();
 }
 </script></body></html>
