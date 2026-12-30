@@ -19,19 +19,18 @@ input[type=text],input[type=tel]{width:100%;height:58px;border:2px solid #14181f
 canvas{display:block;width:100%;height:190px;border:2px solid #14181f;border-radius:10px;touch-action:none;margin-bottom:8px}
 .ag{display:flex;gap:12px;align-items:center;font-weight:700;margin-top:12px}.ag input{width:30px;height:30px;flex:none}
 .main{width:100%;min-height:64px;font-size:23px}
+textarea{font:inherit;width:100%;height:110px;border:2px solid #14181f;border-radius:10px;padding:10px 14px}
+dl{margin:8px 0 0;display:grid;grid-template-columns:5.2em 1fr;gap:4px 10px}dt{font-weight:700;color:#0b4fb8}dd{margin:0}
 .er{background:#ffe3e3;border:2px solid #c92a2a;border-radius:10px;padding:12px;font-weight:700;margin-bottom:12px}
 ul{margin:0;padding-left:20px;font-size:16px}
 </style></head><body><main>
+<p class="er" id="pv" hidden>미리보기 화면입니다. 제출되지 않습니다.</p>
 <section class="c" id="wait"><h1 id="wT">출석 화면을 여는 중입니다</h1><p id="wP">잠시만 기다려 주세요.</p><button id="retry" hidden>다시 열기</button></section>
 <form id="form" hidden novalidate>
- <section class="c"><h1 id="title"></h1><p id="when"></p><p id="where"></p></section>
- <section class="c"><h2><label for="name">1. 이름을 쓰세요</label></h2><input id="name" type="text" maxlength="20" autocomplete="name" placeholder="홍길동"></section>
- <section class="c"><h2>2. 성별을 누르세요</h2><div class="g" id="sex"></div></section>
- <section class="c"><h2>3. 연령대를 누르세요</h2><div class="g" id="age"></div></section>
- <section class="c" id="pBox"><h2><label for="phone">핸드폰번호를 쓰세요 (안 써도 됩니다)</label></h2><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="숫자만 쓰세요"></section>
- <section class="c"><h2>4. 손가락으로 서명하세요</h2><canvas id="pad" aria-label="서명하는 칸"></canvas><button type="button" id="redo">서명 다시 쓰기</button></section>
- <section class="c"><h2>5. 개인정보 수집 동의</h2>
-  <ul><li>쓰는 목적: 출석 확인과 참석 통계</li><li id="items"></li><li id="keep"></li><li>동의하지 않을 수 있습니다. 그때는 강사에게 말씀해 주세요.</li></ul>
+ <section class="c"><h1 id="title"></h1><dl id="head"></dl><p id="intro" style="white-space:pre-line;font-weight:700"></p></section>
+ <div id="items"></div>
+ <section class="c"><h2 id="agT">개인정보 수집 동의</h2>
+  <ul><li>쓰는 목적: 출석 확인과 참석 통계</li><li id="what"></li><li id="keep"></li><li>동의하지 않을 수 있습니다. 그때는 강사에게 말씀해 주세요.</li></ul>
   <label class="ag"><input type="checkbox" id="agree"> 위 내용에 동의합니다</label></section>
  <div class="er" id="err" role="alert" hidden></div>
  <button class="main" id="send">출석 제출하기</button>
@@ -42,7 +41,8 @@ ul{margin:0;padding-left:20px;font-size:16px}
 {
 const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('c')||'';
 const API=/^[\w-]{20,200}$/.test(id)?'https://script.google.com/macros/s/'+id+'/exec':'';
-let C=null,sex='',age='',ink=false,down=false;
+let C=null,F=null,A={},ink=false,down=false;
+const AGES=['10대 이하','20대','30대','40대','50대','60대','70대','80대 이상'],PV=new URLSearchParams(location.search).get('p')==='1';
 let dev='';try{dev=localStorage.getItem('attend-dev')||''}catch(e){}
 if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem('attend-dev',dev)}catch(e){}}
 const show=x=>['wait','form','done'].forEach(i=>$(i).hidden=i!==x);
@@ -51,56 +51,71 @@ async function call(body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);
   try{const r=await fetch(API,{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,signal:c.signal,cache:'no-store'});return await r.json()}finally{clearTimeout(t)}}
 const hm=t=>{if(!t)return '';const[h,m]=t.split(':').map(Number);return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m?' '+m+'분':'')};
+const form=c=>c.form||{intro:'',items:[{k:'name',q:'이름을 쓰세요',on:true,req:true},{k:'sex',q:'성별을 누르세요',on:true,req:true},{k:'age',q:'연령대를 누르세요',on:true,req:true,opts:AGES},{k:'phone',q:'핸드폰번호를 쓰세요',on:!!c.phone},{k:'sign',q:'손가락으로 서명하세요',on:true,req:true}]};
 async function load(){
+  if(PV){try{C=JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch(e){return wait('미리보기를 열지 못했습니다','출석부에서 [미리보기]를 다시 누르세요.',false)}$('pv').hidden=false;return paint()}
   if(!API)return wait('출석 주소가 맞지 않습니다','강사가 보여 준 QR을 다시 찍거나, 받은 링크를 다시 눌러 주세요.',false);
   wait('출석 화면을 여는 중입니다','잠시만 기다려 주세요.',false);
   let d;try{d=await call()}catch(e){return wait('연결하지 못했습니다','인터넷 연결을 확인하고 [다시 열기]를 누르세요.',true)}
   if(!d.ok||!d.open)return wait('지금은 출석을 받지 않습니다','강사가 출석 받기를 시작하면 [다시 열기]를 누르세요.',true);
-  C=d.cls;$('title').textContent=C.title+' 출석';
+  C=d.cls;paint()}
+function paint(){
+  F=form(C);$('title').textContent=C.title+' 출석';
   const[y,m,n]=C.date.split('-').map(Number);
-  $('when').textContent=`${y}년 ${m}월 ${n}일 (${'일월화수목금토'[new Date(y,m-1,n).getDay()]}) `+[hm(C.from),hm(C.to)].filter(Boolean).join(' ~ ');
-  $('where').textContent=[C.place,C.teacher&&'강사 '+C.teacher].filter(Boolean).join(' · ');
-  $('pBox').hidden=!C.phone;
-  $('items').textContent='모으는 내용: 이름, 성별, 연령대, 서명'+(C.phone?', 핸드폰번호(쓴 경우)':'');
+  const sh=F.show||{},tm=C.from&&C.to?hm(C.from)+' ~ '+hm(C.to):C.from?hm(C.from)+'부터':C.to?hm(C.to)+'까지':'';
+  $('head').replaceChildren(...[['강의일자',`${y}년 ${m}월 ${n}일 (${'일월화수목금토'[new Date(y,m-1,n).getDay()]})`],['강의시간',sh.time!==false&&tm],['강의장소',sh.place!==false&&C.place],['강사',sh.teacher!==false&&C.teacher],['보조강사',sh.helper!==false&&C.helper]].filter(x=>x[1]).flatMap(x=>[el('dt',{textContent:x[0]}),el('dd',{textContent:x[1]})]));
+  $('intro').textContent=F.intro||'';$('intro').hidden=!F.intro;
+  const on=F.items.filter(x=>x.on),NM={name:'이름',sex:'성별',age:'연령대',phone:'핸드폰번호',sign:'서명'};
+  $('what').textContent='모으는 내용: '+on.map(x=>(NM[x.k]||'‘'+x.q+'’ 답변')+(x.req?'':'(답한 경우)')).join(', ');
+  $('agT').textContent=(on.length+1)+'. 개인정보 수집 동의';
+  A={};pad=null;$('items').replaceChildren(...on.map(card));
   $('keep').textContent='보관 기간: '+(C.keep||'강사에게 문의');
-  show('form');wipe();
+  show('form');if(pad)wipe();
 }
-function pick(box,vals,set){$(box).replaceChildren(...vals.map((v,i)=>{const b=document.createElement('button');b.type='button';b.id=box+i;b.textContent=v;b.setAttribute('aria-pressed',false);
-  b.onclick=()=>{set(v);for(const q of $(box).children)q.setAttribute('aria-pressed',q===b)};return b}))}
-function picks(){pick('sex',['남','녀'],v=>sex=v);pick('age',['10대 이하','20대','30대','40대','50대','60대','70대','80대 이상'],v=>age=v)}
-picks();
-$('phone').oninput=()=>{const h=$('phone'),d=h.value.replace(/\D/g,'').slice(0,11);if(h.selectionStart!==h.value.length)return;
-  h.value=d.length<4?d:d.length<7?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)};
-const pad=$('pad'),g=pad.getContext('2d');
+const el=(t,o={})=>Object.assign(document.createElement(t),o);
+function pick(k,vals){const g=el('div',{className:'g'});vals.forEach((v,i)=>{const b=el('button',{type:'button',id:k+i,textContent:v});b.setAttribute('aria-pressed',false);
+  b.onclick=()=>{A[k]=A[k]===v?'':v;for(const q of g.children)q.setAttribute('aria-pressed',q.textContent===A[k])};g.append(b)});return g}
+const tel=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length<4?d:d.length<7?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)};
+function card(x,i){
+  const c=el('section',{className:'c'}),h=el('h2'),t=(i+1)+'. '+x.q,pk=x.k==='sex'||x.k==='age'||x.type==='pick',opt=x.req?'':x.k==='sign'?' (안 해도 됩니다)':pk?' (안 골라도 됩니다)':' (안 써도 됩니다)';
+  c.append(h);
+  if(pk){h.textContent=t+opt;c.append(pick(x.k,x.k==='sex'?['남','녀']:x.opts))}
+  else if(x.k==='sign'){h.textContent=t+opt;const p=el('canvas',{id:'pad'}),b=el('button',{type:'button',id:'redo',textContent:'서명 다시 쓰기',onclick:wipe});p.setAttribute('aria-label','서명하는 칸');c.append(p,b);bind(p)}
+  else{h.append(el('label',{htmlFor:x.k,textContent:t+opt}));
+    const f=x.k[0]==='x'?el('textarea',{id:x.k,maxLength:200}):el('input',{id:x.k,type:x.k==='phone'?'tel':'text',maxLength:20,placeholder:x.k==='phone'?'숫자만 쓰세요':'홍길동'});
+    if(x.k==='phone'){f.inputMode='numeric';f.autocomplete='tel-national'}else if(x.k==='name')f.autocomplete='name';
+    f.oninput=()=>{if(x.k==='phone'&&f.selectionStart===f.value.length)f.value=tel(f.value);A[x.k]=f.value.trim()};c.append(f)}
+  return c}
+let pad=null,g=null;
 function wipe(){const r=pad.getBoundingClientRect();if(!r.width)return;pad.width=r.width*2;pad.height=r.height*2;g.scale(2,2);g.lineWidth=4;g.lineCap=g.lineJoin='round';g.strokeStyle='#101828';ink=false;box=null}
 let box=null;
 const pt=e=>{const r=pad.getBoundingClientRect(),x=e.clientX-r.left-2,y=e.clientY-r.top-2;box=box?[Math.min(box[0],x),Math.min(box[1],y),Math.max(box[2],x),Math.max(box[3],y)]:[x,y,x,y];return[x,y]};
+function bind(p){pad=p;g=p.getContext('2d');
 pad.onpointerdown=e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);down=true;const p=pt(e);g.beginPath();g.moveTo(...p);g.lineTo(p[0]+.1,p[1]);g.stroke()};
 pad.onpointermove=e=>{if(!down)return;g.lineTo(...pt(e));g.stroke();ink=true};
-pad.onpointerup=pad.onpointercancel=()=>down=false;
-$('redo').onclick=wipe;
+pad.onpointerup=pad.onpointercancel=()=>down=false}
 function png(){const q=8,x=Math.max(0,box[0]-q),y=Math.max(0,box[1]-q),w=box[2]-x+q,h=box[3]-y+q;
   let k=Math.min(1.5,320/w,140/h),u='';
   do{const o=document.createElement('canvas');o.width=Math.ceil(w*k);o.height=Math.ceil(h*k);o.getContext('2d').drawImage(pad,x*2,y*2,w*2,h*2,0,0,o.width,o.height);u=o.toDataURL('image/png');k*=.7}while(u.length>44000);
   return u}
 function bad(t,el){$('err').textContent=t;$('err').hidden=false;(el||$('err')).scrollIntoView({block:'center'});if(el&&el.focus)el.focus({preventScroll:true})}
 $('form').onsubmit=async e=>{
-  e.preventDefault();$('err').hidden=true;const name=$('name').value.trim();
-  if(!name)return bad('이름을 써 주세요.',$('name'));
-  if(!sex)return bad('성별을 눌러 주세요.',$('sex0'));
-  if(!age)return bad('연령대를 눌러 주세요.',$('age0'));
-  if(!ink)return bad('네모 칸에 서명해 주세요.',pad);
+  e.preventDefault();$('err').hidden=true;const name=A.name;
+  for(const x of F.items){if(!x.on)continue;
+    if(x.k==='sign'){if(x.req&&!ink)return bad('네모 칸에 서명해 주세요.',pad)}
+    else if(x.req&&!A[x.k])return bad(x.k==='name'?'이름을 써 주세요.':'‘'+x.q+'’에 답해 주세요.',$(x.k)||$(x.k+'0'))}
   if(!$('agree').checked)return bad('개인정보 수집 동의에 표시해 주세요.',$('agree'));
+  if(PV)return bad('미리보기라서 제출되지 않습니다. 실제 수강생은 여기서 제출됩니다.');
   const b=$('send');b.disabled=true;b.textContent='보내는 중입니다…';
   try{
-    const d=await call({a:'submit',id:C.id,name,sex,age,phone:C.phone?$('phone').value:'',sign:png(),agree:true,dev});
+    const d=await call({a:'submit',id:C.id,name,sex:A.sex||'',age:A.age||'',phone:A.phone||'',sign:ink?png():'',more:Object.fromEntries(Object.entries(A).filter(([k])=>k[0]==='x')),agree:true,dev});
     if(d.ok){$('dP').textContent=`${name} 님, ${d.time.slice(11,16)}에 제출되었습니다.`;show('done');scrollTo(0,0)}
     else if(d.err==='closed'||d.err==='changed')wait('출석 받기가 끝났거나 수업이 바뀌었습니다','강사에게 확인한 뒤 [다시 열기]를 누르세요.',true);
     else bad('제출하지 못했습니다. 강사에게 알려 주세요. ('+(d.err||'')+')');
   }catch(x){bad('보내지 못했습니다. 인터넷 연결을 확인하고 [출석 제출하기]를 다시 누르세요.')}
   b.disabled=false;b.textContent='출석 제출하기'};
 $('retry').onclick=load;
-$('more').onclick=()=>{$('name').value=$('phone').value='';$('agree').checked=false;sex=age='';picks();load()};
+$('more').onclick=()=>{$('agree').checked=false;load()};
 load();
 }
 </script></body></html>

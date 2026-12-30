@@ -51,6 +51,14 @@ td img{display:block;margin:auto;max-width:100%;height:42px;object-fit:contain}
 #tel .go{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:8px;background:#1652c9;color:#fff;font-weight:700;text-decoration:none}
 .fx{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .ck{display:flex;gap:10px;align-items:center;margin:10px 0;font-weight:700}.ck input{width:24px;height:24px;flex:none}
+.it{border:2px solid #8a919c;border-radius:10px;padding:12px;margin:10px 0}.it.off{background:#f1f3f6}
+.it>input{margin-top:8px}
+.it .top b{font-size:19px;background:none!important;padding:0!important}.it .top div,.it .ag{display:flex;gap:6px;flex-wrap:wrap}.it button{min-height:44px;padding:4px 14px}
+.it button[aria-pressed=true]{background:#1652c9;border-color:#1652c9;color:#fff}
+.it select,#tel textarea{width:100%;min-height:50px;border:2px solid #14181f;border-radius:8px;padding:8px 12px;margin-top:8px;background:#fff}#tel textarea{height:96px}
+.hr{display:grid;grid-template-columns:5.2em 1fr 7.6em;gap:4px 10px;align-items:center;margin-top:8px}.hr>label:first-child{font-weight:700}.hr input[type=date],.hr input[type=time]{height:50px;width:100%;border:2px solid #14181f;border-radius:8px;padding:0 10px}.hr .tt{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}.hr .ck{margin:0!important;font-size:16px}
+@media screen and (max-width:600px){.hr{grid-template-columns:1fr auto}.hr>:nth-child(2){grid-row:2;grid-column:1/3}}
+.it .ck{margin:8px 14px 0 0;display:inline-flex}
 #cState{border:2px solid #14181f;padding:12px 14px;font-weight:700;background:#fff3bf}
 #cMsg:not(:empty){border:2px solid #c92a2a;background:#ffe3e3;padding:10px 14px;font-weight:700}
 #qr svg{display:block;width:min(100%,280px);height:auto}#qrBig svg{display:block;width:min(100%,70vh);height:auto;margin:auto}
@@ -130,6 +138,18 @@ textarea{width:100%;height:230px;padding:10px;border:2px solid #14181f;border-ra
    <div id="opt"><label class="ck"><input type="checkbox" id="cPhone"> 핸드폰번호 칸도 보여 주기</label>
     <label for="cKeep">개인정보 보관 기간 (수강생 화면에 보입니다)</label><input id="cKeep" type="text"></div>
    <div class="fx"><button class="main" id="cOpen">출석 받기 시작</button><button class="main" id="cClose">출석 마감</button><button id="cPull">제출된 출석 불러오기</button></div>
+   <div id="upd" hidden>
+    <h3>구글 시트 코드를 새것으로 바꾸기</h3><p>항목 편집을 쓰려면 한 번만 바꾸면 됩니다. QR과 링크는 그대로입니다.</p>
+    <ol><li><button id="upCopy">새 코드 복사</button></li><li>구글 시트 ‘출석부’에서 <b>확장 프로그램</b>, <b>Apps Script</b>를 차례로 누릅니다.</li><li>코드 쓰는 곳을 누르고 <b>Ctrl + A</b>, <b>Delete</b>, <b>Ctrl + V</b>, <b>Ctrl + S</b>를 차례로 누릅니다.</li><li>오른쪽 위 <b>배포</b>를 누르고 <b>배포 관리</b>를 누릅니다. ‘새 배포’가 아닙니다.</li><li>연필 모양 <b>수정</b>을 누릅니다.</li><li>‘버전’ 칸을 눌러 <b>새 버전</b>을 고르고 <b>배포</b>를 누릅니다.</li></ol>
+    <div class="fx"><button class="main" id="upChk">바꿨습니다. 확인하기</button></div></div>
+   <div class="top" style="margin-top:18px"><h3 style="margin:0">수강생 화면 항목 편집</h3><button id="edFold" aria-controls="edBody"></button></div>
+   <div id="edBody"><p>칸을 눌러 바로 고치세요. 강의 정보를 고치면 위의 출석부도 함께 바뀝니다.</p>
+    <div class="it" id="hd"><div class="top"><b>강의 정보</b></div></div>
+    <label for="edIntro">수강생에게 보여 줄 안내 글 (안 써도 됩니다)</label><textarea id="edIntro" maxlength="200" placeholder="예: 오늘도 와 주셔서 고맙습니다."></textarea>
+    <div id="edList"></div>
+    <div class="fx"><button id="edAdd">질문 추가</button><button id="edView">미리보기</button><button id="edBase">처음 항목으로 되돌리기</button></div>
+    <div class="fx"><button class="main" id="edApply">지금 수업에 적용하기</button></div></div>
+   <div id="moreBox" hidden><h3>추가 질문 답변</h3><ul id="moreList"></ul></div>
    <h3>수강생에게 보여 줄 QR과 링크</h3><p>QR은 바뀌지 않습니다. 다음 수업에도 그대로 쓰세요.</p>
    <div id="qr"></div><div class="fx"><button id="qrGo">QR 크게 보기</button><button id="linkCopy">링크 복사</button></div>
    <input id="link" type="text" readonly aria-label="수강생용 링크">
@@ -181,12 +201,13 @@ function save(){
   sum();
 }
 function hm(t){if(!t)return '      시      분';let[h,m]=t.split(':').map(Number);return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m?' '+m+'분':'')}
+function syncHd(){for(const f of F){const i=$("hd"+f);if(i&&i!==document.activeElement)i.value=S[f]||""}}
 function sum(){
   const n=S.rows.filter(r=>r.name.trim()||r.sex||r.sign).length,k=S.rows.filter(r=>r.sign).length,a=S.rows.filter(r=>r.sex==='남').length,b=S.rows.filter(r=>r.sex==='녀').length;
   $('sum').textContent=n?`수강생 ${n}명${a||b?` (남 ${a}명, 녀 ${b}명)`:''}${k?` · 서명 ${k}명`:''}`:'';
   if(S.date){const[y,m,d]=S.date.split('-').map(Number);$('pdate').textContent=`${y}년 ${m}월 ${d}일 (${'일월화수목금토'[new Date(y,m-1,d).getDay()]})`}
   else $('pdate').textContent='        년      월      일';
-  $('ptime').textContent=hm(S.from)+' ~ '+hm(S.to);stat();
+  $('ptime').textContent=hm(S.from)+' ~ '+hm(S.to);syncHd();stat();
 }
 const reg=r=>r.name.trim()||r.sex||r.sign, here=r=>!!(r.sign||r.here);
 function stat(){
@@ -278,14 +299,16 @@ $('go').onclick=()=>{fold(false);scrollTo(0,$('stat').getBoundingClientRect().to
 $('all').onclick=()=>{S.rows.forEach(r=>{if(reg(r))r.here=true});save()};
 function ask(t,f,p,y){$('ask').textContent=t;$('ask2').textContent=p||'지운 내용은 되돌릴 수 없습니다.';$('aYes').textContent=y||'지우기';yes=f;$('dAsk').showModal()}
 $('aNo').onclick=()=>$('dAsk').close();$('aYes').onclick=()=>{yes();draw();save();$('dAsk').close()};
-$('next').onclick=()=>ask('서명과 참석 표시를 지울까요?',()=>{S.rows.forEach(r=>{r.sign='';r.here=false;r.sid=r.st=''});stopAuto()});
+$('next').onclick=()=>ask('서명과 참석 표시를 지울까요?',()=>{S.rows.forEach(r=>{r.sign='';r.here=false;r.sid=r.st=r.more=''});stopAuto()});
 $('clear').onclick=()=>ask('출석부를 초기화할까요?',()=>{S=fresh();stopAuto()});
 
 // ===== 수강생 휴대폰으로 출석 받기 (구글 시트 연결) =====
-const CODE="/* 출석부 자동 취합 (구글 시트 → 확장 프로그램 → Apps Script 에 붙여 넣는 코드) */\nvar KEY = '__KEY__'; // 강사 전용 비밀 열쇠입니다. 다른 사람에게 보여 주지 마세요.\nvar HEAD = ['제출시각', '강의일자', '강의명', '이름', '성별', '연령대', '핸드폰번호', '서명', '수업구분', '기기', '제출번호', '서명그림'];\nvar AGES = ['10대 이하', '20대', '30대', '40대', '50대', '60대', '70대', '80대 이상'];\nvar SHEAD = ['강의일자', '강의명', '참석 인원', '남', '녀', '남 비율', '녀 비율'].concat(AGES).concat(['수업구분']);\n\nfunction doGet() { return out(info()); }\n\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    if (d.a === 'submit') return out(locked(function () { return submit(d); }));\n    if (d.key !== KEY) return out({ ok: false, err: 'key' });\n    if (d.a === 'ping') return out(info());\n    if (d.a === 'open') return out(locked(function () { return openClass(d.cls || {}); }));\n    if (d.a === 'close') return out(locked(closeClass));\n    if (d.a === 'list') return out(list(String(d.id || '')));\n    return out({ ok: false, err: 'unknown' });\n  } catch (x) {\n    return out({ ok: false, err: 'server', msg: String(x) });\n  }\n}\n\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction locked(f) { var l = LockService.getScriptLock(); l.waitLock(25000); try { return f(); } finally { SpreadsheetApp.flush(); l.releaseLock(); } }\nfunction txt(v, n) { return String(v === undefined || v === null ? '' : v).replace(/[\\u0000-\\u001f<>]/g, ' ').replace(/^[\\s=+\\-@']+/, '').trim().slice(0, n); }\n\nfunction getClass() { var s = PropertiesService.getScriptProperties().getProperty('CLASS'); return s ? JSON.parse(s) : null; }\nfunction setClass(c) { PropertiesService.getScriptProperties().setProperty('CLASS', JSON.stringify(c)); }\n\nfunction info() {\n  var c = getClass();\n  if (!c) return { ok: true, open: false };\n  return { ok: true, open: !!c.open, cls: c };\n}\n\nfunction sheet(name, head) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(name);\n  if (!s) {\n    s = ss.insertSheet(name);\n    s.getRange(1, 1, s.getMaxRows(), head.length).setNumberFormat('@');\n    s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#fff3bf');\n    s.setFrozenRows(1);\n    if (name === '출석') s.hideColumns(9, 4); else s.hideColumns(head.length);\n  }\n  return s;\n}\n\nfunction openClass(c) {\n  var n = { title: txt(c.title, 80), place: txt(c.place, 80), date: txt(c.date, 10), from: txt(c.from, 5), to: txt(c.to, 5), teacher: txt(c.teacher, 40), phone: !!c.phone, keep: txt(c.keep, 60), open: true };\n  if (!n.title || !/^\\d{4}-\\d\\d-\\d\\d$/.test(n.date)) return { ok: false, err: 'class' };\n  n.id = n.date + ' ' + n.from + ' ' + n.title;\n  setClass(n); sheet('출석', HEAD); sheet('통계', SHEAD);\n  return info();\n}\n\nfunction closeClass() {\n  var c = getClass();\n  if (c) { c.open = false; setClass(c); stats(c, rows(false)); }\n  return info();\n}\n\nfunction rows(withSign) {\n  var s = sheet('출석', HEAD), n = s.getLastRow() - 1;\n  return n > 0 ? s.getRange(2, 1, n, withSign ? 12 : 11).getValues() : [];\n}\n\nfunction submit(d) {\n  var c = getClass();\n  if (!c || !c.open) return { ok: false, err: 'closed' };\n  if (d.id !== c.id) return { ok: false, err: 'changed' };\n  var name = txt(d.name, 20), sex = d.sex, age = d.age, dev = txt(d.dev, 40), sign = String(d.sign || '');\n  var ph = c.phone ? String(d.phone || '').replace(/[^0-9\\-]/g, '').slice(0, 13) : '';\n  if (!name || ['남', '녀'].indexOf(sex) < 0 || AGES.indexOf(age) < 0 || d.agree !== true) return { ok: false, err: 'input' };\n  if (sign.length > 45000 || !/^data:image\\/png;base64,[A-Za-z0-9+\\/=]+$/.test(sign)) return { ok: false, err: 'sign' };\n  var all = rows(false), at = -1, cnt = 0, key = name.replace(/\\s/g, '');\n  for (var i = 0; i < all.length; i++) {\n    if (all[i][8] !== c.id) continue;\n    cnt++;\n    if (String(all[i][3]).replace(/\\s/g, '') === key && (all[i][9] === dev || (ph && all[i][6] === ph))) at = i;\n  }\n  if (at < 0 && cnt >= 300) return { ok: false, err: 'full' };\n  var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');\n  var r = [now, c.date, c.title, name, sex, age, ph, '서명함', c.id, dev, at < 0 ? Utilities.getUuid() : all[at][10]];\n  var s = sheet('출석', HEAD), row = at < 0 ? all.length + 2 : at + 2;\n  if (row > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 200);\n  s.getRange(row, 1, 1, 12).setNumberFormat('@').setValues([r.concat([sign])]);\n  if (at < 0) all.push(r); else all[at] = r;\n  stats(c, all);\n  return { ok: true, time: now, again: at >= 0 };\n}\n\nfunction stats(c, all) {\n  var p = all.filter(function (r) { return r[8] === c.id; });\n  var num = function (k, v) { return p.filter(function (r) { return r[k] === v; }).length; };\n  var m = num(4, '남'), f = num(4, '녀'), t = m + f, mp = t ? Math.round(m / t * 100) : 0;\n  var v = [c.date, c.title, p.length + '명', m + '명', f + '명', mp + '%', (t ? 100 - mp : 0) + '%'].concat(AGES.map(function (a) { return num(5, a) + '명'; })).concat([c.id]);\n  var s = sheet('통계', SHEAD), n = s.getLastRow() - 1, row = n + 2;\n  if (n > 0) s.getRange(2, SHEAD.length, n, 1).getValues().forEach(function (x, i) { if (x[0] === c.id) row = i + 2; });\n  if (row > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 50);\n  s.getRange(row, 1, 1, v.length).setNumberFormat('@').setValues([v]);\n}\n\nfunction list(id) {\n  return {\n    ok: true, open: info().open, rows: rows(true).filter(function (r) { return r[8] === id; }).map(function (r) {\n      return { t: r[0], name: r[3], sex: r[4], age: r[5], phone: r[6], sid: r[10], sign: r[11] };\n    })\n  };\n}\n",CK='attendance-link-v1';
+const CODE="/* 출석부 자동 취합 (구글 시트 → 확장 프로그램 → Apps Script 에 붙여 넣는 코드) */\nvar KEY = '__KEY__'; // 강사 전용 비밀 열쇠입니다. 다른 사람에게 보여 주지 마세요.\nvar HEAD = ['제출시각', '강의일자', '강의명', '이름', '성별', '연령대', '핸드폰번호', '서명', '수업구분', '기기', '제출번호', '서명그림', '추가 답변'];\nvar AGES = ['10대 이하', '20대', '30대', '40대', '50대', '60대', '70대', '80대 이상'];\nvar SHEAD = ['강의일자', '강의명', '참석 인원', '남', '녀', '남 비율', '녀 비율'].concat(AGES).concat(['수업구분']);\n\nfunction doGet() { return out(info()); }\n\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    if (d.a === 'submit') return out(locked(function () { return submit(d); }));\n    if (d.key !== KEY) return out({ ok: false, err: 'key' });\n    if (d.a === 'ping') return out(info());\n    if (d.a === 'open') return out(locked(function () { return openClass(d.cls || {}); }));\n    if (d.a === 'close') return out(locked(closeClass));\n    if (d.a === 'list') return out(list(String(d.id || '')));\n    return out({ ok: false, err: 'unknown' });\n  } catch (x) {\n    return out({ ok: false, err: 'server', msg: String(x) });\n  }\n}\n\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction locked(f) { var l = LockService.getScriptLock(); l.waitLock(25000); try { return f(); } finally { SpreadsheetApp.flush(); l.releaseLock(); } }\nfunction txt(v, n) { return String(v === undefined || v === null ? '' : v).replace(/[\\u0000-\\u001f<>]/g, ' ').replace(/^[\\s=+\\-@']+/, '').trim().slice(0, n); }\n\nfunction getClass() { var s = PropertiesService.getScriptProperties().getProperty('CLASS'); return s ? JSON.parse(s) : null; }\nfunction setClass(c) { PropertiesService.getScriptProperties().setProperty('CLASS', JSON.stringify(c)); }\n\nfunction info() {\n  var c = getClass();\n  if (!c) return { ok: true, v: 2, open: false };\n  return { ok: true, v: 2, open: !!c.open, cls: c };\n}\n\nfunction sheet(name, head) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(name);\n  if (!s) {\n    s = ss.insertSheet(name);\n    s.getRange(1, 1, s.getMaxRows(), head.length).setNumberFormat('@');\n    s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#fff3bf');\n    s.setFrozenRows(1);\n    if (name === '출석') s.hideColumns(9, 4); else s.hideColumns(head.length);\n  } else if (name === '출석' && !s.getRange(1, 13).getValue()) {\n    s.getRange(1, 13, s.getMaxRows(), 1).setNumberFormat('@');\n    s.getRange(1, 13).setValue(head[12]).setFontWeight('bold').setBackground('#fff3bf');\n  }\n  return s;\n}\n\nfunction openClass(c) {\n  var n = { title: txt(c.title, 80), place: txt(c.place, 80), date: txt(c.date, 10), from: txt(c.from, 5), to: txt(c.to, 5), teacher: txt(c.teacher, 40), helper: txt(c.helper, 40), phone: !!c.phone, keep: txt(c.keep, 60), open: true, form: cleanForm(c.form) };\n  if (n.form) n.phone = item(n, 'phone').on;\n  if (!n.title || !/^\\d{4}-\\d\\d-\\d\\d$/.test(n.date)) return { ok: false, err: 'class' };\n  var old = getClass(); // 수업 중에 고친 것이면 같은 수업으로 이어 갑니다.\n  n.id = c.same && old && old.open && old.id === c.same ? old.id : n.date + ' ' + n.from + ' ' + n.title;\n  setClass(n); sheet('출석', HEAD); sheet('통계', SHEAD);\n  return info();\n}\n\n// 수강생 화면 항목: 강사 앱에서 편집한 내용을 확인해서 저장합니다.\nfunction cleanForm(f) {\n  if (!f || !Array.isArray(f.items)) return null;\n  var seen = {}, items = [];\n  f.items.slice(0, 10).forEach(function (x) {\n    var k = String(x.k);\n    if (!/^(name|sex|age|phone|sign|x[1-5])$/.test(k) || seen[k]) return;\n    seen[k] = true;\n    var o = { k: k, q: txt(x.q, 60), on: k === 'name' || !!x.on, req: k === 'name' || !!x.req };\n    if (k === 'age') o.opts = AGES.filter(function (a) { return (x.opts || AGES).indexOf(a) >= 0; });\n    if (k.charAt(0) === 'x') { o.type = x.type === 'pick' ? 'pick' : 'text'; o.opts = o.type === 'pick' ? (x.opts || []).slice(0, 8).map(function (v) { return txt(v, 20); }).filter(String) : []; }\n    items.push(o);\n  });\n  if (!['name', 'sex', 'age', 'phone', 'sign'].every(function (k) { return seen[k]; })) return null;\n  var w = f.show || {}, show = {};\n  ['place', 'time', 'teacher', 'helper'].forEach(function (k) { show[k] = w[k] !== false; });\n  return { intro: txt(f.intro, 200), show: show, items: items };\n}\nfunction item(c, k) {\n  var d = { k: k, on: k !== 'phone' || !!c.phone, req: k !== 'phone', opts: AGES };\n  if (c.form) c.form.items.forEach(function (x) { if (x.k === k) d = x; });\n  return d;\n}\n\nfunction closeClass() {\n  var c = getClass();\n  if (c) { c.open = false; setClass(c); stats(c, rows(false)); }\n  return info();\n}\n\nfunction rows(withSign) {\n  var s = sheet('출석', HEAD), n = s.getLastRow() - 1;\n  return n > 0 ? s.getRange(2, 1, n, withSign ? 13 : 11).getValues() : [];\n}\n\nfunction submit(d) {\n  var c = getClass();\n  if (!c || !c.open) return { ok: false, err: 'closed' };\n  if (d.id !== c.id) return { ok: false, err: 'changed' };\n  var name = txt(d.name, 20), sex = d.sex, age = d.age, dev = txt(d.dev, 40), sign = String(d.sign || '');\n  var iS = item(c, 'sex'), iA = item(c, 'age'), iP = item(c, 'phone'), iG = item(c, 'sign'), more = [], miss = false;\n  var ph = iP.on ? String(d.phone || '').replace(/[^0-9\\-]/g, '').slice(0, 13) : '';\n  if (!iS.on || !sex) sex = '';\n  if (!iA.on || !age) age = '';\n  if (!iG.on) sign = '';\n  if (sex && ['남', '녀'].indexOf(sex) < 0) miss = true;\n  if (age && iA.opts.indexOf(age) < 0) miss = true;\n  if ((iS.on && iS.req && !sex) || (iA.on && iA.req && !age) || (iP.on && iP.req && !ph)) miss = true;\n  (c.form ? c.form.items : []).forEach(function (x) {\n    if (x.k.charAt(0) !== 'x' || !x.on) return;\n    var v = txt((d.more || {})[x.k], 200);\n    if (v && x.type === 'pick' && x.opts.indexOf(v) < 0) miss = true;\n    if (!v && x.req) miss = true;\n    if (v) more.push(x.q + ' → ' + v);\n  });\n  if (!name || miss || d.agree !== true) return { ok: false, err: 'input' };\n  if (!sign && iG.on && iG.req) return { ok: false, err: 'sign' };\n  if (sign && (sign.length > 45000 || !/^data:image\\/png;base64,[A-Za-z0-9+\\/=]+$/.test(sign))) return { ok: false, err: 'sign' };\n  var all = rows(false), at = -1, cnt = 0, key = name.replace(/\\s/g, '');\n  for (var i = 0; i < all.length; i++) {\n    if (all[i][8] !== c.id) continue;\n    cnt++;\n    if (String(all[i][3]).replace(/\\s/g, '') === key && (all[i][9] === dev || (ph && all[i][6] === ph))) at = i;\n  }\n  if (at < 0 && cnt >= 300) return { ok: false, err: 'full' };\n  var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');\n  var r = [now, c.date, c.title, name, sex, age, ph, sign ? '서명함' : '제출함', c.id, dev, at < 0 ? Utilities.getUuid() : all[at][10]];\n  var s = sheet('출석', HEAD), row = at < 0 ? all.length + 2 : at + 2;\n  if (row > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 200);\n  s.getRange(row, 1, 1, 13).setNumberFormat('@').setValues([r.concat([sign, more.join(' / ')])]);\n  if (at < 0) all.push(r); else all[at] = r;\n  stats(c, all);\n  return { ok: true, time: now, again: at >= 0 };\n}\n\nfunction stats(c, all) {\n  var p = all.filter(function (r) { return r[8] === c.id; });\n  var num = function (k, v) { return p.filter(function (r) { return r[k] === v; }).length; };\n  var m = num(4, '남'), f = num(4, '녀'), t = m + f, mp = t ? Math.round(m / t * 100) : 0;\n  var v = [c.date, c.title, p.length + '명', m + '명', f + '명', mp + '%', (t ? 100 - mp : 0) + '%'].concat(AGES.map(function (a) { return num(5, a) + '명'; })).concat([c.id]);\n  var s = sheet('통계', SHEAD), n = s.getLastRow() - 1, row = n + 2;\n  if (n > 0) s.getRange(2, SHEAD.length, n, 1).getValues().forEach(function (x, i) { if (x[0] === c.id) row = i + 2; });\n  if (row > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 50);\n  s.getRange(row, 1, 1, v.length).setNumberFormat('@').setValues([v]);\n}\n\nfunction list(id) {\n  return {\n    ok: true, open: info().open, rows: rows(true).filter(function (r) { return r[8] === id; }).map(function (r) {\n      return { t: r[0], name: r[3], sex: r[4], age: r[5], phone: r[6], sid: r[10], sign: r[11], more: r[12] };\n    })\n  };\n}\n",CK='attendance-link-v1';
 const HOME='https://odysseykk65-droid.github.io/Short/';
 let C={key:'',id:'',cls:null,auto:false,step:0,phone:true,keep:'과정이 끝날 때까지',shut:true},gen=0,busy=false,ime=false,last='';
 try{const d=JSON.parse(localStorage.getItem(CK));if(d)C={...C,...d}}catch(e){}
+const base=()=>({intro:'',show:{place:true,time:true,teacher:true,helper:true},items:[{k:'name',q:'이름을 쓰세요',on:true,req:true},{k:'sex',q:'성별을 누르세요',on:true,req:true},{k:'age',q:'연령대를 누르세요',on:true,req:true,opts:[...AGES]},{k:'phone',q:'핸드폰번호를 쓰세요',on:C.phone,req:false},{k:'sign',q:'손가락으로 서명하세요',on:true,req:true}]});
+if(!C.form||!Array.isArray(C.form.items))C.form=base();C.form.show={place:true,time:true,teacher:true,helper:true,...C.form.show};if(C.edShut==null)C.edShut=true;
 const keepC=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}};
 if(!C.key){const a=new Uint8Array(18);crypto.getRandomValues(a);C.key=[...a].map(x=>(x%36).toString(36)).join('');keepC()}
 function stopAuto(){gen++;C.auto=false;keepC();live()}
@@ -314,16 +337,17 @@ function link(){let b=HOME;try{const u=new URL('attend.html',document.baseURI);i
 function live(){
   const on=!!C.id,op=!!(C.cls&&C.cls.open);$('setup').hidden=on;$('live').hidden=!on;if(!on)return step(C.step);
   $('cState').textContent=op?`출석 받는 중: ${C.cls.title}`+(C.n==null?'':` · 제출 ${C.n}명`)+(last?` · ${last} 확인`:'')+(C.auto?'':' · 자동 불러오기 멈춤'):'지금은 출석을 받지 않습니다. 맨 위에 강의명과 강의일자를 쓰고 [출석 받기 시작]을 누르세요.';
-  $('cOpen').hidden=$('opt').hidden=op;$('cClose').hidden=!op;$('cPull').hidden=!C.cls;$('cPhone').checked=C.phone;$('cKeep').value=C.keep;
+  $('cOpen').hidden=$('opt').hidden=op;$('cClose').hidden=!op;$('cPull').hidden=!C.cls;$('cPhone').checked=C.phone;$('edApply').hidden=!op;$('upd').hidden=C.v>=2||C.edShut;
+  const mr=S.rows.filter(x=>x.more);$('moreBox').hidden=!mr.length;$('moreList').replaceChildren(...mr.map(x=>{const l=document.createElement('li');l.textContent=x.name+': '+x.more;return l}));$('cKeep').value=C.keep;
   if($('link').value!==link()){$('link').value=link();const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=$('qrBig').innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true})}}
 const same=v=>String(v||'').replace(/\s/g,'');
 function merge(list){let ch=false;
   for(const q of list){
-    if(!/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(q.sign))continue;
+    if(q.sign&&!/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(q.sign))continue;
     let r=S.rows.find(x=>x.sid===q.sid)||S.rows.find(x=>!x.sid&&same(x.name)&&same(x.name)===same(q.name)&&(!x.phone||!q.phone||x.phone===q.phone))||S.rows.find(x=>!x.name.trim()&&!x.phone&&!x.sex&&!x.age&&!x.sign);
     if(!r){r=blank();S.rows.push(r)}
     if(r.sid===q.sid&&r.st===q.t)continue;
-    r.name=String(q.name);if(q.phone)r.phone=String(q.phone);r.sex=q.sex;if(AGES.includes(q.age))r.age=q.age;r.sign=q.sign;r.sid=q.sid;r.st=q.t;ch=true}
+    r.name=String(q.name);if(q.phone)r.phone=String(q.phone);if(q.sex==='남'||q.sex==='녀')r.sex=q.sex;if(AGES.includes(q.age))r.age=q.age;if(q.sign)r.sign=q.sign;r.here=true;r.more=String(q.more||'');r.sid=q.sid;r.st=q.t;ch=true}
   if(ch){const a=document.activeElement,i=a&&a.closest&&a.closest('#rows')?a.id:'',p=i&&a.selectionStart;draw();save();
     if(i&&$(i)){$(i).focus({preventScroll:true});try{$(i).setSelectionRange(p,p)}catch(e){}}}}
 async function pull(quiet){
@@ -338,21 +362,72 @@ $('cGo').onclick=e=>run(e.target,async()=>{
   const v=$('cUrl').value.trim(),m=v.match(/\/s\/([\w-]{20,200})\/exec/),k=v.match(/#k=([a-z0-9]{10,40})$/);
   if(!m)return say('주소가 맞지 않습니다. https://script.google.com 으로 시작하고 /exec 로 끝나는 주소를 넣으세요.');
   const key=k?k[1]:C.key,d=await api({a:'ping'},m[1],key);if(!d.ok)return say(why(d));
-  C.id=m[1];C.key=key;C.cls=d.cls||null;C.n=null;C.auto=false;$('cUrl').value='';keepC();live()});
+  C.id=m[1];C.key=key;C.v=d.v||1;C.cls=d.cls||null;C.n=null;C.auto=false;$('cUrl').value='';keepC();live()});
+const usable=()=>C.v>=2;
+function badForm(){if(!S.title.trim()||!S.date)return '강의명과 강의일자를 먼저 쓰세요.';for(const x of C.form.items){if(!x.on)continue;if(!x.q.trim())return '질문 글이 비어 있는 항목이 있습니다. 글을 쓰거나 [보여 주기]를 끄세요.';
+  if(x.k==='age'&&!x.opts.length)return '연령대를 하나 이상 고르세요.';
+  if(x.type==='pick'&&x.on&&x.opts.filter(v=>v.trim()).length<2)return '‘'+x.q+'’에 고를 답을 두 개 이상 쓰세요.'}return ''}
 async function start(){
+  const bf=badForm();if(bf){say(bf);return}
   if(!S.title.trim()||!S.date){say('맨 위 출석부에 강의명과 강의일자를 먼저 쓰세요.');return}
-  const d=await api({a:'open',cls:{title:S.title,place:S.place,date:S.date,from:S.from,to:S.to,teacher:S.teacher,phone:C.phone,keep:C.keep}});
-  if(!d.ok)return say(why(d));gen++;C.cls=d.cls;C.n=0;C.auto=true;last='';keepC();live();busy=false;await pull()}
+  const d=await api({a:'open',cls:{title:S.title,place:S.place,date:S.date,from:S.from,to:S.to,teacher:S.teacher,helper:S.helper,phone:C.phone,keep:C.keep,form:C.form}});
+  if(!d.ok)return say(why(d));gen++;C.cls=d.cls;C.v=d.v||1;C.n=0;C.auto=true;last='';keepC();live();busy=false;await pull()}
 $('cOpen').onclick=()=>{const b=$('cOpen'),id=(S.date+' '+S.from+' '+S.title.trim());
-  if(S.rows.some(r=>r.sign)&&(!C.cls||C.cls.id!==id))ask('지난 서명이 남아 있습니다',()=>{S.rows.forEach(r=>{r.sign='';r.here=false;r.sid=r.st=''});run(b,start)},'새 수업을 시작하면 출석부에 남은 서명과 참석 표시를 지웁니다. 필요하면 먼저 인쇄하세요.','지우고 시작');
+  if(S.rows.some(r=>r.sign||r.sid)&&(!C.cls||C.cls.id!==id))ask('지난 서명이 남아 있습니다',()=>{S.rows.forEach(r=>{r.sign='';r.here=false;r.sid=r.st=r.more=''});run(b,start)},'새 수업을 시작하면 출석부에 남은 서명과 참석 표시를 지웁니다. 필요하면 먼저 인쇄하세요.','지우고 시작');
   else run(b,start)};
 $('cClose').onclick=e=>run(e.target,async()=>{const d=await api({a:'close'});if(!d.ok)return say(why(d));C.cls.open=false;C.auto=false;busy=false;await pull();live()});
 $('cPull').onclick=e=>run(e.target,async()=>{if(C.cls.open){C.auto=true;keepC()}await pull()});
-$('cPhone').onchange=()=>{C.phone=$('cPhone').checked;keepC()};$('cKeep').oninput=()=>{C.keep=$('cKeep').value;keepC()};
+$('cPhone').onchange=()=>{C.phone=$('cPhone').checked;C.form.items.find(x=>x.k==='phone').on=C.phone;keepC();edit()};$('cKeep').oninput=()=>{C.keep=$('cKeep').value;keepC()};
 $('linkCopy').onclick=e=>copy(link(),e.target);
 $('cMove').onclick=e=>copy('https://script.google.com/macros/s/'+C.id+'/exec#k='+C.key,e.target);
 $('qrGo').onclick=()=>{$('qrT').textContent=(C.cls&&C.cls.open?C.cls.title+' ':'')+'출석하기';$('dQr').showModal()};$('qrX').onclick=()=>$('dQr').close();
 $('cOff').onclick=()=>ask('구글 시트 연결을 끊을까요?',()=>{gen++;C.id='';C.cls=null;C.auto=false;C.step=STEP.length-1;keepC();live()},'시트에 모인 내용은 지워지지 않습니다. 출석을 받는 중이면 먼저 마감하세요.','연결 끊기');
+// 수강생 화면 항목 편집
+const NM={name:'이름',sex:'성별',age:'연령대',phone:'핸드폰번호',sign:'서명'};
+const el=(t,o={})=>Object.assign(document.createElement(t),o);
+const HD=[['title','강의명'],['date','강의일자'],['from','강의시간','time'],['place','강의장소','place'],['teacher','강사 이름','teacher'],['helper','보조강사 이름','helper']];
+function hdRow([f,n,k]){
+  const w=el('div',{className:'hr'}),mk=(f,t)=>{const i=el('input',{type:t,id:'hd'+f,value:S[f]||''});i.setAttribute('aria-label',f==='to'?'끝나는 시간':f==='from'?'시작 시간':n);i.oninput=()=>{S[f]=$(f).value=i.value;save()};return i};
+  w.append(el('label',{textContent:n,htmlFor:'hd'+f}));
+  if(f==='from'){const t=el('div',{className:'tt'});t.append(mk('from','time'),'~',mk('to','time'));w.append(t)}else w.append(mk(f,f==='date'?'date':'text'));
+  if(k){const l=el('label',{className:'ck'}),c=el('input',{type:'checkbox',id:'hs'+k,checked:C.form.show[k]});c.onchange=()=>{C.form.show[k]=c.checked;keepC()};l.append(c,'보여 주기');w.append(l)}else w.append(el('span',{textContent:'항상 보임'}));
+  return w}
+function edit(){
+  $('hd').replaceChildren($('hd').firstElementChild,...HD.map(hdRow));
+  const L=C.form.items;$('edIntro').value=C.form.intro;
+  $('edList').replaceChildren(...L.map((x,i)=>{
+    const d=el('div',{className:'it'+(x.on?'':' off')}),t=el('div',{className:'top'}),bs=el('div'),ex=x.k[0]==='x';
+    const mv=(n,s,l)=>{const b=el('button',{id:'ed'+l+x.k,textContent:s,disabled:!L[i+n]});b.setAttribute('aria-label',(NM[x.k]||'추가 질문')+(n<0?' 위로':' 아래로'));b.onclick=()=>{[L[i],L[i+n]]=[L[i+n],L[i]];keepC();edit()};return b};
+    bs.append(mv(-1,'▲','u'),mv(1,'▼','d'));if(ex)bs.append(el('button',{id:'edx'+x.k,textContent:'삭제',onclick:()=>{L.splice(i,1);keepC();edit()}}));
+    t.append(el('b',{textContent:(i+1)+'. '+(NM[x.k]||'추가 질문')}),bs);
+    const q=el('input',{type:'text',id:'edq'+x.k,value:x.q,maxLength:60,placeholder:'예: 오늘 수업에서 가장 배우고 싶은 것은?'});q.setAttribute('aria-label',(NM[x.k]||'추가 질문')+' 질문 글');q.oninput=()=>{x.q=q.value;keepC()};
+    d.append(t,q);
+    if(ex){const s=el('select',{id:'edt'+x.k});s.setAttribute('aria-label','답하는 방법');s.append(new Option('수강생이 직접 쓰기','text'),new Option('답을 골라서 누르기','pick'));s.value=x.type;s.onchange=()=>{x.type=s.value;keepC();edit()};d.append(s);
+      if(x.type==='pick'){const a=el('textarea',{id:'edo'+x.k,value:x.opts.join('\n'),placeholder:'고를 답을 한 줄에 하나씩 쓰세요\n만족합니다\n보통입니다'});a.setAttribute('aria-label','고를 답');a.oninput=()=>{x.opts=a.value.split('\n').map(v=>v.trim()).filter(Boolean).slice(0,8);keepC()};d.append(a)}}
+    if(x.k==='age'&&x.on){const g=el('div',{className:'ag'});g.style.marginTop='8px';AGES.forEach((v,j)=>{const b=el('button',{id:'eda'+j,textContent:v});b.setAttribute('aria-pressed',x.opts.includes(v));b.onclick=()=>{x.opts=AGES.filter(a=>a===v?!x.opts.includes(a):x.opts.includes(a));b.setAttribute('aria-pressed',x.opts.includes(v));keepC()};g.append(b)});d.append(g)}
+    if(x.k!=='name')for(const[p,w]of[['on','보여 주기'],['req','꼭 답하게 하기']]){if(p==='req'&&!x.on)continue;
+      const l=el('label',{className:'ck'}),c=el('input',{type:'checkbox',id:'ed'+p+x.k,checked:x[p]});c.onchange=()=>{x[p]=c.checked;if(x.k==='phone'&&p==='on'){C.phone=x.on;$('cPhone').checked=x.on}keepC();edit()};l.append(c,w);d.append(l)}
+    return d}));
+  $('edAdd').disabled=L.filter(x=>x.k[0]==='x').length>=5}
+function edFold(c){C.edShut=c;keepC();$('edBody').hidden=c;$('edFold').textContent=c?'펴기 ▼':'접기 ▲';$('edFold').setAttribute('aria-expanded',!c);$('upd').hidden=C.v>=2||c||!C.id}
+$('edFold').onclick=()=>edFold(!C.edShut);
+$('edIntro').oninput=()=>{C.form.intro=$('edIntro').value;keepC()};
+$('edAdd').onclick=()=>{const k=['x1','x2','x3','x4','x5'].find(k=>!C.form.items.some(x=>x.k===k));if(!k)return;C.form.items.push({k,q:'',on:true,req:false,type:'text',opts:[]});keepC();edit();$('edq'+k).focus()};
+$('edBase').onclick=()=>ask('항목을 처음대로 되돌릴까요?',()=>{C.phone=true;C.form=base();keepC();edit();live()},'고친 질문 글과 추가한 질문이 지워집니다. 이미 제출된 출석은 지워지지 않습니다.','되돌리기');
+$('edView').onclick=()=>{const bf=badForm();if(bf)return say(bf);say('');
+  const c={title:S.title||'강의명',place:S.place,date:S.date||'2027-01-06',from:S.from,to:S.to,teacher:S.teacher,helper:S.helper,keep:C.keep,form:C.form};
+  const a=el('a',{href:link().split('?')[0]+'?p=1#'+encodeURIComponent(JSON.stringify(c)),target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove()};
+$('edApply').onclick=e=>run(e.target,async()=>{
+  const bf=badForm();if(bf)return say(bf);
+  const c=C.cls,d=await api({a:'open',cls:{same:c.id,...(C.v>=2?{title:S.title,date:S.date,from:S.from}:{title:c.title,date:c.date,from:c.from}),place:S.place,to:S.to,teacher:S.teacher,helper:S.helper,phone:C.phone,keep:C.keep,form:C.form}});
+  if(!d.ok)return say(why(d));C.cls=d.cls;C.v=d.v||1;keepC();live();
+  if(!usable())return say('구글 시트의 코드가 예전 것이라 고친 항목이 적용되지 않았습니다. 위의 [구글 시트 코드를 새것으로 바꾸기]를 먼저 하세요.');
+  $('cState').textContent='고친 항목을 적용했습니다. 수강생이 화면을 새로 열면 바뀐 항목이 나옵니다.'});
+$('upCopy').onclick=e=>copy(CODE.replace('__KEY__',C.key),e.target);
+$('upChk').onclick=e=>run(e.target,async()=>{const d=await api({a:'ping'});if(!d.ok)return say(why(d));C.v=d.v||1;keepC();live();
+  if(!usable())return say('아직 예전 코드입니다. ‘배포 관리’에서 ‘새 버전’을 고르고 [배포]까지 눌렀는지 확인하세요.');
+  $('cState').textContent='새 코드로 바뀌었습니다. 이제 항목 편집을 쓸 수 있습니다.'});
+edit();edFold(C.edShut);
 function telFold(c){C.shut=c;keepC();$('telBody').hidden=c;$('telFold').textContent=c?'펴기 ▼':'접기 ▲';$('telFold').setAttribute('aria-expanded',!c)}
 $('telFold').onclick=()=>telFold(!C.shut);
 $('telGo').onclick=()=>{telFold(false);scrollTo(0,$('tel').getBoundingClientRect().top+scrollY-10)};
